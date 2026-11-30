@@ -8,12 +8,80 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuButton;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import com.model.HurricaneReliefApplication;
 
 public class SignUpController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // No initialization is required.
     }
+
+    @FXML
+    private TextField txt_firstName;
+
+    @FXML
+    private TextField txt_lastName;
+
+    @FXML
+    private TextField txt_email;
+
+    @FXML
+    private TextField txt_username;
+
+    @FXML
+    private PasswordField txt_password;
+
+    @FXML
+    private MenuButton accountTypeMenuButton;
+
+    @FXML 
+    private TextField dateOfBirthField;
+
+    @FXML 
+    private MenuButton languageMenuButton;
+
+    @FXML
+    private TextField txt_address;
+
+    @FXML
+    private TextField txt_city;
+
+    @FXML
+    private TextField txt_state;
+
+    @FXML
+    private TextField txt_zipCode;
+
+    @FXML
+    private Label lbl_error;
+
+    @FXML
+    private void btnCreateAccountClicked(MouseEvent event) throws IOException {
+        String firstName = txt_firstName.getText();
+        String lastName = txt_lastName.getText();
+        String email = txt_email.getText();
+        String username = txt_username.getText();
+        String password = txt_password.getText();
+        UserType accountType = accountTypeMenuButton.getText();
+        boolean isAdministrator = false;
+        if (accountType.equals("Administrator")) {
+            isAdministrator = true;
+        }
+        String dateOfBirth = dateOfBirthField.getText();
+        String address = txt_address.getText();
+        String city = txt_city.getText();
+        String state = txt_state.getText();
+        String zipCode = txt_zipCode.getText();
+        String language = languageMenuButton.getText();
+        HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
+
+        if (!app.createAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdministrator, accountType)) {
+            lbl_error.setText("Account creation failed. Please check your input.");
+        } else {
+            // Account creation successful, switch to login view
+            App.setRoot("login");
+        }
 }
