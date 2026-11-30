@@ -37,7 +37,7 @@
                   <Font size="14.0" />
                </font>
             </Text>
-            <Button layoutX="285.0" layoutY="340.0" mnemonicParsing="false" text="Create an account" textFill="#087f78" underline="true">
+            <Button layoutX="285.0" layoutY="340.0" mnemonicParsing="false" onMouseClicked="#btnSignupClicked" text="Create an account" textFill="#087f78" underline="true">
                <font>
                   <Font size="14.0" />
                </font>

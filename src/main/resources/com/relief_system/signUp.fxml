@@ -1,18 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.gluonhq.charm.glisten.control.AutoCompleteTextField?>
-<?import com.gluonhq.charm.glisten.control.DropdownButton?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
    <children>
       <Pane prefHeight="100.0" prefWidth="800.0">
          <children>
@@ -76,7 +75,7 @@
                   <Font size="16.0" />
                </font>
             </Label>
-            <TextField layoutX="25.0" layoutY="250.0" prefHeight="25.0" prefWidth="325.0" />
+            <PasswordField layoutX="25.0" layoutY="250.0" prefHeight="25.0" prefWidth="325.0" />
             <Label layoutX="25.0" layoutY="290.0" text="Date of Birth">
                <font>
                   <Font size="16.0" />
@@ -110,36 +109,47 @@
                   <Font size="16.0" />
                </font>
             </Label>
-            <AutoCompleteTextField layoutX="25.0" layoutY="120.0" prefWidth="325.0" />
+            <TextField layoutX="25.0" layoutY="120.0" prefWidth="325.0" />
             <Label layoutX="25.0" layoutY="160.0" text="State">
                <font>
                   <Font size="16.0" />
                </font>
             </Label>
-            <AutoCompleteTextField layoutX="25.0" layoutY="185.0" prefWidth="150.0" />
-            <AutoCompleteTextField layoutX="200.0" layoutY="185.0" prefWidth="150.0" />
+            <TextField layoutX="25.0" layoutY="185.0" prefWidth="150.0" />
+            <TextField layoutX="200.0" layoutY="185.0" prefWidth="150.0" />
             <Label layoutX="200.0" layoutY="160.0" text="Zip Code">
                <font>
                   <Font size="16.0" />
                </font>
             </Label>
-            <DropdownButton layoutX="25.0" layoutY="250.0">
+            <MenuButton layoutX="200.0" layoutY="242.0" prefWidth="150.0" text="Select Account Type">
                 <items>
                     <MenuItem text="Victim" />
                     <MenuItem text="Volunteer" />
                     <MenuItem text="Administrator" />
                 </items>
-            </DropdownButton>
-            <Label layoutX="25.0" layoutY="225.0" text="Select Account Type">
+            </MenuButton>
+            <Label layoutX="200.0" layoutY="220.0" text="Select Account Type">
                <font>
                   <Font size="16.0" />
                </font>
             </Label>
-            <Button layoutX="50.0" layoutY="282.0" mnemonicParsing="false" onMouseClicked="#btnLoginClicked" prefHeight="35.0" prefWidth="300.0" text="Create Account" textFill="WHITE">
+            <Button layoutX="50.0" layoutY="282.0" mnemonicParsing="false" onMouseClicked="#btnCreateAccountClicked" prefHeight="35.0" prefWidth="300.0" text="Create Account" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="18.0" />
                </font>
             </Button>
+            <Label layoutX="25.0" layoutY="220.0" text="Language">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Label>
+            <MenuButton layoutX="25.0" layoutY="242.0" prefWidth="150.0" text="Select Language">
+               <items>
+                  <MenuItem text="English" />
+                  <MenuItem text="Spanish" />
+               </items>
+            </MenuButton>
          </children>
       </Pane>
    </children>
