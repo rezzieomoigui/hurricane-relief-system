@@ -68,7 +68,7 @@ public class LoginController implements Initializable {
     }
 
     @FXML
-    private void btnCreateAccountClicked(MouseEvent event) throws IOException {
+    private void btnSignupClicked(MouseEvent event) throws IOException {
         App.setRoot("signup");
     }
 

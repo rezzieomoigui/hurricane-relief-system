@@ -39,7 +39,7 @@ public class SignUpController implements Initializable {
     private MenuButton accountTypeMenuButton;
 
     @FXML 
-    private TextField dateOfBirthField;
+    private TextField txt_dateOfBirth;
 
     @FXML 
     private MenuButton languageMenuButton;
@@ -74,6 +74,21 @@ public class SignUpController implements Initializable {
         accountTypeMenuButton.setText("Administrator");
     }
 
+    @FXML 
+    private void selectEnglish() {
+        languageMenuButton.setText("English");
+    }
+
+    @FXML 
+    private void selectSpanish() {
+        languageMenuButton.setText("Spanish");
+    }
+
+    @FXML 
+    private void switchToLogin() throws IOException {
+        App.setRoot("login");
+    }
+
     @FXML
     private void btnCreateAccountClicked(MouseEvent event) throws IOException {
         String firstName = txt_firstName.getText();
@@ -100,7 +115,7 @@ public class SignUpController implements Initializable {
         if (accountType.equals(UserType.ADMIN)) {
             isAdministrator = true;
         }
-        String dateOfBirth = dateOfBirthField.getText();
+        String dateOfBirth = txt_dateOfBirth.getText();
         String address = txt_address.getText();
         String city = txt_city.getText();
         String state = txt_state.getText();
@@ -110,6 +125,12 @@ public class SignUpController implements Initializable {
 
         if (!app.createAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdministrator, accountType)) {
             lbl_error.setText("Account creation failed. Please check your input.");
+        } else if (accountType.equals(UserType.ADMIN)) {
+            // Account creation successful for admin, switch to admin dashboard
+            App.setRoot("adminDashboard");
+        } else if (accountType.equals(UserType.VOLUNTEER)) {
+            // Account creation successful for volunteer, switch to volunteer dashboard
+            App.setRoot("volunteerDashboard");
         } else {
             // Account creation successful, switch to login view
             App.setRoot("login");

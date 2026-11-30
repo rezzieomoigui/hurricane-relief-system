@@ -52,8 +52,8 @@
                   <Font size="13.0" />
                </font>
             </Text>
-            <TextField layoutX="25.0" layoutY="120.0" prefWidth="150.0" />
-            <TextField layoutX="200.0" layoutY="120.0" prefWidth="150.0" />
+            <TextField fx:id="txt_firstName" layoutX="25.0" layoutY="120.0" prefWidth="150.0" />
+            <TextField fx:id="txt_lastName" layoutX="200.0" layoutY="120.0" prefWidth="150.0" />
             <Label layoutX="25.0" layoutY="95.0" text="First Name">
                <font>
                   <Font size="16.0" />
@@ -64,7 +64,7 @@
                   <Font size="16.0" />
                </font>
             </Label>
-            <TextField layoutX="25.0" layoutY="185.0" prefHeight="25.0" prefWidth="325.0" />
+            <TextField fx:id="txt_email" layoutX="25.0" layoutY="185.0" prefHeight="25.0" prefWidth="325.0" />
             <Label layoutX="25.0" layoutY="160.0" text="Email Adddress">
                <font>
                   <Font size="16.0" />
@@ -75,13 +75,13 @@
                   <Font size="16.0" />
                </font>
             </Label>
-            <PasswordField layoutX="25.0" layoutY="250.0" prefHeight="25.0" prefWidth="325.0" />
+            <PasswordField fx:id="txt_password" layoutX="25.0" layoutY="250.0" prefHeight="25.0" prefWidth="325.0" />
             <Label layoutX="25.0" layoutY="290.0" text="Date of Birth">
                <font>
                   <Font size="16.0" />
                </font>
             </Label>
-            <TextField layoutX="25.0" layoutY="315.0" prefHeight="25.0" prefWidth="325.0" promptText="mm/dd/yyyy" />
+            <TextField fx:id="txt_dateOfBirth" layoutX="25.0" layoutY="315.0" prefHeight="25.0" prefWidth="325.0" promptText="mm/dd/yyyy" />
          </children>
       </Pane>
       <Pane layoutX="400.0" layoutY="125.0" prefHeight="400.0" prefWidth="400.0">
@@ -93,7 +93,7 @@
                   <Font size="14.0" />
                </font>
             </Text>
-            <Button layoutX="216.0" layoutY="346.0" mnemonicParsing="false" text="Sign in" textFill="#087f78" underline="true">
+            <Button layoutX="216.0" layoutY="346.0" mnemonicParsing="false" onAction="#switchToLogin" text="Sign in" textFill="#087f78" underline="true">
                <font>
                   <Font size="14.0" />
                </font>
@@ -103,26 +103,26 @@
                   <Font size="16.0" />
                </font>
             </Label>
-            <TextField layoutX="25.0" layoutY="55.0" prefHeight="25.0" prefWidth="325.0" />
+            <TextField fx:id="txt_address" layoutX="25.0" layoutY="55.0" prefHeight="25.0" prefWidth="325.0" />
             <Label layoutX="25.0" layoutY="95.0" text="City">
                <font>
                   <Font size="16.0" />
                </font>
             </Label>
-            <TextField layoutX="25.0" layoutY="120.0" prefWidth="325.0" />
+            <TextField fx:id="txt_city" layoutX="25.0" layoutY="120.0" prefWidth="325.0" />
             <Label layoutX="25.0" layoutY="160.0" text="State">
                <font>
                   <Font size="16.0" />
                </font>
             </Label>
-            <TextField layoutX="25.0" layoutY="185.0" prefWidth="150.0" />
-            <TextField layoutX="200.0" layoutY="185.0" prefWidth="150.0" />
+            <TextField fx:id="txt_state" layoutX="25.0" layoutY="185.0" prefWidth="150.0" />
+            <TextField fx:id="txt_zipCode" layoutX="200.0" layoutY="185.0" prefWidth="150.0" />
             <Label layoutX="200.0" layoutY="160.0" text="Zip Code">
                <font>
                   <Font size="16.0" />
                </font>
             </Label>
-            <MenuButton layoutX="200.0" layoutY="242.0" prefWidth="150.0" text="Select Account Type">
+            <MenuButton fx:id="accountTypeMenuButton" layoutX="200.0" layoutY="242.0" prefWidth="150.0" text="Select Account Type">
                 <items>
                     <MenuItem text="Victim" onAction="#selectVictim" />
                     <MenuItem text="Volunteer" onAction="#selectVolunteer" />
@@ -144,10 +144,10 @@
                   <Font size="16.0" />
                </font>
             </Label>
-            <MenuButton layoutX="25.0" layoutY="242.0" prefWidth="150.0" text="Select Language">
+            <MenuButton fx:id="languageMenuButton" layoutX="25.0" layoutY="242.0" prefWidth="150.0" text="Select Language">
                <items>
-                  <MenuItem text="English" />
-                  <MenuItem text="Spanish" />
+                  <MenuItem text="English" onAction="#selectEnglish" />
+                  <MenuItem text="Spanish" onAction="#selectSpanish" />
                </items>
             </MenuButton>
          </children>
