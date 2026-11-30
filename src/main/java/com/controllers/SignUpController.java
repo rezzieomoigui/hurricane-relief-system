@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.Label;
@@ -12,6 +11,8 @@ import javafx.scene.control.MenuButton;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import com.model.HurricaneReliefApplication;
+import com.relief_system.App;
+import com.model.UserType;
 
 public class SignUpController implements Initializable {
     @Override
@@ -59,15 +60,44 @@ public class SignUpController implements Initializable {
     private Label lbl_error;
 
     @FXML
+    private void selectVictim() {
+        accountTypeMenuButton.setText("Victim");
+    }
+
+    @FXML 
+    private void selectVolunteer() {
+        accountTypeMenuButton.setText("Volunteer");
+    }
+
+    @FXML 
+    private void selectAdministrator() {
+        accountTypeMenuButton.setText("Administrator");
+    }
+
+    @FXML
     private void btnCreateAccountClicked(MouseEvent event) throws IOException {
         String firstName = txt_firstName.getText();
         String lastName = txt_lastName.getText();
         String email = txt_email.getText();
         String username = txt_username.getText();
         String password = txt_password.getText();
-        UserType accountType = accountTypeMenuButton.getText();
+        UserType accountType; 
+        switch (accountTypeMenuButton.getText()) {
+            case "Victim":
+                accountType = UserType.USER;
+                break;
+            case "Volunteer":
+                accountType = UserType.VOLUNTEER;
+                break;
+            case "Administrator":
+                accountType = UserType.ADMIN;
+                break;
+            default:
+                lbl_error.setText("Please select an account type.");
+                return;
+        }
         boolean isAdministrator = false;
-        if (accountType.equals("Administrator")) {
+        if (accountType.equals(UserType.ADMIN)) {
             isAdministrator = true;
         }
         String dateOfBirth = dateOfBirthField.getText();
@@ -84,4 +114,5 @@ public class SignUpController implements Initializable {
             // Account creation successful, switch to login view
             App.setRoot("login");
         }
+    }
 }

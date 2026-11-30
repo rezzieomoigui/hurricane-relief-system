@@ -124,9 +124,9 @@
             </Label>
             <MenuButton layoutX="200.0" layoutY="242.0" prefWidth="150.0" text="Select Account Type">
                 <items>
-                    <MenuItem text="Victim" />
-                    <MenuItem text="Volunteer" />
-                    <MenuItem text="Administrator" />
+                    <MenuItem text="Victim" onAction="#selectVictim" />
+                    <MenuItem text="Volunteer" onAction="#selectVolunteer" />
+                    <MenuItem text="Administrator" onAction="#selectAdministrator" />
                 </items>
             </MenuButton>
             <Label layoutX="200.0" layoutY="220.0" text="Select Account Type">

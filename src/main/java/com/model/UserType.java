@@ -6,7 +6,8 @@ package com.model;
  */
 public enum UserType {
    VOLUNTEER("VOLUNTEER"),
-   USER("USER");
+   USER("USER"),
+   ADMIN("ADMIN");
 
     public String str;  
 
