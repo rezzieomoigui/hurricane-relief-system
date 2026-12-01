@@ -87,8 +87,13 @@ public class UserList {
         if (getUser(username) != null) {
             return false;
         }
-        users.add(new User(firstName, lastName, username, password, email, 
-                dateOfBirth, address, city, state, zipCode, language, isAdmin, userType));
+        User newUser = new User(firstName, lastName, username, password, email, 
+                dateOfBirth, address, city, state, zipCode, language, isAdmin, userType);
+        users.add(newUser);
+        if (!DataWriter.saveUsers()) {
+            users.remove(newUser);
+            return false;
+        }
         return true;
     }
 
@@ -116,7 +121,12 @@ public class UserList {
     public boolean addVolunteer(String firstName, String lastName, String username, String password, String email, String dateOfBirth, String address, String city, String state, String zipCode, String language, boolean isAdmin, UserType userType, Skills skills, boolean firstResponder, boolean canSwim, boolean isShelterOwner) {
         if (getUser(username) != null)
             return false;
-        users.add(new Volunteer(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType, skills, firstResponder, canSwim, isShelterOwner));
+        User newVolunteer = new Volunteer(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType, skills, firstResponder, canSwim, isShelterOwner);
+        users.add(newVolunteer);
+        if (!DataWriter.saveUsers()) {
+            users.remove(newVolunteer);
+            return false;
+        }
         return true;
     }
 

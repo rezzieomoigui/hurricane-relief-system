@@ -112,41 +112,44 @@ public class SignUpVolunteerController implements Initializable {
         }
         HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
         
+        boolean firstResponder = false;
         if (firstResponder_yes.isSelected()) {
             app.setFirstResponder(true);
+            firstResponder = true;
         } else if (firstResponder_no.isSelected()) {
             app.setFirstResponder(false);
         } else {
             lbl_error.setText("Please select if you are a first responder.");
             return;
         }
-        boolean firstResponder = getFirstResponder();
 
+        boolean canSwim = false;
         if (canSwim_yes.isSelected()) {
             app.setCanSwim(true);
+            canSwim = true;
         } else if (canSwim_no.isSelected()) {
             app.setCanSwim(false);
         } else {
             lbl_error.setText("Please select if you can swim.");
             return;
         }
-        boolean canSwim = getCanSwim();
 
+        boolean isShelterOwner = false;
         if(isShelterOwner_yes.isSelected()) {
             app.setShelterOwner(true);
+            isShelterOwner = true;
         } else if (isShelterOwner_no.isSelected()) {
             app.setShelterOwner(false);
         } else {
             lbl_error.setText("Please select if you are a shelter owner.");
             return;
         }
-        boolean isShelterOwner = getIsShelterOwner();
 
-        if (!app.createVolunteerAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType, selectedSkills, firstResponder, canSwim, isShelterOwner)) {
+        /*if (!app.createVolunteerAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType, selectedSkills, firstResponder, canSwim, isShelterOwner)) {
             lbl_error.setText("Failed to create volunteer account. Please look back at your inputs.");
         } else {
             App.setRoot("volunteerDashboard");
-        }
+        }*/
     }
 
     

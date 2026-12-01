@@ -34,5 +34,21 @@
         "isShelterOwner": "false",
         "email": "rdelgado@yahoo.com",
         "username": "rdelgado"
+    },
+    {
+        "lastName": "Sue",
+        "zipCode": "90876",
+        "address": "1020 road",
+        "city": "Greenville",
+        "dateOfBirth": "022094",
+        "language": "English",
+        "isAdmin": "false",
+        "uuid": "ea98a174-745c-4e6d-bee3-4b7a7af9283a",
+        "firstName": "Sally",
+        "password": "56grape",
+        "state": "South Carolina",
+        "userType": "USER",
+        "email": "sallysue@gmail.com",
+        "username": "sallysue"
     }
 ]
