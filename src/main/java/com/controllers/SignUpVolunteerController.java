@@ -1,0 +1,153 @@
+package com.controllers;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.fxml.Initializable;
+import javafx.fxml.FXML;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.control.CheckMenuItem;
+import javafx.scene.control.RadioButton;
+import com.model.HurricaneReliefApplication;
+import com.model.UserType;
+import com.relief_system.App;
+import com.model.Skills;
+import java.util.ArrayList;
+
+public class SignUpVolunteerController implements Initializable {
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // No initialization is required.
+    }
+
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String username;
+    private String password;
+    private String dateOfBirth;
+    private String address;
+    private String city;
+    private String state;
+    private String zipCode;
+    private String language;
+    private boolean isAdmin;
+    private UserType userType;
+
+    public void setUserInfo(String firstName, String lastName, String email, String username, String password, String dateOfBirth, String address, String city, String state, String zipCode, String language, boolean isAdmin, UserType userType) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.username = username;
+        this.password = password;
+        this.dateOfBirth = dateOfBirth;
+        this.address = address;
+        this.city = city;
+        this.state = state;
+        this.zipCode = zipCode;
+        this.language = language;
+        this.isAdmin = isAdmin;
+        this.userType = userType;
+    }
+
+    @FXML 
+    private MenuButton skillsMenuButton;
+
+    @FXML 
+    private CheckMenuItem skillWoundCare;
+
+    @FXML 
+    private CheckMenuItem skillCPR;
+
+    @FXML 
+    private CheckMenuItem skillSearchAndRescue;
+
+    @FXML 
+    private CheckMenuItem skillFloodRescue;
+
+    @FXML 
+    private CheckMenuItem skillTransportation;
+
+    @FXML 
+    private RadioButton firstResponder_yes;
+
+    @FXML 
+    private RadioButton firstResponder_no;
+
+    @FXML 
+    private RadioButton canSwim_yes;
+
+    @FXML 
+    private RadioButton canSwim_no;
+
+    @FXML 
+    private RadioButton isShelterOwner_yes;
+
+    @FXML 
+    private RadioButton isShelterOwner_no;
+
+    @FXML 
+    private Label lbl_error;
+
+    @FXML 
+    public void btnSubmitClicked(MouseEvent event) throws IOException {
+        ArrayList<Skills> selectedSkills = new ArrayList<>();
+        switch (skillsMenuButton.getText()) {
+            case "Wound Care":
+                selectedSkills.add(Skills.WOUND_CARE);
+                break;
+            case "CPR":
+                selectedSkills.add(Skills.CPR);
+                break;
+            case "Transportation":
+                selectedSkills.add(Skills.TRANSPORTATION);
+                break;
+            default:
+                lbl_error.setText("Please select a valid skill.");
+                return;
+        }
+        HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
+        
+        if (firstResponder_yes.isSelected()) {
+            app.setFirstResponder(true);
+        } else if (firstResponder_no.isSelected()) {
+            app.setFirstResponder(false);
+        } else {
+            lbl_error.setText("Please select if you are a first responder.");
+            return;
+        }
+        boolean firstResponder = getFirstResponder();
+
+        if (canSwim_yes.isSelected()) {
+            app.setCanSwim(true);
+        } else if (canSwim_no.isSelected()) {
+            app.setCanSwim(false);
+        } else {
+            lbl_error.setText("Please select if you can swim.");
+            return;
+        }
+        boolean canSwim = getCanSwim();
+
+        if(isShelterOwner_yes.isSelected()) {
+            app.setShelterOwner(true);
+        } else if (isShelterOwner_no.isSelected()) {
+            app.setShelterOwner(false);
+        } else {
+            lbl_error.setText("Please select if you are a shelter owner.");
+            return;
+        }
+        boolean isShelterOwner = getIsShelterOwner();
+
+        if (!app.createVolunteerAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType, selectedSkills, firstResponder, canSwim, isShelterOwner)) {
+            lbl_error.setText("Failed to create volunteer account. Please look back at your inputs.");
+        } else {
+            App.setRoot("volunteerDashboard");
+        }
+    }
+
+    
+}

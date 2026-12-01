@@ -4,14 +4,17 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import com.model.HurricaneReliefApplication;
+import com.relief_system.App;
+import com.model.UserType;
+import javafx.fxml.FXMLLoader;
 
 public class SignUpController implements Initializable {
     @Override
@@ -38,7 +41,7 @@ public class SignUpController implements Initializable {
     private MenuButton accountTypeMenuButton;
 
     @FXML 
-    private TextField dateOfBirthField;
+    private TextField txt_dateOfBirth;
 
     @FXML 
     private MenuButton languageMenuButton;
@@ -59,18 +62,62 @@ public class SignUpController implements Initializable {
     private Label lbl_error;
 
     @FXML
+    private void selectVictim() {
+        accountTypeMenuButton.setText("Victim");
+    }
+
+    @FXML 
+    private void selectVolunteer() {
+        accountTypeMenuButton.setText("Volunteer");
+    }
+
+    @FXML 
+    private void selectAdministrator() {
+        accountTypeMenuButton.setText("Administrator");
+    }
+
+    @FXML 
+    private void selectEnglish() {
+        languageMenuButton.setText("English");
+    }
+
+    @FXML 
+    private void selectSpanish() {
+        languageMenuButton.setText("Spanish");
+    }
+
+    @FXML 
+    private void switchToLogin() throws IOException {
+        App.setRoot("login");
+    }
+
+    @FXML
     private void btnCreateAccountClicked(MouseEvent event) throws IOException {
         String firstName = txt_firstName.getText();
         String lastName = txt_lastName.getText();
         String email = txt_email.getText();
         String username = txt_username.getText();
         String password = txt_password.getText();
-        UserType accountType = accountTypeMenuButton.getText();
+        UserType accountType; 
+        switch (accountTypeMenuButton.getText()) {
+            case "Victim":
+                accountType = UserType.USER;
+                break;
+            case "Volunteer":
+                accountType = UserType.VOLUNTEER;
+                break;
+            case "Administrator":
+                accountType = UserType.ADMIN;
+                break;
+            default:
+                lbl_error.setText("Please select an account type.");
+                return;
+        }
         boolean isAdministrator = false;
-        if (accountType.equals("Administrator")) {
+        if (accountType.equals(UserType.ADMIN)) {
             isAdministrator = true;
         }
-        String dateOfBirth = dateOfBirthField.getText();
+        String dateOfBirth = txt_dateOfBirth.getText();
         String address = txt_address.getText();
         String city = txt_city.getText();
         String state = txt_state.getText();
@@ -80,8 +127,13 @@ public class SignUpController implements Initializable {
 
         if (!app.createAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdministrator, accountType)) {
             lbl_error.setText("Account creation failed. Please check your input.");
+        } else if (accountType.equals(UserType.VOLUNTEER)) {
+            FXMLLoader loader = new FXMLLoader(App.setRoot("signUpVolunteer.fxml"));
+            Parent root = loader.load();
+            VolunteerSignUpController volunteerSignUpController = loader.getController();
+            volunteerSignUpController.setUserInfo(firstName, lastName, email, username, password, dateOfBirth, address, city, state, zipCode, language, isAdministrator, accountType);
         } else {
-            // Account creation successful, switch to login view
             App.setRoot("login");
         }
+    }
 }
