@@ -1,13 +1,15 @@
 package com.model;
 import java.net.URL;
 import java.util.ResourceBundle;
-
+import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.control.ToggleGroup;
 
 public class MakeRequestController implements Initializable {
     
@@ -60,6 +62,26 @@ public class MakeRequestController implements Initializable {
 
     @FXML
     private ScrollPane party_members_info;
+
+    @FXML
+    private void btnSubmitRequestClicked(MouseEvent event) throws IOException {
+        String street_address = txt_street_address.getText();
+        String city = txt_city.getText();
+        String state = txt_state.getText();
+        String zip = txt_zip.getText();
+
+
+
+        ToggleGroup group = new ToggleGroup();
+        home_yes.setToggleGroup(group);
+        home_no.setToggleGroup(group);
+        group.selectedToggleProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                RadioButton selected = (RadioButton) newValue;
+                boolean home = Boolean.parseBoolean(selected.getText());
+            }
+        });
+    }
 
 }
 
