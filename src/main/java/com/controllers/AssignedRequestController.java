@@ -78,11 +78,9 @@ public class AssignedRequestController implements Initializable {
 
     private void displayPartyMembers() {
         nameColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getName()));
-        /**categoryColumn.setCellValueFactory(cell.getValue().getType().str);
-        if (cell.getValue().needsMedicalAssistance() == true)
-            injuredColumn.setCellValueFactory("Yes");
-        else
-            injuredColumn.setCellValueFactory("No");**/
+        categoryColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getType().str));
+        injuredColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().needsMedicalAssistance() ? "Yes" : "No"));
+        ageColumn.setCellValueFactory(cell -> new ReadOnlyIntegerWrapper(2026 - Integer.parseInt(cell.getValue().getYearBorn())));
     }
 
     //back to requests button
