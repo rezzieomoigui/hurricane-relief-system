@@ -6,6 +6,7 @@ import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.TextField;
@@ -128,6 +129,7 @@ public class SignUpController implements Initializable {
             lbl_error.setText("Account creation failed. Please check your input.");
         } else if (accountType.equals(UserType.VOLUNTEER)) {
             FXMLLoader loader = new FXMLLoader(App.setRoot("signUpVolunteer.fxml"));
+            Parent root = loader.load();
             VolunteerSignUpController volunteerSignUpController = loader.getController();
             volunteerSignUpController.setUserInfo(firstName, lastName, email, username, password, dateOfBirth, address, city, state, zipCode, language, isAdministrator, accountType);
         } else {
