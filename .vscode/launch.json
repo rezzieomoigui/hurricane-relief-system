@@ -23,7 +23,8 @@
       "mainClass": "com.relief_system/com.relief_system.App",
       "projectName": "hurricane-relief-system",
       "cwd": "${workspaceFolder}",
-      "envFile": "${workspaceFolder}/.env"
+      "envFile": "${workspaceFolder}/.env",
+      "vmArgs": "--module-path src/main/java/module-info.java --add-modules javafx.controls --enable-native-access=javafx.graphics,javafx.web"
     },
     {
       "type": "java",
