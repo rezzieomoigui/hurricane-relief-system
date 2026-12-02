@@ -50,16 +50,16 @@ public class HurricaneReliefApplication {
                 email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType);
     }
 
-    /*public boolean createVolunteerAccount(String firstName, String lastName,
+    public boolean createVolunteerAccount(String firstName, String lastName,
             String username, String password, String email,
             String dateOfBirth, String address, String city, String state, 
             String zipCode, String language, boolean isAdmin, UserType userType,
-            ArrayList<Skills> skills, boolean firstResponder, boolean canSwim, boolean isShelterOwner) {
+            Skills skills, boolean firstResponder, boolean canSwim, boolean isShelterOwner) {
 
         return userList.addVolunteer(firstName, lastName, username, password,
                 email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType,
                 skills, firstResponder, canSwim, isShelterOwner);
-    }*/
+    }
 
     public boolean setFirstResponder(boolean firstResponder) {
         if (currentUser instanceof Volunteer) {

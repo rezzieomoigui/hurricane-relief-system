@@ -47,6 +47,9 @@ public class UserHomeController implements Initializable {
         System.out.println(currentUser.getUsername());
         ReliefRequest request = application.getReliefRequest(currentUser);
         UserList userList = application.getUserList();
+        if (request == null) {
+            return;
+        }
         if (request.getAssignedVolunteerID() == null) {
             lbl_volunteer.setText("Pending");
             lbl_arrival.setText(".....");
