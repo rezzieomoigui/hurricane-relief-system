@@ -13,7 +13,7 @@
 <?import javafx.scene.text.Text?>
 
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpVolunteerController">
    <children>
       <Pane prefHeight="100.0" prefWidth="800.0">
          <children>
@@ -86,7 +86,7 @@
             <RadioButton layoutX="252.0" layoutY="203.0" mnemonicParsing="false" text="No" />
             <RadioButton layoutX="23.0" layoutY="262.0" mnemonicParsing="false" text="Yes" />
             <RadioButton layoutX="23.0" layoutY="280.0" mnemonicParsing="false" text="No" />
-            <Button layoutX="48.0" layoutY="326.0" mnemonicParsing="false" onMouseClicked="#btnLoginClicked" prefHeight="35.0" prefWidth="300.0" text="Create Account" textFill="WHITE">
+            <Button layoutX="48.0" layoutY="326.0" mnemonicParsing="false" onMouseClicked="#btnSubmitClicked" prefHeight="35.0" prefWidth="300.0" text="Create Account" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="18.0" />
                </font>
