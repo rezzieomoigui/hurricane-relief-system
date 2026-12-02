@@ -57,6 +57,7 @@ public class SignUpVolunteerController implements Initializable {
     @FXML 
     private MenuButton skillsMenuButton;
 
+    /*
     @FXML 
     private CheckMenuItem skillWoundCare;
 
@@ -71,6 +72,9 @@ public class SignUpVolunteerController implements Initializable {
 
     @FXML 
     private CheckMenuItem skillTransportation;
+    */
+ 
+    private Skills selectedSkill;
 
     @FXML 
     private RadioButton firstResponder_yes;
@@ -94,7 +98,38 @@ public class SignUpVolunteerController implements Initializable {
     private Label lbl_error;
 
     @FXML 
+    private void selectCPR() {
+        selectedSkill = Skills.CPR;
+        skillsMenuButton.setText("CPR");
+    }
+
+    @FXML 
+    private void selectWoundCare() {
+        selectedSkill = Skills.WOUND_CARE;
+        skillsMenuButton.setText("Wound Care");
+    }
+
+    @FXML 
+    private void selectSearchAndRescue() {
+        selectedSkill = Skills.SEARCH_AND_RESCUE;
+        skillsMenuButton.setText("Search and Rescue");
+    }
+
+    @FXML 
+    private void selectFloodRescue() {
+        selectedSkill = Skills.FLOOD_RESCUE;
+        skillsMenuButton.setText("Flood Rescue");
+    }
+
+    @FXML 
+    private void selectTransportation() {
+        selectedSkill = Skills.TRANSPORTATION;
+        skillsMenuButton.setText("Transportation");
+    }
+
+    @FXML 
     public void btnSubmitClicked(MouseEvent event) throws IOException {
+        /* 
         ArrayList<Skills> selectedSkills = new ArrayList<>();
         switch (skillsMenuButton.getText()) {
             case "Wound Care":
@@ -110,39 +145,47 @@ public class SignUpVolunteerController implements Initializable {
                 lbl_error.setText("Please select a valid skill.");
                 return;
         }
+        */
+       if (selectedSkill == null) {
+            lbl_error.setText("Please select your top skill.");
+            return;
+        }
         HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
         
+        boolean firstResponder = false;
         if (firstResponder_yes.isSelected()) {
             app.setFirstResponder(true);
+            firstResponder = true;
         } else if (firstResponder_no.isSelected()) {
             app.setFirstResponder(false);
         } else {
             lbl_error.setText("Please select if you are a first responder.");
             return;
         }
-        boolean firstResponder = getFirstResponder();
 
+        boolean canSwim = false;
         if (canSwim_yes.isSelected()) {
             app.setCanSwim(true);
+            canSwim = true;
         } else if (canSwim_no.isSelected()) {
             app.setCanSwim(false);
         } else {
             lbl_error.setText("Please select if you can swim.");
             return;
         }
-        boolean canSwim = getCanSwim();
 
+        boolean isShelterOwner = false;
         if(isShelterOwner_yes.isSelected()) {
             app.setShelterOwner(true);
+            isShelterOwner = true;
         } else if (isShelterOwner_no.isSelected()) {
             app.setShelterOwner(false);
         } else {
             lbl_error.setText("Please select if you are a shelter owner.");
             return;
         }
-        boolean isShelterOwner = getIsShelterOwner();
 
-        if (!app.createVolunteerAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType, selectedSkills, firstResponder, canSwim, isShelterOwner)) {
+        if (!app.createVolunteerAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType, selectedSkill, firstResponder, canSwim, isShelterOwner)) {
             lbl_error.setText("Failed to create volunteer account. Please look back at your inputs.");
         } else {
             App.setRoot("volunteerDashboard");

@@ -6,7 +6,6 @@ import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
-import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.TextField;
@@ -15,6 +14,7 @@ import com.model.HurricaneReliefApplication;
 import com.relief_system.App;
 import com.model.UserType;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 
 public class SignUpController implements Initializable {
     @Override
@@ -114,7 +114,7 @@ public class SignUpController implements Initializable {
                 return;
         }
         boolean isAdministrator = false;
-        if (accountType.equals(UserType.ADMIN)) {
+        if (accountType == UserType.ADMIN) {
             isAdministrator = true;
         }
         String dateOfBirth = txt_dateOfBirth.getText();
@@ -125,15 +125,17 @@ public class SignUpController implements Initializable {
         String language = languageMenuButton.getText();
         HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
 
+        if (accountType == UserType.VOLUNTEER) {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("signUpVolunteer.fxml"));
+            Parent volunteerScreen = loader.load();
+            SignUpVolunteerController volunteerSignUpController = loader.getController();
+            volunteerSignUpController.setUserInfo(firstName, lastName, email, username, password, dateOfBirth, address, city, state, zipCode, language, isAdministrator, accountType);
+            txt_firstName.getScene().setRoot(volunteerScreen);
+            return;
+        }
         if (!app.createAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdministrator, accountType)) {
             lbl_error.setText("Account creation failed. Please check your input.");
-        } else if (accountType.equals(UserType.VOLUNTEER)) {
-            FXMLLoader loader = new FXMLLoader(App.setRoot("signUpVolunteer.fxml"));
-            Parent root = loader.load();
-            VolunteerSignUpController volunteerSignUpController = loader.getController();
-            volunteerSignUpController.setUserInfo(firstName, lastName, email, username, password, dateOfBirth, address, city, state, zipCode, language, isAdministrator, accountType);
-        } else {
-            App.setRoot("login");
         }
+        App.setRoot("login");
     }
 }

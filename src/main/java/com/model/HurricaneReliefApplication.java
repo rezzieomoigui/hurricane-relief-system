@@ -54,7 +54,7 @@ public class HurricaneReliefApplication {
             String username, String password, String email,
             String dateOfBirth, String address, String city, String state, 
             String zipCode, String language, boolean isAdmin, UserType userType,
-            ArrayList<Skills> skills, boolean firstResponder, boolean canSwim, boolean isShelterOwner) {
+            Skills skills, boolean firstResponder, boolean canSwim, boolean isShelterOwner) {
 
         return userList.addVolunteer(firstName, lastName, username, password,
                 email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType,
@@ -81,27 +81,6 @@ public class HurricaneReliefApplication {
         if (currentUser instanceof Volunteer) {
             ((Volunteer) currentUser).setShelterOwner(isShelterOwner);
             return true;
-        }
-        return false;
-    }
-
-    public boolean getFirstResponder() {
-        if (currentUser instanceof Volunteer) {
-            return ((Volunteer) currentUser).isFirstResponder();
-        }
-        return false;
-    }
-
-    public boolean getCanSwim() {
-        if (currentUser instanceof Volunteer) {
-            return ((Volunteer) currentUser).canSwim();
-        }
-        return false;
-    }
-
-    public boolean getIsShelterOwner() {
-        if (currentUser instanceof Volunteer) {
-            return ((Volunteer) currentUser).isShelterOwner();
         }
         return false;
     }

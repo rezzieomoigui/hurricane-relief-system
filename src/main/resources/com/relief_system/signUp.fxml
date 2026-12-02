@@ -148,5 +148,6 @@
             </MenuButton>
          </children>
       </Pane>
+      <Label fx:id="lbl_error" layoutX="25.0" layoutY="505.0" prefWidth="750.0" textFill="#B42318" />
    </children>
 </Pane>
