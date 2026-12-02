@@ -10,144 +10,154 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.Group?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
+<StackPane fx:id="windowContainer" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0"  xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
    <children>
-      <Pane prefHeight="100.0" prefWidth="800.0">
+      <Group>
          <children>
-            <Rectangle fill="#102f42" height="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="800.0" />
-            <Text fill="WHITE" layoutX="14.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CREATE ACCOUNT">
-               <font>
-                  <Font name="System Bold" size="24.0" />
-               </font>
-            </Text>
-            <Rectangle fill="WHITE" height="60.0" layoutY="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="800.0" />
-            <Text fill="#102f42" layoutX="46.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ReliefReach">
-               <font>
-                  <Font name="System Bold" size="32.0" />
-               </font>
-            </Text>
+            <Pane fx:id="designPane" maxHeight="Infinity" maxWidth="Infinity" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0">
+               <children>
+                  <Pane prefHeight="100.0" prefWidth="800.0">
+                     <children>
+                        <Rectangle fill="#102f42" height="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="800.0" />
+                        <Text fill="WHITE" layoutX="14.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CREATE ACCOUNT">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Text>
+                        <Rectangle fill="WHITE" height="60.0" layoutY="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="800.0" />
+                        <Text fill="#102f42" layoutX="46.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ReliefReach">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </Pane>
+                  <Pane layoutY="125.0" prefHeight="400.0" prefWidth="400.0">
+                     <children>
+                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="372.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="372.0" />
+                        <Text fill="#102f42" layoutX="25.0" layoutY="50.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create your account">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Text>
+                        <Text layoutX="25.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Get updates and manage your relief requests.">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Text>
+                        <TextField fx:id="txt_firstName" layoutX="25.0" layoutY="110.0" prefWidth="150.0" />
+                        <TextField fx:id="txt_lastName" layoutX="200.0" layoutY="110.0" prefWidth="150.0" />
+                        <Label layoutX="25.0" layoutY="85.0" text="First Name">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="200.0" layoutY="85.0" text="Last Name">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txt_email" layoutX="25.0" layoutY="170.0" prefHeight="25.0" prefWidth="325.0" />
+                        <Label layoutX="25.0" layoutY="145.0" text="Email Adddress">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="25.0" layoutY="205.0" text="Password">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <PasswordField fx:id="txt_password" layoutX="25.0" layoutY="230.0" prefHeight="25.0" prefWidth="325.0" />
+                        <Label layoutX="25.0" layoutY="265.0" text="Username">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txt_dateOfBirth" layoutX="25.0" layoutY="350.0" prefHeight="25.0" prefWidth="325.0" promptText="mm/dd/yyyy" />
+                        <Label layoutX="25.0" layoutY="325.0" text="Date of Birth">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txt_username" layoutX="25.0" layoutY="290.0" prefHeight="25.0" prefWidth="325.0" />
+                     </children>
+                  </Pane>
+                  <Pane layoutX="400.0" layoutY="125.0" prefHeight="400.0" prefWidth="400.0">
+                     <children>
+                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="372.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="372.0" />
+                        <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="50.0" layoutX="14.0" layoutY="336.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="372.0" />
+                        <Text layoutX="42.0" layoutY="366.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Already have an account?">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Text>
+                        <Button layoutX="216.0" layoutY="346.0" mnemonicParsing="false" onAction="#switchToLogin" text="Sign in" textFill="#087f78" underline="true">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Button>
+                        <Label layoutX="25.0" layoutY="30.0" text="Street Adddress">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txt_address" layoutX="25.0" layoutY="55.0" prefHeight="25.0" prefWidth="325.0" />
+                        <Label layoutX="25.0" layoutY="95.0" text="City">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txt_city" layoutX="25.0" layoutY="120.0" prefWidth="325.0" />
+                        <Label layoutX="25.0" layoutY="160.0" text="State">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txt_state" layoutX="25.0" layoutY="185.0" prefWidth="150.0" />
+                        <TextField fx:id="txt_zipCode" layoutX="200.0" layoutY="185.0" prefWidth="150.0" />
+                        <Label layoutX="200.0" layoutY="160.0" text="Zip Code">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <MenuButton fx:id="accountTypeMenuButton" layoutX="200.0" layoutY="242.0" prefWidth="150.0" text="Select Account Type">
+                           <items>
+                              <MenuItem text="Victim" onAction="#selectVictim" />
+                              <MenuItem text="Volunteer" onAction="#selectVolunteer" />
+                              <MenuItem text="Administrator" onAction="#selectAdministrator" />
+                           </items>
+                        </MenuButton>
+                        <Label layoutX="200.0" layoutY="220.0" text="Select Account Type">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Button layoutX="50.0" layoutY="282.0" mnemonicParsing="false" onMouseClicked="#btnCreateAccountClicked" prefHeight="35.0" prefWidth="300.0" text="Create Account" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Button>
+                        <Label layoutX="25.0" layoutY="220.0" text="Language">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <MenuButton fx:id="languageMenuButton" layoutX="25.0" layoutY="242.0" prefWidth="150.0" text="Select Language">
+                           <items>
+                              <MenuItem text="English" onAction="#selectEnglish" />
+                              <MenuItem text="Spanish" onAction="#selectSpanish" />
+                           </items>
+                        </MenuButton>
+                     </children>
+                  </Pane>
+               </children>
+            </Pane>
          </children>
-      </Pane>
-      <Pane layoutY="125.0" prefHeight="400.0" prefWidth="400.0">
-         <children>
-            <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="372.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="372.0" />
-            <Text fill="#102f42" layoutX="25.0" layoutY="50.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create your account">
-               <font>
-                  <Font name="System Bold" size="24.0" />
-               </font>
-            </Text>
-            <Text layoutX="25.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Get updates and manage your relief requests.">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Text>
-            <TextField fx:id="txt_firstName" layoutX="25.0" layoutY="110.0" prefWidth="150.0" />
-            <TextField fx:id="txt_lastName" layoutX="200.0" layoutY="110.0" prefWidth="150.0" />
-            <Label layoutX="25.0" layoutY="85.0" text="First Name">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <Label layoutX="200.0" layoutY="85.0" text="Last Name">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txt_email" layoutX="25.0" layoutY="170.0" prefHeight="25.0" prefWidth="325.0" />
-            <Label layoutX="25.0" layoutY="145.0" text="Email Adddress">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <Label layoutX="25.0" layoutY="205.0" text="Password">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <PasswordField fx:id="txt_password" layoutX="25.0" layoutY="230.0" prefHeight="25.0" prefWidth="325.0" />
-            <Label layoutX="25.0" layoutY="265.0" text="Username">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txt_dateOfBirth" layoutX="25.0" layoutY="350.0" prefHeight="25.0" prefWidth="325.0" promptText="mm/dd/yyyy" />
-            <Label layoutX="25.0" layoutY="325.0" text="Date of Birth">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txt_username" layoutX="25.0" layoutY="290.0" prefHeight="25.0" prefWidth="325.0" />
-         </children>
-      </Pane>
-      <Pane layoutX="400.0" layoutY="125.0" prefHeight="400.0" prefWidth="400.0">
-         <children>
-            <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="372.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="372.0" />
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="50.0" layoutX="14.0" layoutY="336.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="372.0" />
-            <Text layoutX="42.0" layoutY="366.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Already have an account?">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Text>
-            <Button layoutX="216.0" layoutY="346.0" mnemonicParsing="false" onAction="#switchToLogin" text="Sign in" textFill="#087f78" underline="true">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-            <Label layoutX="25.0" layoutY="30.0" text="Street Adddress">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txt_address" layoutX="25.0" layoutY="55.0" prefHeight="25.0" prefWidth="325.0" />
-            <Label layoutX="25.0" layoutY="95.0" text="City">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txt_city" layoutX="25.0" layoutY="120.0" prefWidth="325.0" />
-            <Label layoutX="25.0" layoutY="160.0" text="State">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txt_state" layoutX="25.0" layoutY="185.0" prefWidth="150.0" />
-            <TextField fx:id="txt_zipCode" layoutX="200.0" layoutY="185.0" prefWidth="150.0" />
-            <Label layoutX="200.0" layoutY="160.0" text="Zip Code">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <MenuButton fx:id="accountTypeMenuButton" layoutX="200.0" layoutY="242.0" prefWidth="150.0" text="Select Account Type">
-                <items>
-                    <MenuItem text="Victim" onAction="#selectVictim" />
-                    <MenuItem text="Volunteer" onAction="#selectVolunteer" />
-                    <MenuItem text="Administrator" onAction="#selectAdministrator" />
-                </items>
-            </MenuButton>
-            <Label layoutX="200.0" layoutY="220.0" text="Select Account Type">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <Button layoutX="50.0" layoutY="282.0" mnemonicParsing="false" onMouseClicked="#btnCreateAccountClicked" prefHeight="35.0" prefWidth="300.0" text="Create Account" textFill="WHITE">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-            </Button>
-            <Label layoutX="25.0" layoutY="220.0" text="Language">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <MenuButton fx:id="languageMenuButton" layoutX="25.0" layoutY="242.0" prefWidth="150.0" text="Select Language">
-               <items>
-                  <MenuItem text="English" onAction="#selectEnglish" />
-                  <MenuItem text="Spanish" onAction="#selectSpanish" />
-               </items>
-            </MenuButton>
-         </children>
-      </Pane>
+      </Group>
       <Label fx:id="lbl_error" layoutX="25.0" layoutY="505.0" prefWidth="750.0" textFill="#B42318" />
    </children>
-</Pane>
+</StackPane>

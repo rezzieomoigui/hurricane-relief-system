@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
+import javafx.beans.binding.DoubleBinding;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.Label;
@@ -15,13 +16,25 @@ import com.relief_system.App;
 import com.model.UserType;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 
 public class SignUpController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // No initialization is required.
+        DoubleBinding scale = (DoubleBinding) Bindings.min(windowContainer.widthProperty().divide(800.0), windowContainer.heightProperty().divide(600.0));
+        designPane.scaleXProperty().bind(scale);
+        designPane.scaleYProperty().bind(scale);
     }
 
+    @FXML 
+    private StackPane windowContainer;
+
+    @FXML
+    private Pane designPane;
+    
     @FXML
     private TextField txt_firstName;
 
