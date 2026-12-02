@@ -70,5 +70,25 @@
         "isShelterOwner": "false",
         "email": "emilyb@outlook.com",
         "username": "embi34"
+    },
+    {
+        "lastName": "Burns",
+        "zipCode": "58976",
+        "address": "698 Blue St",
+        "city": "Burmingham",
+        "dateOfBirth": "092198",
+        "language": "Spanish",
+        "firstResponder": "true",
+        "isAdmin": "false",
+        "uuid": "bf3610e5-70a3-40bc-9e3e-eb2c06d9d3e6",
+        "skills": "SEARCH_AND_RESCUE",
+        "firstName": "Caroline",
+        "password": "St0r3",
+        "state": "Alabama",
+        "userType": "VOLUNTEER",
+        "canSwim": "false",
+        "isShelterOwner": "true",
+        "email": "carolineb",
+        "username": "carolist"
     }
 ]

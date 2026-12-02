@@ -77,9 +77,9 @@
                   <Font size="16.0" />
                </font>
             </Label>
-            <RadioButton fx:id="firstResponder_yes" layoutX="252.0" layoutY="185.0" mnemonicParsing="false" text="Yes" toggleGroup="$firstResponderGroup" />
+            <RadioButton fx:id="canSwim_yes" layoutX="252.0" layoutY="185.0" mnemonicParsing="false" text="Yes" toggleGroup="$canSwimGroup" />
             <RadioButton fx:id="firstResponder_no" layoutX="23.0" layoutY="203.0" mnemonicParsing="false" text="No" toggleGroup="$firstResponderGroup" />
-            <RadioButton fx:id="canSwim_yes" layoutX="23.0" layoutY="185.0" mnemonicParsing="false" text="Yes" toggleGroup="$canSwimGroup" />
+            <RadioButton fx:id="firstResponder_yes" layoutX="23.0" layoutY="185.0" mnemonicParsing="false" text="Yes" toggleGroup="$firstResponderGroup" />
             <RadioButton fx:id="canSwim_no" layoutX="252.0" layoutY="203.0" mnemonicParsing="false" text="No" toggleGroup="$canSwimGroup" />
             <RadioButton fx:id="isShelterOwner_yes" layoutX="23.0" layoutY="262.0" mnemonicParsing="false" text="Yes" toggleGroup="$isShelterOwnerGroup" />
             <RadioButton fx:id="isShelterOwner_no" layoutX="23.0" layoutY="280.0" mnemonicParsing="false" text="No" toggleGroup="$isShelterOwnerGroup" />
