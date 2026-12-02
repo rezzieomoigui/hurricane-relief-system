@@ -5,9 +5,6 @@ package com.relief_system;
  */
 import java.io.IOException;
 
-import com.controllers.MapController;
-import com.location.Address;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -27,10 +24,10 @@ public class App extends Application {
      */
     @Override
     public void start(Stage stage) throws IOException {
-        /**scene = new Scene(loadFXML("map_view"), 640, 480);
+        scene = new Scene(loadFXML("home"), 640, 480);
         stage.setScene(scene);
-        stage.show();**/
-        FXMLLoader loader = new FXMLLoader(
+        stage.show();
+        /**FXMLLoader loader = new FXMLLoader(
                 App.class.getResource("map_view.fxml")
         );
 
@@ -78,7 +75,7 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
         //controller.showAddressOnMap(userAddress);
-        controller.showAddressesOnMap(addresses);
+        controller.showAddressesOnMap(addresses);**/
     }
     /**
      * setRoot method sets the root of the scene to the specified FXML file

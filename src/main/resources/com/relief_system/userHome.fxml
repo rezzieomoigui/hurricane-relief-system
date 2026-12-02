@@ -28,7 +28,7 @@
             </Label>
             <ButtonBar layoutX="68.0" layoutY="95.0" prefHeight="40.0" prefWidth="200.0" />
             <Button layoutX="362.0" layoutY="12.0" mnemonicParsing="false" text="Sign in" />
-            <Button layoutX="481.0" layoutY="12.0" mnemonicParsing="false" text="Get help" />
+            <Button layoutX="481.0" layoutY="12.0" mnemonicParsing="false" onMouseClicked="#btnGetHelpClicked" text="Get help" />
             <Button layoutX="612.0" layoutY="12.0" mnemonicParsing="false" text="Give help" />
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="208.0" layoutX="90.0" layoutY="120.0" stroke="BLACK" strokeType="INSIDE" width="577.0" />
             <Line endX="68.33334350585938" layoutX="306.0" layoutY="154.0" startX="-100.0" />

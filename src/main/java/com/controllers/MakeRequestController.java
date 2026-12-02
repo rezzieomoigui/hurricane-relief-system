@@ -1,21 +1,22 @@
-package com.model;
+package com.controllers;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import java.io.IOException;
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.MouseEvent;
 
 public class MakeRequestController implements Initializable {
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
+        getQuestionAnswers();
     }
 
     @FXML
@@ -72,6 +73,10 @@ public class MakeRequestController implements Initializable {
 
 
 
+
+    }
+
+    private void getQuestionAnswers() {
         ToggleGroup group = new ToggleGroup();
         home_yes.setToggleGroup(group);
         home_no.setToggleGroup(group);
