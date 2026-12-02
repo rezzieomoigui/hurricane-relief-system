@@ -1,7 +1,13 @@
 package com.controllers;
 
 import java.util.ArrayList;
-import com.location.*;
+
+import com.location.Address;
+import com.location.Coordinates;
+import com.location.DrivingRoute;
+import com.location.MapLocation;
+import com.location.MapTools;
+
 import javafx.animation.PauseTransition;
 import javafx.concurrent.Task;
 import javafx.concurrent.Worker;
@@ -88,9 +94,9 @@ public class MapController {
 
     private void loadMapPage() {
         String mapPage = MapController.class
-                .getResource("map.html")
+                .getResource("/com/relief_system/map.html")
                 .toExternalForm();
-
+        System.out.println(mapPage);
         webView.getEngine().load(mapPage);
     }
 
