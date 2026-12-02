@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.RadioButton?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-
+<?import javafx.scene.control.ToggleGroup?>
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpVolunteerController">
+   <fx:define>
+      <ToggleGroup fx:id="firstResponderGroup" />
+      <ToggleGroup fx:id="canSwimGroup" />
+      <ToggleGroup fx:id="isShelterOwnerGroup" />
+   </fx:define>
    <children>
       <Pane prefHeight="100.0" prefWidth="800.0">
          <children>
@@ -44,23 +48,16 @@
                   <Font size="13.0" />
                </font>
             </Text>
-            <TextField layoutX="25.0" layoutY="120.0" prefWidth="150.0" />
-            <TextField layoutX="200.0" layoutY="120.0" prefWidth="150.0" />
-            <MenuButton fx:id="skillsMenuButton" layoutX="35.0" layoutY="124.0">
+            <MenuButton fx:id="skillsMenuButton" layoutX="25.0" layoutY="120.0" prefWidth="325.0" text="Select Top Skill">
                 <items>
-                    <MenuItem fx:id="skillWoundCare" text="Wound Care" onAction="#selectWoundCare" />
-                    <MenuItem fx:id="skillCPR" text="CPR" onAction="#selectCPR" />
-                    <MenuItem fx:id="skillSearchAndRescue" text="Search and Rescue" onAction="#selectSearchAndRescue" />
-                    <MenuItem fx:id="skillFloodRescue" text="Flood Rescue" onAction="#selectFloodRescue" />
-                    <MenuItem fx:id="skillTransportation" text="Transportation" onAction="#selectTransportation" />
+                    <MenuItem fx:id="skillWoundCare" onAction="#selectWoundCare" text="Wound Care" />
+                    <MenuItem fx:id="skillCPR" onAction="#selectCPR" text="CPR" />
+                    <MenuItem fx:id="skillSearchAndRescue" onAction="#selectSearchAndRescue" text="Search and Rescue" />
+                    <MenuItem fx:id="skillFloodRescue" onAction="#selectFloodRescue" text="Flood Rescue" />
+                    <MenuItem fx:id="skillTransportation" onAction="#selectTransportation" text="Transportation" />
                 </items>
             </MenuButton>
             <Label layoutX="25.0" layoutY="95.0" text="Volunteer Skills:">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <Label layoutX="200.0" layoutY="95.0" text="Other Skills:">
                <font>
                   <Font size="16.0" />
                </font>
@@ -80,13 +77,14 @@
                   <Font size="16.0" />
                </font>
             </Label>
-            <RadioButton layoutX="252.0" layoutY="185.0" mnemonicParsing="false" text="Yes" />
-            <RadioButton layoutX="23.0" layoutY="203.0" mnemonicParsing="false" text="No" />
-            <RadioButton layoutX="23.0" layoutY="185.0" mnemonicParsing="false" text="Yes" />
-            <RadioButton layoutX="252.0" layoutY="203.0" mnemonicParsing="false" text="No" />
-            <RadioButton layoutX="23.0" layoutY="262.0" mnemonicParsing="false" text="Yes" />
-            <RadioButton layoutX="23.0" layoutY="280.0" mnemonicParsing="false" text="No" />
-            <Button layoutX="48.0" layoutY="326.0" mnemonicParsing="false" onMouseClicked="#btnSubmitClicked" prefHeight="35.0" prefWidth="300.0" text="Create Account" textFill="WHITE">
+            <RadioButton fx:id="firstResponder_yes" layoutX="252.0" layoutY="185.0" mnemonicParsing="false" text="Yes" toggleGroup="$firstResponderGroup" />
+            <RadioButton fx:id="firstResponder_no" layoutX="23.0" layoutY="203.0" mnemonicParsing="false" text="No" toggleGroup="$firstResponderGroup" />
+            <RadioButton fx:id="canSwim_yes" layoutX="23.0" layoutY="185.0" mnemonicParsing="false" text="Yes" toggleGroup="$canSwimGroup" />
+            <RadioButton fx:id="canSwim_no" layoutX="252.0" layoutY="203.0" mnemonicParsing="false" text="No" toggleGroup="$canSwimGroup" />
+            <RadioButton fx:id="isShelterOwner_yes" layoutX="23.0" layoutY="262.0" mnemonicParsing="false" text="Yes" toggleGroup="$isShelterOwnerGroup" />
+            <RadioButton fx:id="isShelterOwner_no" layoutX="23.0" layoutY="280.0" mnemonicParsing="false" text="No" toggleGroup="$isShelterOwnerGroup" />
+            <Label fx:id="lbl_error" layoutX="25.0" layoutY="310.0" prefWidth="300.0" wrapText="true" textFill="#B42318" />
+            <Button fx:id="btnCreateAccount" layoutX="48.0" layoutY="326.0" mnemonicParsing="false" onMouseClicked="#btnSubmitClicked" prefHeight="35.0" prefWidth="300.0" text="Create Account" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="18.0" />
                </font>

@@ -10,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.RadioButton;
 import com.model.HurricaneReliefApplication;
@@ -95,6 +96,9 @@ public class SignUpVolunteerController implements Initializable {
     private RadioButton isShelterOwner_no;
 
     @FXML 
+    private Button btnCreateAccount;
+
+    @FXML 
     private Label lbl_error;
 
     @FXML 
@@ -146,6 +150,7 @@ public class SignUpVolunteerController implements Initializable {
                 return;
         }
         */
+       lbl_error.setText("");
        if (selectedSkill == null) {
             lbl_error.setText("Please select your top skill.");
             return;

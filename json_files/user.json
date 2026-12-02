@@ -50,5 +50,25 @@
         "userType": "USER",
         "email": "sallysue@gmail.com",
         "username": "sallysue"
+    },
+    {
+        "lastName": "Bright",
+        "zipCode": "20876",
+        "address": "1017 Coral St",
+        "city": "Savannah",
+        "dateOfBirth": "020202",
+        "language": "Spanish",
+        "firstResponder": "false",
+        "isAdmin": "false",
+        "uuid": "19061214-494c-40f6-8625-5da771aa2753",
+        "skills": "TRANSPORTATION",
+        "firstName": "Emily",
+        "password": "56LighT",
+        "state": "Georgia",
+        "userType": "VOLUNTEER",
+        "canSwim": "false",
+        "isShelterOwner": "false",
+        "email": "emilyb@outlook.com",
+        "username": "embi34"
     }
 ]
