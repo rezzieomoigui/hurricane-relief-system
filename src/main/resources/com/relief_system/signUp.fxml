@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
@@ -7,13 +8,12 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.Group?>
 
-<StackPane fx:id="windowContainer" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0"  xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
+<StackPane fx:id="windowContainer" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
    <children>
       <Group>
          <children>
@@ -77,13 +77,13 @@
                               <Font size="16.0" />
                            </font>
                         </Label>
+                        <TextField fx:id="txt_username" layoutX="25.0" layoutY="290.0" prefHeight="25.0" prefWidth="325.0" />
                         <TextField fx:id="txt_dateOfBirth" layoutX="25.0" layoutY="350.0" prefHeight="25.0" prefWidth="325.0" promptText="mm/dd/yyyy" />
                         <Label layoutX="25.0" layoutY="325.0" text="Date of Birth">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="txt_username" layoutX="25.0" layoutY="290.0" prefHeight="25.0" prefWidth="325.0" />
                      </children>
                   </Pane>
                   <Pane layoutX="400.0" layoutY="125.0" prefHeight="400.0" prefWidth="400.0">
@@ -126,9 +126,9 @@
                         </Label>
                         <MenuButton fx:id="accountTypeMenuButton" layoutX="200.0" layoutY="242.0" prefWidth="150.0" text="Select Account Type">
                            <items>
-                              <MenuItem text="Victim" onAction="#selectVictim" />
-                              <MenuItem text="Volunteer" onAction="#selectVolunteer" />
-                              <MenuItem text="Administrator" onAction="#selectAdministrator" />
+                              <MenuItem onAction="#selectVictim" text="Victim" />
+                              <MenuItem onAction="#selectVolunteer" text="Volunteer" />
+                              <MenuItem onAction="#selectAdministrator" text="Administrator" />
                            </items>
                         </MenuButton>
                         <Label layoutX="200.0" layoutY="220.0" text="Select Account Type">
@@ -136,7 +136,7 @@
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <Button layoutX="50.0" layoutY="282.0" mnemonicParsing="false" onMouseClicked="#btnCreateAccountClicked" prefHeight="35.0" prefWidth="300.0" text="Create Account" textFill="WHITE">
+                        <Button layoutX="37.0" layoutY="288.0" mnemonicParsing="false" onMouseClicked="#btnCreateAccountClicked" prefHeight="35.0" prefWidth="325.0" text="Create Account" textFill="WHITE">
                            <font>
                               <Font name="System Bold" size="18.0" />
                            </font>
@@ -148,16 +148,16 @@
                         </Label>
                         <MenuButton fx:id="languageMenuButton" layoutX="25.0" layoutY="242.0" prefWidth="150.0" text="Select Language">
                            <items>
-                              <MenuItem text="English" onAction="#selectEnglish" />
-                              <MenuItem text="Spanish" onAction="#selectSpanish" />
+                              <MenuItem onAction="#selectEnglish" text="English" />
+                              <MenuItem onAction="#selectSpanish" text="Spanish" />
                            </items>
                         </MenuButton>
+                        <Label fx:id="lbl_error" layoutX="17.0" layoutY="269.0" prefHeight="18.0" prefWidth="365.0" textAlignment="CENTER" textFill="#B42318" />
                      </children>
                   </Pane>
                </children>
             </Pane>
          </children>
       </Group>
-      <Label fx:id="lbl_error" layoutX="25.0" layoutY="505.0" prefWidth="750.0" textFill="#B42318" />
    </children>
 </StackPane>

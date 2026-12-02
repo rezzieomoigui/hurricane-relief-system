@@ -34,7 +34,7 @@ public class SignUpController implements Initializable {
 
     @FXML
     private Pane designPane;
-    
+
     @FXML
     private TextField txt_firstName;
 
@@ -136,6 +136,22 @@ public class SignUpController implements Initializable {
         String state = txt_state.getText();
         String zipCode = txt_zipCode.getText();
         String language = languageMenuButton.getText();
+        if (firstName.isEmpty() || lastName.isEmpty() || email.isEmpty() || username.isEmpty() || password.isEmpty() || dateOfBirth.isEmpty() || address.isEmpty() || city.isEmpty() || state.isEmpty() || zipCode.isEmpty() || language.isEmpty()) {
+            lbl_error.setText("Please fill in all required fields.");
+            return;
+        }
+        if (!email.contains("@") || !email.contains(".")) {
+            lbl_error.setText("Please enter a valid email address.");
+            return;
+        }
+        if (password.length() < 6 || !password.matches(".*\\d.*") || !password.matches(".*[a-zA-Z].*")) {
+            lbl_error.setText("Password must be over 6 characters with letters and numbers.");
+            return;
+        }
+        if (language.isEmpty()) {
+            lbl_error.setText("Please select a language.");
+            return;
+        }
         HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
 
         if (accountType == UserType.VOLUNTEER) {

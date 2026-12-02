@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
+import javafx.beans.binding.DoubleBinding;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.Label;
@@ -18,11 +19,17 @@ import com.model.UserType;
 import com.relief_system.App;
 import com.model.Skills;
 import java.util.ArrayList;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 
 public class SignUpVolunteerController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // No initialization is required.
+        DoubleBinding scale = (DoubleBinding) Bindings.min(windowContainer.widthProperty().divide(800.0), windowContainer.heightProperty().divide(600.0));
+        designPane.scaleXProperty().bind(scale);
+        designPane.scaleYProperty().bind(scale);
     }
 
     private String firstName;
@@ -57,6 +64,12 @@ public class SignUpVolunteerController implements Initializable {
 
     @FXML 
     private MenuButton skillsMenuButton;
+
+    @FXML 
+    private StackPane windowContainer;
+
+    @FXML
+    private Pane designPane;
 
     /*
     @FXML 
@@ -157,6 +170,14 @@ public class SignUpVolunteerController implements Initializable {
         }
         HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
         
+        if (skillsMenuButton.getText().equals("Select Skill")) {
+            lbl_error.setText("Please select a skill.");
+            return;
+        }
+        if (!firstResponder_yes.isSelected() && !firstResponder_no.isSelected() && !canSwim_yes.isSelected() && !canSwim_no.isSelected() && !isShelterOwner_yes.isSelected() && !isShelterOwner_no.isSelected()) {
+            lbl_error.setText("Please fill out all fields.");
+            return;
+        }
         boolean firstResponder = false;
         if (firstResponder_yes.isSelected()) {
             app.setFirstResponder(true);
