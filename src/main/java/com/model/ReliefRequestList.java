@@ -230,6 +230,15 @@ public class ReliefRequestList {
         return null;
     }
 
+    public ReliefRequest getAssignedRequest(User volunteer) {
+        for (ReliefRequest request : reliefRequests) {
+            if (volunteer.getUuid().equals(request.getAssignedVolunteerID())) {
+                return request;
+            }
+        }
+        return null;
+    }
+
     /**
      * save method saves the relief requests
      * @return boolean for if the relief requests were properly saved
