@@ -315,6 +315,10 @@ public class HurricaneReliefApplication {
         return reliefRequestList.getReliefRequest(user);
     } 
 
+    public ReliefRequest getAssignedRequest(User volunteer) {
+        return reliefRequestList.getAssignedRequest(volunteer);
+    }
+
     public ArrayList<ReliefRequest> getReliefRequests() {
         return reliefRequestList.getReliefRequests();
     }
