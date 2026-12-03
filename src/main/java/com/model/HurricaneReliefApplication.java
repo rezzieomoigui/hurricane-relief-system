@@ -125,6 +125,10 @@ public class HurricaneReliefApplication {
         return reliefRequestList.addReliefRequest(user, isIndoors, isMobile, needsMedicalAssistance, stayingHome, hasPet, skillsNeed);
     }
 
+    public boolean addReliefRequest(ReliefRequest request) {
+        return reliefRequestList.addReliefRequest(request);
+    }
+
     /**
      * addPartyMember adds a party member to the relief request
      * @param request relief request

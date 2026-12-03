@@ -124,6 +124,10 @@ public class ReliefRequestList {
             return false;
         }
         reliefRequests.add(request);
+        if (!DataWriter.saveReliefRequests()) {
+            reliefRequests.remove(request);
+            return false;
+        }
         return true;
     }
 

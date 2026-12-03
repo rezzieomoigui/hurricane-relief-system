@@ -67,8 +67,20 @@
             <artifactId>javafx-web</artifactId>
             <version>${javafx.version}</version>
         </dependency>
-
+        <dependency>
+            <groupId>com.gluonhq</groupId>
+            <artifactId>charm-glisten</artifactId>
+            <version>6.2.3</version> <!-- Use the version matching your JavaFX version -->
+        </dependency>
     </dependencies>
+
+    <repositories>
+    <repository>
+        <id>gluon-releases</id>
+        <url>https://nexus.gluonhq.com/nexus/content/repositories/releases/</url>
+    </repository>
+    </repositories>
+
     <build>
         <plugins>
             <plugin>
