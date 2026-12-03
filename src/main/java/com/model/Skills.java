@@ -10,7 +10,7 @@ public enum Skills {
     SEARCH_AND_RESCUE("SEARCH_AND_RESCUE"),
     FLOOD_RESCUE("FLOOD_RESCUE"),
     TRANSPORTATION("TRANSPORTATION"),
-    OTHER("OTHER");
+    NONE("NONE");
 
     public String str;
 /**
