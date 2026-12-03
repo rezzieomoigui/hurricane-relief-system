@@ -124,6 +124,10 @@ public class ReliefRequestList {
             return false;
         }
         reliefRequests.add(request);
+        if (!DataWriter.saveReliefRequests()) {
+            reliefRequests.remove(request);
+            return false;
+        }
         return true;
     }
 
@@ -182,7 +186,7 @@ public class ReliefRequestList {
      * @param skill user skill
      * @return arrayList of relief requests containing given skill
      */
-    private ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {
+    public ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {
         ArrayList<ReliefRequest> matchingRequests = new ArrayList<ReliefRequest>();
         for( ReliefRequest reliefRequest : reliefRequests ) {
             if ( reliefRequest.getSkillsNeed() == skill )
@@ -222,6 +226,15 @@ public class ReliefRequestList {
         for ( ReliefRequest reliefRequest : reliefRequests ) {
             if (reliefRequest.getUserUuid().equals(user.getUuid())) 
                 return reliefRequest;
+        }
+        return null;
+    }
+
+    public ReliefRequest getAssignedRequest(User volunteer) {
+        for (ReliefRequest request : reliefRequests) {
+            if (volunteer.getUuid().equals(request.getAssignedVolunteerID())) {
+                return request;
+            }
         }
         return null;
     }

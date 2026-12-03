@@ -54,7 +54,7 @@ public class HurricaneReliefApplication {
             String username, String password, String email,
             String dateOfBirth, String address, String city, String state, 
             String zipCode, String language, boolean isAdmin, UserType userType,
-            ArrayList<Skills> skills, boolean firstResponder, boolean canSwim, boolean isShelterOwner) {
+            Skills skills, boolean firstResponder, boolean canSwim, boolean isShelterOwner) {
 
         return userList.addVolunteer(firstName, lastName, username, password,
                 email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType,
@@ -81,27 +81,6 @@ public class HurricaneReliefApplication {
         if (currentUser instanceof Volunteer) {
             ((Volunteer) currentUser).setShelterOwner(isShelterOwner);
             return true;
-        }
-        return false;
-    }
-
-    public boolean getFirstResponder() {
-        if (currentUser instanceof Volunteer) {
-            return ((Volunteer) currentUser).isFirstResponder();
-        }
-        return false;
-    }
-
-    public boolean getCanSwim() {
-        if (currentUser instanceof Volunteer) {
-            return ((Volunteer) currentUser).canSwim();
-        }
-        return false;
-    }
-
-    public boolean getIsShelterOwner() {
-        if (currentUser instanceof Volunteer) {
-            return ((Volunteer) currentUser).isShelterOwner();
         }
         return false;
     }
@@ -146,6 +125,10 @@ public class HurricaneReliefApplication {
         return reliefRequestList.addReliefRequest(user, isIndoors, isMobile, needsMedicalAssistance, stayingHome, hasPet, skillsNeed);
     }
 
+    public boolean addReliefRequest(ReliefRequest request) {
+        return reliefRequestList.addReliefRequest(request);
+    }
+
     /**
      * addPartyMember adds a party member to the relief request
      * @param request relief request
@@ -177,6 +160,10 @@ public class HurricaneReliefApplication {
      */
     public Shelter closestMatchingShelter(int numPeople, ReliefRequest reliefRequest) throws IOException, InterruptedException {
         return ShelterList.getInstance().closestMatchingShelter(numPeople, reliefRequest);
+    }
+
+    private ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {  
+        return ReliefRequestList.getInstance().matchingSkillReliefRequest(skill);
     }
 
     /**
@@ -335,6 +322,10 @@ public class HurricaneReliefApplication {
     public ReliefRequest getReliefRequest(User user) {
         return reliefRequestList.getReliefRequest(user);
     } 
+
+    public ReliefRequest getAssignedRequest(User volunteer) {
+        return reliefRequestList.getAssignedRequest(volunteer);
+    }
 
     public ArrayList<ReliefRequest> getReliefRequests() {
         return reliefRequestList.getReliefRequests();

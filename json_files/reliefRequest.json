@@ -1,5 +1,6 @@
 [
     {
+        "assignedVolunteerID": "ab877ba6-9f5b-4a33-b2d1-2b7c179a852e",
         "zipCode": "29407",
         "hasPet": "true",
         "skillsNeed": "TRANSPORTATION",
@@ -39,7 +40,55 @@
             }
         ],
         "isIndoors": "true",
-        "status": "IN_PROGRESS",
-        "assignedVolunteerID": "ab877ba6-9f5b-4a33-b2d1-2b7c179a852e"
+        "status": "IN_PROGRESS"
+    },
+    {
+        "assignedVolunteerID": "null",
+        "zipCode": "29200",
+        "hasPet": "false",
+        "skillsNeed": "FLOOD_RESCUE",
+        "needsMedicalAssistance": "false",
+        "address": "90 Washington Dr",
+        "city": "Charleston",
+        "uuid": "2e95a0fa-30bc-405d-94d8-76e38a607132",
+        "estimatedArrivalMinutes": "0",
+        "stayingHome": "false",
+        "userUUID": "ea98a174-745c-4e6d-bee3-4b7a7af9283a",
+        "state": "SC",
+        "isMobile": "false",
+        "partyMembers": [
+            {
+                "needsMedicalAssistance": "false",
+                "name": "Sam Sue",
+                "yearBorn": "2001",
+                "type": "PERSON"
+            },
+            {
+                "needsMedicalAssistance": "false",
+                "name": "Marie Sue",
+                "yearBorn": "1956",
+                "type": "PERSON"
+            },
+            {
+                "needsMedicalAssistance": "false",
+                "name": "Caroline Sue",
+                "yearBorn": "2007",
+                "type": "PERSON"
+            },
+            {
+                "needsMedicalAssistance": "false",
+                "name": "Susan Sue",
+                "yearBorn": "2017",
+                "type": "PERSON"
+            },
+            {
+                "needsMedicalAssistance": "false",
+                "name": "Ginger",
+                "yearBorn": "2019",
+                "type": "CAT"
+            }
+        ],
+        "isIndoors": "false",
+        "status": "SUBMITTED"
     }
 ]

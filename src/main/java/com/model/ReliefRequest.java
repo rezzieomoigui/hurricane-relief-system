@@ -122,7 +122,7 @@ public class ReliefRequest {
         this.estimatedArrivalMinutes = 0;
         this.stayingHome = false;
         this.hasPet = false;
-        this.skillsNeed = Skills.NONE;
+        this.skillsNeed = null;
         this.assignedVolunteerID = null;
         this.assignedShelterID = null;
     }

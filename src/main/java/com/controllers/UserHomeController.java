@@ -1,5 +1,6 @@
 package com.controllers;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -8,10 +9,12 @@ import com.model.ReliefRequest;
 import com.model.User;
 import com.model.UserList;
 import com.model.Volunteer;
+import com.relief_system.App;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
@@ -47,6 +50,9 @@ public class UserHomeController implements Initializable {
         System.out.println(currentUser.getUsername());
         ReliefRequest request = application.getReliefRequest(currentUser);
         UserList userList = application.getUserList();
+        if (request == null) {
+            return;
+        }
         if (request.getAssignedVolunteerID() == null) {
             lbl_volunteer.setText("Pending");
             lbl_arrival.setText(".....");
@@ -65,5 +71,10 @@ public class UserHomeController implements Initializable {
             circle_assigned.setFill(Color.BLACK);
             circle_completed.setFill(Color.BLACK);
         }
+    }
+
+    @FXML
+    private void btnGetHelpClicked(MouseEvent event) throws IOException {
+        App.setRoot("makeRequest");
     }
 }

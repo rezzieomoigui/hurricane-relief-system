@@ -6,6 +6,7 @@ module com.relief_system {
     requires java.net.http;
     requires com.fasterxml.jackson.databind;
     requires javafx.graphics;
+    requires javafx.web;
     //requires org.junit.jupiter.api;
 
     //opens com.libary to javafx.fml;

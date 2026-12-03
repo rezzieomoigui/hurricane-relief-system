@@ -17,6 +17,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 
 /**
  * SecondaryController class handles the secondary view of the application
@@ -26,8 +30,16 @@ public class LoginController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // No initialization is required.
+        DoubleBinding scale = (DoubleBinding) Bindings.min(windowContainer.widthProperty().divide(800.0), windowContainer.heightProperty().divide(600.0));
+        designPane.scaleXProperty().bind(scale);
+        designPane.scaleYProperty().bind(scale);
     }
+
+    @FXML 
+    private StackPane windowContainer;
+
+    @FXML
+    private Pane designPane;
 
     @FXML
     private TextField txt_username;
