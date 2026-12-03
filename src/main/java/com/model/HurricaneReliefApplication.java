@@ -158,6 +158,10 @@ public class HurricaneReliefApplication {
         return ShelterList.getInstance().closestMatchingShelter(numPeople, reliefRequest);
     }
 
+    private ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {  
+        return ReliefRequestList.getInstance().matchingSkillReliefRequest(skill);
+    }
+
     /**
      * assignReliefRequest assigns a relief request to a specific volunteer
      * @param numPeople number of people in relief request

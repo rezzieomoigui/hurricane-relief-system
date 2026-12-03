@@ -182,7 +182,7 @@ public class ReliefRequestList {
      * @param skill user skill
      * @return arrayList of relief requests containing given skill
      */
-    private ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {
+    public ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {
         ArrayList<ReliefRequest> matchingRequests = new ArrayList<ReliefRequest>();
         for( ReliefRequest reliefRequest : reliefRequests ) {
             if ( reliefRequest.getSkillsNeed() == skill )

@@ -10,6 +10,8 @@ import com.model.ReliefRequest;
 import com.relief_system.App;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 
 import javafx.fxml.Initializable;
 
@@ -37,13 +39,10 @@ public class VolunteerDashboardController implements Initializable {
             String indoors = request.getIsIndoors() ? "Indoors" : "Outdoors";
             String mobile = request.getIsMobile() ? "Mobile" : "Not Mobile";
             String medicalAssistance = request.getNeedsMedicalAssistance() ? "Needs Medical Assistance" : "No Medical Assistance";
-            notes.setText(pet + ", " + home + ", " + indoors + ", " + mobile + ", " + medicalAssistance);
-        } else {
-            victim.setText("No current assignment");
-            help_needed.setText("N/A");
-            address.setText("N/A");
-            notes.setText("Requests will appear here once assigned.");
+            notes.setText(pet + ", " + home + ", " + indoors + ",");
+            notes2.setText(mobile + ", " + medicalAssistance);
         }
+        app.matchingSkillReliefRequest(app.getCurrentUser().getSkills().get(0));
     }
 
     @FXML
@@ -87,6 +86,48 @@ public class VolunteerDashboardController implements Initializable {
 
     @FXML 
     private Label notes;
+
+    @FXML 
+    private Label notes2;
+
+    @FXML 
+    private Label request_type_R1;
+
+    @FXML 
+    private Label request_type_R2;
+
+    @FXML 
+    private Label request_type_R3;
+
+    @FXML 
+    private Label address_R1;
+
+    @FXML 
+    private Label address_R2;
+
+    @FXML 
+    private Label address_R3;
+
+    @FXML 
+    private Label number_of_party_members_R1;
+
+    @FXML 
+    private Label number_of_party_members_R2;
+
+    @FXML 
+    private Label number_of_party_members_R3;
+
+    @FXML 
+    private Button btn_select_request;
+
+    @FXML 
+    private CheckBox select_R1;
+
+    @FXML 
+    private CheckBox select_R2;
+
+    @FXML 
+    private CheckBox select_R3;
 
     @FXML 
     private Label lbl_error;
