@@ -25,47 +25,59 @@ import javafx.scene.layout.StackPane;
 import com.model.ShelterList;
 import com.model.ReliefRequest;
 import com.model.Shelter;
+import javafx.scene.layout.VBox;
 
 public class findSheltersController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        DoubleBinding scale = (DoubleBinding) Bindings.min(windowContainer.widthProperty().divide(800.0), windowContainer.heightProperty().divide(600.0));
+        DoubleBinding scale = (DoubleBinding) Bindings.min(windowContainer.widthProperty().divide(900.0), windowContainer.heightProperty().divide(750.0));
         designPane.scaleXProperty().bind(scale);
         designPane.scaleYProperty().bind(scale);
 
         HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
         ReliefRequest request = app.getReliefRequest(app.getCurrentUser());
-        if (request == null) {
-            lbl_error.setText("Create a relief request before viewing matching shelters.");
-            return;
-        }
+        type1.setText("No matching shelters found.");
+        status1.setText("");
+        address1.setText("");
+        type2.setText("No matching shelters found.");
+        status2.setText("");
+        address2.setText("");
+        type3.setText("No matching shelters found.");
+        status3.setText("");
+        address3.setText("");
         try {
             int numPeople = app.getNumPeople(request);
             ArrayList<Shelter> excludedShelters = new ArrayList<>();
             Shelter shelter1 = app.closestMatchingShelters(numPeople, request, excludedShelters);
             if (shelter1 != null) {
+                type1.setText(String.valueOf(shelter1.getShelterType()));
                 status1.setText("Status: " + shelter1.getStatus());
                 address1.setText(shelter1.getAddress());
                 excludedShelters.add(shelter1);
             } else {
-                status1.setText("No matching shelters found.");
+                type1.setText("No matching shelters found.");
+                status1.setText("");
                 address1.setText("");
             }
             Shelter shelter2 = app.closestMatchingShelters(numPeople, request, excludedShelters);
             if (shelter2 != null) {
+                type2.setText(String.valueOf(shelter2.getShelterType()));
                 status2.setText("Status: " + shelter2.getStatus());
                 address2.setText(shelter2.getAddress());
                 excludedShelters.add(shelter2);
             } else {
-                status2.setText("No matching shelters found.");
+                type2.setText("No matching shelters found.");
+                status2.setText("");
                 address2.setText("");
             }
             Shelter shelter3 = app.closestMatchingShelters(numPeople, request, excludedShelters);
             if (shelter3 != null) {
+                type3.setText(String.valueOf(shelter3.getShelterType()));
                 status3.setText("Status: " + shelter3.getStatus());
                 address3.setText(shelter3.getAddress());
             } else {
-                status3.setText("No matching shelters found.");
+                type3.setText("No matching shelters found.");
+                status3.setText("");
                 address3.setText("");
             }
         } catch (IOException | InterruptedException e) {
@@ -77,7 +89,7 @@ public class findSheltersController implements Initializable {
     private StackPane windowContainer;
 
     @FXML
-    private Pane designPane;
+    private VBox designPane;
     
     @FXML 
     private TextField zipCodeField;
@@ -108,6 +120,15 @@ public class findSheltersController implements Initializable {
 
     @FXML 
     private Label address3;
+
+    @FXML 
+    private Label type1;
+
+    @FXML 
+    private Label type2;
+
+    @FXML 
+    private Label type3;
 
     @FXML 
     private Label lbl_error;

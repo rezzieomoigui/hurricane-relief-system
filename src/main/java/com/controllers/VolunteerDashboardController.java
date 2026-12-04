@@ -8,6 +8,8 @@ import javafx.scene.input.MouseEvent;
 
 import com.model.HurricaneReliefApplication;
 import com.model.ReliefRequest;
+import com.model.ReliefRequestList;
+import com.model.ReliefRequestStatus;
 import com.model.User;
 import com.model.Volunteer;
 import com.relief_system.App;
@@ -28,6 +30,7 @@ public class VolunteerDashboardController implements Initializable {
     private ReliefRequest suggestedRequest1;
     private ReliefRequest suggestedRequest2;
     private ReliefRequest suggestedRequest3;
+    private ArrayList<ReliefRequest> reliefRequests;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -41,11 +44,18 @@ public class VolunteerDashboardController implements Initializable {
         volunteer_name.setText(app.getCurrentUser().getFirstName() + " " + app.getCurrentUser().getLastName());
         //requests_completed.setText(String.valueOf(app.getRequestsCompleted()));
         //open_requests.setText(String.valueOf(app.getOpenRequests()));
-        victim.setText("No current assignment");
+        User currentUser1 = app.getCurrentUser();
+        if (currentUser1 instanceof Volunteer) {
+            Volunteer volunteer1 = (Volunteer) currentUser1;
+        requests_completed.setText(String.valueOf(app.getReliefRequestsComplete(ReliefRequestStatus.COMPLETED, volunteer1)));
+        open_requests.setText(String.valueOf(app.getReliefRequestsOpen(ReliefRequestStatus.SUBMITTED)));
+        }
+        victim.setText("");
         help_needed.setText("");
         address.setText("");
         notes.setText("Requests will appear here once assigned.");
         notes2.setText("Please check back later.");
+        status.setText("No current assignment");
         if (request != null) {
             status.setText(String.valueOf(request.getStatus()));
             if (request.getPartyMembers() != null && !request.getPartyMembers().isEmpty()) {
@@ -117,7 +127,18 @@ public class VolunteerDashboardController implements Initializable {
     private Pane designPane;
 
     @FXML 
-    private void btnSelectRequestClicked() throws IOException {
+    public void btnFindSheltersClicked(MouseEvent event) throws IOException {
+        HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
+        ReliefRequest request = app.getAssignedRequest(app.getCurrentUser());
+        if (request == null) {
+            lbl_error.setText("Select a relief request before viewing matching shelters.");
+            return;
+        }
+        App.setRoot("findShelters");
+    }
+
+    @FXML 
+    public void btnSelectRequestClicked() throws IOException {
         HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
         ReliefRequest request = app.getAssignedRequest(app.getCurrentUser());
         Volunteer volunteer = null;
@@ -142,27 +163,15 @@ public class VolunteerDashboardController implements Initializable {
             selectedRequest = suggestedRequest3;
         }
 
-        if (selectedRequest == null) {
-            lbl_error.setText("Please select a request to view.");
+        boolean assigned = app.assignRequestToCurrentVolunteer(selectedRequest);
+        if (!assigned) {
+            lbl_error.setText("Unable to assign this request.");
             return;
         }
-
-        try {
-            boolean assigned = app.assignReliefRequest(app.getNumPeople(selectedRequest), selectedRequest, volunteer);
-            if (!assigned) {
-                lbl_error.setText(
-                    "Could not assign this request. Check shelter availability."
-                );
-                return;
-            }
-            App.setRoot("volunteerDashboard");
-
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-
-            lbl_error.setText(
-                "Request assignment was interrupted. Please try again."
-            );
+        boolean saved = app.save();
+        App.setRoot("volunteerDashboard");
+        if (!saved) {
+            lbl_error.setText("Assignment could not be saved properly.");
         }
     }
 

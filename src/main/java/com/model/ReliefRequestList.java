@@ -79,6 +79,26 @@ public class ReliefRequestList {
         return null;
     }
 
+    public int getReliefRequestsComplete(ReliefRequestStatus status, Volunteer volunteer) {
+        int num = 0;
+        for (ReliefRequest reliefRequest : reliefRequests) {
+            if (reliefRequest.getStatus().equals(ReliefRequestStatus.COMPLETED) && volunteer.getUuid().equals(reliefRequest.getAssignedVolunteerID())) {
+                num += 1;
+            }
+        }
+        return num;
+    }
+
+    public int getReliefRequestsOpen(ReliefRequestStatus status) {
+        int num = 0;
+        for (ReliefRequest reliefRequest : reliefRequests) {
+            if (reliefRequest.getStatus().equals(ReliefRequestStatus.SUBMITTED)) {
+                num += 1;
+            }
+        }
+        return num;
+    }
+
     public int getNumPeople(ReliefRequest request) {
         return Integer.parseInt(request.getNumPeople());
     }

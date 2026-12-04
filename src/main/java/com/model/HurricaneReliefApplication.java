@@ -178,6 +178,27 @@ public class HurricaneReliefApplication {
         return ReliefRequestList.getInstance().matchingSkillReliefRequest(skill);
     }
 
+    public boolean assignRequestToCurrentVolunteer(ReliefRequest request) {
+        if (!(currentUser instanceof Volunteer) || request == null || getAssignedRequest(currentUser) != null) {
+            return false;
+        }
+        if (request.getStatus() != ReliefRequestStatus.SUBMITTED) {
+            return false;
+        }
+        Volunteer volunteer = (Volunteer) currentUser;
+        request.setAssignedVolunteer(volunteer);
+        request.setStatus(ReliefRequestStatus.ASSIGNED);
+        return true;
+    }
+
+    public int getReliefRequestsComplete(ReliefRequestStatus status, Volunteer volunteer) {
+        return reliefRequestList.getReliefRequestsComplete(status, volunteer);
+    }
+
+    public int getReliefRequestsOpen(ReliefRequestStatus status) {
+        return reliefRequestList.getReliefRequestsOpen(status);
+    }
+
     /**
      * assignReliefRequest assigns a relief request to a specific volunteer
      * @param numPeople number of people in relief request
