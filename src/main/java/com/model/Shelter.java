@@ -246,11 +246,9 @@ public class Shelter {
      * Sets the current number of occupants.
      * @param numberOfOccupants number of occupants
      */
-    public void setNumberOfOccupants(int numberOfOccupants, boolean isAdmin) {
+    public void setNumberOfOccupants(int numberOfOccupants) {
         // we do not set the number of occupants using the occupant list because 
         // some occupants in the occupany list are pets
-        if (!isAdmin)
-            return;
         if (numberOfOccupants < 0
                 || numberOfOccupants > maxNumberOfOccupants) {
             throw new IllegalArgumentException(

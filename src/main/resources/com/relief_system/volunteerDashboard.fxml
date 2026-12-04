@@ -7,179 +7,199 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.Group?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerDashboardController">
+<StackPane fx:id="windowContainer" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerDashboardController">
    <children>
-      <Rectangle fill="WHITE" height="60.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="800.0" />
-      <Text fill="#102f42" layoutX="46.0" layoutY="42.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ReliefReach">
-         <font>
-            <Font name="System Bold" size="32.0" />
-         </font>
-      </Text>
-      <Text fill="#102f42" layoutX="14.0" layoutY="101.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Thanks for helping, ">
-         <font>
-            <Font name="System Bold" size="24.0" />
-         </font>
-      </Text>
-      <Pane layoutY="137.0" prefHeight="100.0" prefWidth="800.0">
+      <Group>
          <children>
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="293.0" layoutY="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="215.0" />
-            <Text layoutX="303.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Number of Requests Completed" />
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="50.0" layoutY="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="215.0" />
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="536.0" layoutY="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="215.0" />
-            <Text layoutX="546.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Open Requests Near You" />
-            <Text layoutX="60.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="People Helped" />
-            <Label fx:id="people_helped" layoutX="60.0" layoutY="46.0" text="Label">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-            </Label>
-            <Label fx:id="requests_completed" layoutX="303.0" layoutY="46.0" text="Label">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-            </Label>
-            <Label fx:id="open_requests" layoutX="546.0" layoutY="46.0" text="Label">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-            </Label>
+            <Pane fx:id="designPane" maxHeight="Infinity" maxWidth="Infinity" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0">
+               <children>
+                  <Label fx:id="lbl_error" layoutX="40.0" layoutY="578.0" prefWidth="720.0" wrapText="true" textFill="#B42318" />
+                  <Pane prefHeight="100.0" prefWidth="800.0">
+                     <children>
+                        <Rectangle fill="WHITE" height="60.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="800.0" />
+                        <Text fill="#102f42" layoutX="46.0" layoutY="42.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ReliefReach">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Text>
+                        <Text fill="#102f42" layoutX="14.0" layoutY="101.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Thanks for helping, ">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Text>
+                        <Pane layoutY="137.0" prefHeight="100.0" prefWidth="800.0">
+                           <children>
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="293.0" layoutY="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="215.0" />
+                              <Text layoutX="303.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Number of Requests Completed" />
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="50.0" layoutY="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="215.0" />
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="536.0" layoutY="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="215.0" />
+                              <Text layoutX="546.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Open Requests Near You" />
+                              <Text layoutX="60.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="People Helped" />
+                              <Label fx:id="people_helped" layoutX="60.0" layoutY="46.0" text="Label">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="requests_completed" layoutX="303.0" layoutY="46.0" text="Label">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="open_requests" layoutX="546.0" layoutY="46.0" text="Label">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </Pane>
+                        <Pane layoutX="37.0" layoutY="237.0" prefHeight="345.0" prefWidth="358.0">
+                           <children>
+                              <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="319.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="332.0" />
+                              <Text fill="#102f42" layoutX="25.0" layoutY="50.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your Current Assignment">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Text>
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="28.0" layoutY="64.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="142.0" />
+                              <Text layoutX="33.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Requested by:">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Text>
+                              <Label fx:id="victim" layoutX="33.0" layoutY="94.0" maxWidth="133.0" prefHeight="19.0" prefWidth="133.0" text="Label">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="189.0" layoutY="64.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="142.0" />
+                              <Text layoutX="198.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Help Needed:">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Text>
+                              <Label fx:id="help_needed" layoutX="198.0" layoutY="94.0" maxWidth="124.0" prefHeight="19.0" prefWidth="124.0" text="Label">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="28.0" layoutY="136.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="302.0" />
+                              <Text layoutX="33.0" layoutY="155.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Address:">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Text>
+                              <Label fx:id="address" layoutX="33.0" layoutY="164.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="29.0" layoutY="208.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="302.0" />
+                              <Text layoutX="33.0" layoutY="228.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Notes:">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Text>
+                              <Label fx:id="notes" layoutX="33.0" layoutY="231.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="status" layoutX="38.0" layoutY="291.0" text="Label" textAlignment="RIGHT" textFill="#102f42">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="notes2" layoutX="33.0" layoutY="248.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="btn_select_request1" layoutX="203.0" layoutY="280.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="124.0" text="Find Shelters">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </Pane>
+                        <Pane layoutX="400.0" layoutY="237.0" prefHeight="345.0" prefWidth="358.0">
+                           <children>
+                              <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="319.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="332.0" />
+                              <Text fill="#102f42" layoutX="25.0" layoutY="50.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Available Relief Requests">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Text>
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="29.0" layoutY="64.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="302.0" />
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="29.0" layoutY="136.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="302.0" />
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="28.0" layoutY="208.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="302.0" />
+                              <Label fx:id="request_type_R1" layoutX="34.0" layoutY="64.0" text="Label">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="address_R1" layoutX="34.0" layoutY="86.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="number_of_party_members_R1" layoutX="34.0" layoutY="102.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <CheckBox fx:id="select_R1" layoutX="309.0" layoutY="68.0" mnemonicParsing="false" />
+                              <CheckBox fx:id="select_R2" layoutX="309.0" layoutY="140.0" mnemonicParsing="false" />
+                              <CheckBox fx:id="select_R3" layoutX="309.0" layoutY="212.0" mnemonicParsing="false" />
+                              <Label fx:id="request_type_R2" layoutX="34.0" layoutY="136.0" text="Label">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="address_R2" layoutX="35.0" layoutY="157.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="number_of_party_members_R2" layoutX="35.0" layoutY="173.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="request_type_R3" layoutX="34.0" layoutY="208.0" text="Label">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="address_R3" layoutX="35.0" layoutY="229.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="number_of_party_members_R3" layoutX="35.0" layoutY="245.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="btn_select_request" layoutX="119.0" layoutY="278.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="124.0" text="Select Request" onAction="#btnSelectRequestClicked" textFill="WHITE">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </Pane>
+                        <Label fx:id="volunteer_name" layoutX="239.0" layoutY="75.0" text="Label" textFill="#102f42">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </Pane>
+               </children>
+            </Pane>
          </children>
-      </Pane>
-      <Pane layoutX="37.0" layoutY="237.0" prefHeight="345.0" prefWidth="358.0">
-         <children>
-            <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="319.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="332.0" />
-            <Text fill="#102f42" layoutX="25.0" layoutY="50.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your Current Assignment">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-            </Text>
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="28.0" layoutY="64.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="142.0" />
-            <Text layoutX="33.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Requested by:">
-               <font>
-                  <Font size="11.0" />
-               </font>
-            </Text>
-            <Label fx:id="victim" layoutX="33.0" layoutY="94.0" maxWidth="133.0" prefHeight="19.0" prefWidth="133.0" text="Label">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="189.0" layoutY="64.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="142.0" />
-            <Text layoutX="198.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Help Needed:">
-               <font>
-                  <Font size="11.0" />
-               </font>
-            </Text>
-            <Label fx:id="help_needed" layoutX="198.0" layoutY="94.0" maxWidth="124.0" prefHeight="19.0" prefWidth="124.0" text="Label">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="28.0" layoutY="136.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="302.0" />
-            <Text layoutX="33.0" layoutY="155.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Address:">
-               <font>
-                  <Font size="11.0" />
-               </font>
-            </Text>
-            <Label fx:id="address" layoutX="33.0" layoutY="164.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="29.0" layoutY="208.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="302.0" />
-            <Text layoutX="33.0" layoutY="228.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Notes:">
-               <font>
-                  <Font size="11.0" />
-               </font>
-            </Text>
-            <Label fx:id="notes" layoutX="33.0" layoutY="231.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-            <Label fx:id="status" layoutX="25.0" layoutY="291.0" text="Label" textAlignment="RIGHT" textFill="#102f42">
-               <font>
-                  <Font name="System Bold" size="14.0" />
-               </font>
-            </Label>
-            <Label fx:id="notes2" layoutX="33.0" layoutY="248.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-         </children>
-      </Pane>
-      <Pane layoutX="400.0" layoutY="237.0" prefHeight="345.0" prefWidth="358.0">
-         <children>
-            <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="319.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="332.0" />
-            <Text fill="#102f42" layoutX="25.0" layoutY="50.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Available Relief Requests">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-            </Text>
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="29.0" layoutY="64.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="302.0" />
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="29.0" layoutY="136.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="302.0" />
-            <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="28.0" layoutY="208.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="302.0" />
-            <Label fx:id="request_type_R1" layoutX="34.0" layoutY="64.0" text="Label">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font>
-            </Label>
-            <Label fx:id="address_R1" layoutX="34.0" layoutY="86.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-            <Label fx:id="number_of_party_members_R1" layoutX="34.0" layoutY="102.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-            <CheckBox fx:id="select_R1" layoutX="309.0" layoutY="68.0" mnemonicParsing="false" />
-            <CheckBox fx:id="select__R2" layoutX="309.0" layoutY="140.0" mnemonicParsing="false" />
-            <CheckBox fx:id="select_R3" layoutX="309.0" layoutY="212.0" mnemonicParsing="false" />
-            <Label fx:id="request_type_R2" layoutX="34.0" layoutY="136.0" text="Label">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font>
-            </Label>
-            <Label fx:id="address_R2" layoutX="35.0" layoutY="157.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-            <Label fx:id="number_of_party_members_R2" layoutX="35.0" layoutY="173.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-            <Label fx:id="request_type_R3" layoutX="34.0" layoutY="208.0" text="Label">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font>
-            </Label>
-            <Label fx:id="address_R3" layoutX="35.0" layoutY="229.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-            <Label fx:id="number_of_party_members_R3" layoutX="35.0" layoutY="245.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="10.0" />
-               </font>
-            </Label>
-            <Button fx:id="btn_select_request" layoutX="119.0" layoutY="278.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="124.0" text="Select Request">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-         </children>
-      </Pane>
-      <Label fx:id="volunteer_name" layoutX="239.0" layoutY="75.0" text="Label" textFill="#102f42">
-         <font>
-            <Font name="System Bold" size="24.0" />
-         </font>
-      </Label>
+      </Group>
    </children>
-</Pane>
+</StackPane>

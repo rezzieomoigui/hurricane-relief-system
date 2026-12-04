@@ -85,6 +85,14 @@ public class HurricaneReliefApplication {
         return false;
     }
 
+    public boolean minimalSpaceLeft(Shelter shelter) {
+        return shelterList.minimalSpaceLeft(shelter);
+    }
+
+    public int getNumPeople(ReliefRequest request) {
+        return reliefRequestList.getNumPeople(request);
+    }
+
     /**
      * login method logs in a user
      * @param username user username
@@ -162,7 +170,11 @@ public class HurricaneReliefApplication {
         return ShelterList.getInstance().closestMatchingShelter(numPeople, reliefRequest);
     }
 
-    private ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {  
+    public Shelter closestMatchingShelters(int numPeople, ReliefRequest reliefRequest, ArrayList<Shelter> excludedShelters) throws IOException, InterruptedException {
+        return ShelterList.getInstance().closestMatchingShelters(numPeople, reliefRequest, excludedShelters);
+    }
+
+    public ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {  
         return ReliefRequestList.getInstance().matchingSkillReliefRequest(skill);
     }
 
@@ -171,12 +183,11 @@ public class HurricaneReliefApplication {
      * @param numPeople number of people in relief request
      * @param reliefRequest relief request
      * @param volunteer volunteer to assign to request
-     * @param isAdmin checks if they are admin
      * @return boolean representing if the relief request was assigned properly
      * @throws InterruptedException
      */
-    public boolean assignReliefRequest(int numPeople, ReliefRequest reliefRequest, Volunteer volunteer, boolean isAdmin) throws InterruptedException {
-        return ShelterList.getInstance().assignReliefRequest(numPeople, reliefRequest, volunteer, isAdmin);
+    public boolean assignReliefRequest(int numPeople, ReliefRequest reliefRequest, Volunteer volunteer) throws InterruptedException {
+        return ShelterList.getInstance().assignReliefRequest(numPeople, reliefRequest, volunteer);
     }
 
     /**
@@ -347,10 +358,9 @@ public class HurricaneReliefApplication {
      * setNumberOfOccupants sets the number of occupants
      * @param shelter shelter
      * @param numberOfOccupants number of occupants at shelter
-     * @param isAdmin checks if they are an administrator 
      */
-    public void setNumberOfOccupants(Shelter shelter, int numberOfOccupants, boolean isAdmin) {
-        shelter.setNumberOfOccupants(numberOfOccupants, isAdmin);
+    public void setNumberOfOccupants(Shelter shelter, int numberOfOccupants) {
+        shelter.setNumberOfOccupants(numberOfOccupants);
     }
 
     /**

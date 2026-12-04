@@ -79,6 +79,10 @@ public class ReliefRequestList {
         return null;
     }
 
+    public int getNumPeople(ReliefRequest request) {
+        return Integer.parseInt(request.getNumPeople());
+    }
+
     /**
      * Gives suggested request based on location
      * @param User the user who needs a suggested request
@@ -93,7 +97,7 @@ public class ReliefRequestList {
         // first select requests with needed Skills that match the Volunteer's 
         ArrayList<ReliefRequest> matchingRequests = matchingSkillReliefRequest(volunteer.getSkills());
         if (matchingRequests.isEmpty())
-            matchingRequests = reliefRequests;
+            return null;
         Address[] addresses = ReliefRequestAddresses(matchingRequests);
         MapTools mapTools = MapTools.getInstance();
         // then select the closest address out of the matching requests
@@ -189,8 +193,9 @@ public class ReliefRequestList {
     public ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {
         ArrayList<ReliefRequest> matchingRequests = new ArrayList<ReliefRequest>();
         for( ReliefRequest reliefRequest : reliefRequests ) {
-            if ( reliefRequest.getSkillsNeed() == skill )
+            if ( reliefRequest.getSkillsNeed() == skill && reliefRequest.getStatus() == ReliefRequestStatus.SUBMITTED ) {
                 matchingRequests.add(reliefRequest);
+            }
         }
         return matchingRequests;
     }

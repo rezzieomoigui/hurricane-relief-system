@@ -14,8 +14,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-
-<StackPane xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="900.0">
          <children>
@@ -24,7 +23,7 @@
                   <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
                </padding>
                <children>
-                  <Label style="-fx-font-weight: bold;" text="ReliefReach" textFill="#0f8178">
+                  <Label style="-fx-font-weight: bold;" text="ReliefReach" textFill="#102f42">
                      <font>
                         <Font size="35.0" />
                      </font>
@@ -89,7 +88,7 @@
                                  <children>
                                     <Label prefHeight="32.0" prefWidth="618.0" style="-fx-font-weight: Bold;" text="Shelter availability can change. Please call before traveling." textFill="#d70202">
                                        <font>
-                                          <Font size="22.0" />
+                                          <Font size="20.0" />
                                        </font>
                                     </Label>
                                  </children>
@@ -101,14 +100,14 @@
                         </VBox>
                         <HBox layoutX="31.0" layoutY="146.0" prefHeight="39.0" prefWidth="202.0">
                            <children>
-                              <TextField prefHeight="40.0" prefWidth="450.0" promptText="Enter city, ZIP code, or address" />
+                              <TextField fx:id="zipCodeField" prefHeight="40.0" prefWidth="450.0" promptText="Enter zip code" />
                            </children>
                         </HBox>
-                        <Button layoutX="244.0" layoutY="154.0" lineSpacing="12.0" mnemonicParsing="false" text="Search Shelters" />
+                        <Button fx:id="searchShelters" layoutX="244.0" layoutY="154.0" lineSpacing="12.0" mnemonicParsing="false" text="Search Shelters" />
                         <ComboBox layoutX="363.0" layoutY="154.0" prefWidth="150.0" promptText="Within 25 miles" />
-                        <CheckBox layoutX="550.0" layoutY="158.0" mnemonicParsing="false" text="Pets Welcome" />
-                        <CheckBox layoutX="683.0" layoutY="158.0" mnemonicParsing="false" text="Accessible Entrance" />
-                        <Label layoutX="31.0" layoutY="185.0" prefHeight="34.0" prefWidth="257.0" style="-fx-font-weight: Bold;" text="3 example shelters ">
+                        <CheckBox fx:id="petsWelcome" layoutX="550.0" layoutY="158.0" mnemonicParsing="false" text="Pets Welcome" />
+                        <CheckBox fx:id="accessible" layoutX="683.0" layoutY="158.0" mnemonicParsing="false" text="Accessible Entrance" />
+                        <Label layoutX="31.0" layoutY="185.0" prefHeight="34.0" prefWidth="257.0" style="-fx-font-weight: Bold;" text="Shelter Options">
                            <font>
                               <Font size="21.0" />
                            </font>
@@ -145,18 +144,18 @@
                               </Label>
                            </children>
                         </HBox>
-                        <Label layoutX="92.0" layoutY="258.0" style="-fx-padding: 5 10 5 10; -fx-background-radius: 15; -fx-background-color: #E0F2E9;" text="Reported open" />
+                        <Label fx:id="status1" layoutX="92.0" layoutY="258.0" style="-fx-padding: 5 10 5 10; -fx-background-radius: 15; -fx-background-color: #E0F2E9;" text="Reported open" />
                         <Button layoutX="345.0" layoutY="380.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="116.0" text="View Details" />
                         <Button layoutX="345.0" layoutY="413.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="116.0" text="Directions" />
-                        <Label layoutX="86.0" layoutY="391.0" style="-fx-padding: 5 10 5 10; -fx-background-radius: 15; -fx-background-color: #FDE68A;" text="Limited space" />
+                        <Label fx:id="status2" layoutX="86.0" layoutY="391.0" style="-fx-padding: 5 10 5 10; -fx-background-radius: 15; -fx-background-color: #FDE68A;" text="Limited space" />
                         <Button layoutX="345.0" layoutY="496.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="116.0" text="View Details" />
                         <Button layoutX="345.0" layoutY="527.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="116.0" text="Directions" />
-                        <Label layoutX="83.0" layoutY="519.0" style="-fx-padding: 5 10 5 10; -fx-background-radius: 15; -fx-background-color: #D1D5DB;" text="Status unconfirmed" />
-                        <Label layoutX="96.0" layoutY="286.0" text="100 River Avenue" />
+                        <Label fx:id="status3" layoutX="83.0" layoutY="519.0" style="-fx-padding: 5 10 5 10; -fx-background-radius: 15; -fx-background-color: #D1D5DB;" text="Status unconfirmed" />
+                        <Label fx:id="address1" layoutX="96.0" layoutY="286.0" text="100 River Avenue" />
                         <Label layoutX="98.0" layoutY="306.0" text="1.2 mi away - Updated 15 mins ago" />
-                        <Label layoutX="89.0" layoutY="417.0" text="200 Northside Road" />
+                        <Label fx:id="address2" layoutX="89.0" layoutY="417.0" text="200 Northside Road" />
                         <Label layoutX="87.0" layoutY="429.0" prefHeight="17.0" prefWidth="202.0" text="3.4 mi away - Updated 30 min ago" />
-                        <Label layoutX="97.0" layoutY="544.0" text="100 River Avenue" />
+                        <Label fx:id="address3" layoutX="97.0" layoutY="544.0" text="100 River Avenue" />
                         <Label layoutX="97.0" layoutY="561.0" text="5.1 mi away - Update time unavailable" />
                         <TextField layoutX="97.0" layoutY="323.0" prefHeight="9.0" prefWidth="97.0" text="Pets welcomed" />
                         <TextField layoutX="211.0" layoutY="323.0" prefHeight="25.0" prefWidth="124.0" text="Accessible entrance" />
@@ -169,7 +168,7 @@
                         </Label>
                         <Label layoutX="60.0" layoutY="380.0" text="2" />
                         <Label layoutX="63.0" layoutY="500.0" text="3" />
-                        <Label layoutX="513.0" layoutY="502.0" style="-fx-font-weight: Bold;" text="Before you go" textFill="#0f8178">
+                        <Label layoutX="513.0" layoutY="502.0" style="-fx-font-weight: Bold;" text="Before you go">
                            <font>
                               <Font size="20.0" />
                            </font>
@@ -182,6 +181,7 @@
                               <Font size="15.0" />
                            </font>
                         </Label>
+                        <Label fx:id="lbl_error" layoutX="17.0" layoutY="269.0" prefHeight="18.0" prefWidth="365.0" textAlignment="CENTER" textFill="#B42318" />
                      </children>
                   </Pane>
                </children>

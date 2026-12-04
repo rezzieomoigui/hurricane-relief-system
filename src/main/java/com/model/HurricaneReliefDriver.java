@@ -82,7 +82,7 @@ public class HurricaneReliefDriver {
         }
         System.out.println("Closest suitable shelter: ");
         System.out.println(closestShelter);
-        boolean assigned = application.assignReliefRequest(3, carterRequest, rosa, application.getCurrentUser().isAdmin());
+        boolean assigned = application.assignReliefRequest(3, carterRequest, rosa);
         System.out.println("Assignment successful? " + assigned);
         System.out.println("Updated relief request:");
         System.out.println(carterRequest);
@@ -131,7 +131,7 @@ public class HurricaneReliefDriver {
         Shelter myShelter = application.getShelter(closestShelter.getAddress(), closestShelter.getCity(), closestShelter.getState(), closestShelter.getZipCode());
         System.out.println(myShelter.toString());
         application.addShelterOccupants(myShelter, carterRequest.getPartyMembers());
-        myShelter.setNumberOfOccupants(myShelter.getNumberOfOccupants()+3, application.getCurrentUser().isAdmin());
+        myShelter.setNumberOfOccupants(myShelter.getNumberOfOccupants()+3);
         System.out.println(myShelter.toString());
         application.markCompleteRequest(carterRequest, application.getCurrentUser().isAdmin());
         System.out.println(carterRequest.toString());
