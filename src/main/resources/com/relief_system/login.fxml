@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.shape.Line?>
@@ -16,64 +19,73 @@
    <children>
       <Group>
          <children>
-            <Pane fx:id="designPane" maxHeight="Infinity" maxWidth="Infinity" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0">
+            <Pane fx:id="designPane" maxHeight="Infinity" maxWidth="Infinity" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" stylesheets="@styles.css">
                <children>
                   <Pane prefHeight="100.0">
                      <children>
                         <Rectangle fill="#102f42" height="40.0" layoutX="-5.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="805.0" />
-                        <Text fill="WHITE" layoutX="14.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CREATE ACCOUNT">
+                        <Text fill="WHITE" layoutX="14.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="SIGN IN">
                            <font>
                               <Font name="System Bold" size="24.0" />
                            </font>
                         </Text>
                         <Rectangle fill="WHITE" height="60.0" layoutX="-5.0" layoutY="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="805.0" />
-                        <Text fill="#102f42" layoutX="46.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ReliefReach">
+                        <Text fill="#102f42" layoutX="90.0" layoutY="88.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="brand" text="ReliefReach">
                            <font>
                               <Font name="System Bold" size="32.0" />
                            </font>
                         </Text>
+                        <ImageView fitHeight="50.0" fitWidth="60.0" layoutX="21.0" layoutY="47.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/app_logo.png" />
+                           </image>
+                        </ImageView>
                      </children>
                   </Pane>
                   <Pane layoutX="250.0" layoutY="125.0" prefHeight="400.0" prefWidth="550.0">
                      <children>
-                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="372.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="525.0" />
-                        <Text layoutX="148.0" layoutY="361.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New to ReliefReach?">
+                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="342.0" layoutX="37.0" layoutY="20.0" stroke="BLACK" strokeType="INSIDE" width="503.0" />
+                        <Text layoutX="148.0" layoutY="343.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New to ReliefReach?">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Text>
-                        <Button layoutX="285.0" layoutY="340.0" mnemonicParsing="false" onMouseClicked="#btnSignupClicked" text="Create an account" textFill="#087f78" underline="true">
+                        <Button layoutX="259.0" layoutY="313.0" mnemonicParsing="false" onMouseClicked="#btnSignupClicked" stylesheets="@styles.css" text="Create an account" textFill="#087f78" underline="true">
                            <font>
                               <Font size="14.0" />
                            </font>
+                           <styleClass>
+                              <String fx:value="underline" />
+                              <String fx:value="button" />
+                           </styleClass>
                         </Button>
-                        <Label layoutX="112.0" layoutY="100.0" text="Username">
+                        <Label layoutX="112.0" layoutY="115.0" text="Username">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="txt_username" layoutX="112.0" layoutY="125.0" prefHeight="25.0" prefWidth="325.0" />
-                        <Label layoutX="114.0" layoutY="163.0" text="Password">
+                        <TextField fx:id="txt_username" layoutX="112.0" layoutY="142.0" prefHeight="25.0" prefWidth="325.0" />
+                        <Label layoutX="114.0" layoutY="176.0" text="Password">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <PasswordField fx:id="txt_password" layoutX="112.0" layoutY="188.0" minHeight="-Infinity" prefWidth="325.0" />
+                        <PasswordField fx:id="txt_password" layoutX="112.0" layoutY="203.0" minHeight="-Infinity" prefWidth="325.0" />
                         <Label fx:id="lbl_error" layoutX="92.0" layoutY="220.0" textFill="RED" />
-                        <Button layoutX="80.0" layoutY="237.0" mnemonicParsing="false" onMouseClicked="#btnLoginClicked" prefHeight="35.0" prefWidth="390.0" text="Sign in" textFill="WHITE">
+                        <Button layoutX="106.0" layoutY="246.0" mnemonicParsing="false" onMouseClicked="#btnLoginClicked" prefHeight="50.0" prefWidth="337.0" text="Sign in" textFill="WHITE">
                            <font>
                               <Font name="System Bold" size="18.0" />
                            </font>
                         </Button>
-                        <Line endX="232.60003662109375" layoutX="275.0" layoutY="326.0" startX="-212.20001220703125" strokeWidth="0.5" />
-                        <Text fill="#102f42" layoutX="25.0" layoutY="50.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign in">
+                        <Line endX="232.60003662109375" layoutX="275.0" layoutY="313.0" startX="-212.20001220703125" strokeWidth="0.5" />
+                        <Text fill="#102f42" layoutX="59.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign in">
                            <font>
                               <Font name="System Bold" size="24.0" />
                            </font>
                         </Text>
-                        <Text layoutX="25.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Get updates and manage your relief requests.">
+                        <Text layoutX="59.0" layoutY="89.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Get updates and manage your relief requests.">
                            <font>
-                              <Font size="13.0" />
+                              <Font size="14.0" />
                            </font>
                         </Text>
                      </children>
@@ -81,24 +93,23 @@
                   <Pane layoutY="525.0" prefHeight="75.0" prefWidth="800.0">
                      <children>
                         <Rectangle arcHeight="15.0" arcWidth="15.0" fill="#f2f8f7" height="50.0" layoutX="50.0" layoutY="13.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.05" width="700.0" />
-                        <Text layoutX="211.0" layoutY="43.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Emergency resources are available without an account.">
+                        <Text layoutX="211.0" layoutY="45.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Emergency resources are available without an account.">
                            <font>
                               <Font name="System Italic" size="16.0" />
                            </font>
                         </Text>
                      </children>
                   </Pane>
-                  <Pane layoutX="-5.0" layoutY="125.0" prefHeight="400.0" prefWidth="269.0">
+                  <Pane layoutX="67.0" layoutY="125.0" prefHeight="400.0" prefWidth="269.0">
                      <children>
-                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="372.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="244.0" />
-                        <Text fill="#102f42" layoutX="24.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your community is here. " wrappingWidth="226.65234375">
+                        <ImageView fitHeight="336.0" fitWidth="260.0" layoutX="-52.0" layoutY="22.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/log_in_img.png" />
+                           </image>
+                        </ImageView>
+                        <Text fill="#102f42" layoutX="-36.0" layoutY="75.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your community is here. " wrappingWidth="226.65234375">
                            <font>
                               <Font name="System Bold" size="36.0" />
-                           </font>
-                        </Text>
-                        <Text layoutX="24.0" layoutY="176.0" strokeType="OUTSIDE" strokeWidth="0.0" text="People, resources, and support through the strorm." wrappingWidth="209.15625000000006">
-                           <font>
-                              <Font size="13.0" />
                            </font>
                         </Text>
                      </children>

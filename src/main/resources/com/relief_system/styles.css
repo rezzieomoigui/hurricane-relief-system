@@ -50,7 +50,7 @@
 
 /* Keyboard focus */
 .button:focused {
-    -fx-border-color: #103542;
+    -fx-border-color: #103542
 }
 
 /* Secondary outlined buttons: Give help, Edit request */
@@ -58,6 +58,15 @@
     -fx-background-color: #FFFFFF;
     -fx-text-fill: #087F78;
     -fx-border-color: #087F78;
+}
+
+.button.underline {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-text-fill: #103542;
+    text-decoration: underline;
+
 }
 
 .button.secondary:hover {

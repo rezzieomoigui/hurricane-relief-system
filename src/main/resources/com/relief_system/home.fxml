@@ -11,41 +11,44 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<VBox fx:id="user_home" alignment="CENTER" prefHeight="600.0" prefWidth="800.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.HomeController">
+<VBox fx:id="user_home" alignment="CENTER" prefHeight="600.0" prefWidth="800.0" spacing="20.0" styleClass="page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.HomeController">
    <children>
       <Pane prefHeight="610.0" prefWidth="760.0">
          <children>
-            <Button fx:id="homeButton" layoutX="348.0" layoutY="15.0" onAction="#switchToLogin" styleClass="nav-button" text="Sign in" />
+            <Button fx:id="homeButton" layoutX="367.0" layoutY="8.0" onAction="#switchToLogin" prefHeight="50.0" prefWidth="107.0" styleClass="nav-button" stylesheets="@styles.css" text="Sign in" />
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="228.0" layoutX="398.0" layoutY="312.0" stroke="BLACK" strokeType="INSIDE" width="314.0" />
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="228.0" layoutX="22.0" layoutY="312.0" stroke="BLACK" strokeType="INSIDE" width="341.0" />
-            <Label layoutX="457.0" layoutY="320.0" text="Community Relief">
+            <Label layoutX="421.0" layoutY="320.0" style="-fx-font-weight: bold;" text="Community Relief">
                <font>
                   <Font size="24.0" />
                </font>
             </Label>
-            <ImageView fitHeight="146.0" fitWidth="271.0" layoutX="445.0" layoutY="359.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="146.0" fitWidth="271.0" layoutX="421.0" layoutY="359.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@images/community_relief_img.png" />
                </image>
             </ImageView>
-            <Label layoutX="412.0" layoutY="474.0" prefHeight="97.0" prefWidth="290.0" text="Find and give support, from supplies to volunteer help." />
+            <Label layoutX="422.0" layoutY="474.0" prefHeight="97.0" prefWidth="290.0" text="Find and give support, from supplies to shelter.">
+               <font>
+                  <Font size="13.0" />
+               </font></Label>
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="186.0" layoutX="22.0" layoutY="92.0" stroke="BLACK" strokeType="INSIDE" width="341.0" />
-            <Label layoutX="39.0" layoutY="102.0" text="Connecting Local Hearts">
+            <Label layoutX="39.0" layoutY="101.0" style="-fx-font-weight: bold;" text="Connecting Local Hearts">
                <font>
-                  <Font size="23.0" />
+                  <Font size="20.0" />
                </font>
             </Label>
-            <Label layoutX="41.0" layoutY="134.0" text="with Local Needs">
+            <Label layoutX="41.0" layoutY="128.0" style="-fx-font-weight: bold;" text="with Local Needs">
                <font>
-                  <Font size="23.0" />
+                  <Font size="20.0" />
                </font>
             </Label>
-            <Label layoutX="42.0" layoutY="169.0" text="Hurricane updates, emergency resources, and ">
+            <Label layoutX="42.0" layoutY="159.0" text="Hurricane updates, emergency resources, and ">
                <font>
                   <Font size="15.0" />
                </font>
             </Label>
-            <Label layoutX="43.0" layoutY="193.0" text="community relief.">
+            <Label layoutX="43.0" layoutY="180.0" text="community relief.">
                <font>
                   <Font size="14.0" />
                </font>
@@ -55,27 +58,30 @@
                   <Image url="@images/hurricane_img.png" />
                </image>
             </ImageView>
-            <Button layoutX="66.0" layoutY="213.0" mnemonicParsing="false" onMouseClicked="#onBtnClickedGetHelp" text="Get help" />
-            <Button layoutX="204.0" layoutY="213.0" mnemonicParsing="false" onMouseClicked="#onBtnClickedGiveHelp" text="Give help" />
-            <Label layoutX="110.0" layoutY="320.0" text="Local Shelters">
+            <Button layoutX="66.0" layoutY="211.0" mnemonicParsing="false" onMouseClicked="#onBtnClickedGetHelp" text="Get help" />
+            <Button layoutX="204.0" layoutY="210.0" mnemonicParsing="false" onMouseClicked="#onBtnClickedGiveHelp" text="Give help" />
+            <Label layoutX="48.0" layoutY="320.0" style="-fx-font-weight: bold;" text="Local Shelters">
                <font>
                   <Font size="24.0" />
                </font>
             </Label>
-            <Label layoutX="88.0" layoutY="9.0" styleClass="brand" text="ReliefReach">
+            <Label layoutX="98.0" layoutY="3.0" styleClass="brand" text="ReliefReach">
                <font>
                   <Font size="30.0" />
                </font>
             </Label>
-            <ImageView fitHeight="146.0" fitWidth="247.0" layoutX="71.0" layoutY="359.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="146.0" fitWidth="247.0" layoutX="52.0" layoutY="359.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@images/shelters_img.png" />
                </image>
             </ImageView>
-            <Label layoutX="73.0" layoutY="474.0" prefHeight="97.0" prefWidth="290.0" text="Search for available shelters near your home. " />
-            <Button fx:id="homeButton1" layoutX="467.0" layoutY="15.0" onAction="#switchToLogin" onMouseClicked="#onBtnClickedGetHelp" styleClass="nav-button" text="Get help" />
-            <Button fx:id="homeButton11" layoutX="592.0" layoutY="15.0" onMouseClicked="#onBtnClickedGiveHelp" styleClass="nav-button" text="Give help" />
-            <ImageView fitHeight="53.0" fitWidth="58.0" layoutX="24.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
+            <Label layoutX="54.0" layoutY="474.0" prefHeight="97.0" prefWidth="290.0" text="Search for available shelters near your home. ">
+               <font>
+                  <Font size="13.0" />
+               </font></Label>
+            <Button fx:id="homeButton1" layoutX="473.0" layoutY="8.0" onAction="#switchToLogin" onMouseClicked="#onBtnClickedGetHelp" styleClass="nav-button" text="Get help" />
+            <Button fx:id="homeButton11" layoutX="587.0" layoutY="8.0" onMouseClicked="#onBtnClickedGiveHelp" styleClass="nav-button" text="Give help" />
+            <ImageView fitHeight="53.0" fitWidth="58.0" layoutX="24.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@images/app_logo.png" />
                </image>

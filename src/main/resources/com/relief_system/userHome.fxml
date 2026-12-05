@@ -18,20 +18,17 @@
    <children>
       <Pane prefHeight="630.0" prefWidth="760.0">
          <children>
-            <Label layoutX="66.0" layoutY="8.0" styleClass="brand" text="ReliefReach">
+            <Label layoutX="86.0" layoutY="6.0" styleClass="brand" text="ReliefReach">
                <font>
                   <Font size="21.0" />
                </font>
             </Label>
-            <Label layoutX="68.0" layoutY="62.0" text="Your help request">
+            <Label layoutX="94.0" layoutY="68.0" style="-fx-font-weight: bold;" text="Your help request">
                <font>
                   <Font size="21.0" />
                </font>
             </Label>
-            <ButtonBar layoutX="68.0" layoutY="95.0" prefHeight="40.0" prefWidth="200.0">
-               <buttons>
-                  <ImageView fitHeight="72.0" fitWidth="73.0" pickOnBounds="true" preserveRatio="true" />
-               </buttons></ButtonBar>
+            <ButtonBar layoutX="68.0" layoutY="95.0" prefHeight="40.0" prefWidth="200.0" />
             <Button layoutX="362.0" layoutY="12.0" mnemonicParsing="false" styleClass="nav-button" text="Sign in" />
             <Button layoutX="481.0" layoutY="12.0" mnemonicParsing="false" onMouseClicked="#btnGetHelpClicked" styleClass="nav-button" text="Get help" />
             <Button layoutX="612.0" layoutY="12.0" mnemonicParsing="false" styleClass="nav-button" text="Give help" />
@@ -41,31 +38,51 @@
             <Circle fx:id="circle_assigned" fill="WHITE" layoutX="389.0" layoutY="155.0" radius="15.0" stroke="BLACK" strokeType="INSIDE" />
             <Circle fx:id="circle_submitted" fill="WHITE" layoutX="191.0" layoutY="155.0" radius="15.0" stroke="BLACK" strokeType="INSIDE" />
             <Circle fx:id="circle_completed" fill="WHITE" layoutX="587.0" layoutY="154.0" radius="15.0" stroke="BLACK" strokeType="INSIDE" />
-            <Label layoutX="164.0" layoutY="173.0" text="Submitted" />
-            <Label layoutX="341.0" layoutY="172.0" text="Volunteer assigned" />
-            <Label layoutX="543.0" layoutY="172.0" text="Volunteer arrived" />
+            <Label layoutX="152.0" layoutY="168.0" text="Submitted">
+               <font>
+                  <Font size="17.0" />
+               </font></Label>
+            <Label layoutX="319.0" layoutY="168.0" text="Volunteer assigned">
+               <font>
+                  <Font size="17.0" />
+               </font></Label>
+            <Label layoutX="521.0" layoutY="168.0" text="Volunteer arrived">
+               <font>
+                  <Font size="17.0" />
+               </font></Label>
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="82.0" layoutX="180.0" layoutY="211.0" stroke="BLACK" strokeType="INSIDE" width="418.0" />
             <Line endX="-44.99998474121094" endY="35.333343505859375" layoutX="354.0" layoutY="243.0" startX="-44.99998474121094" startY="-12.333343505859375" />
             <Line endX="-44.99998474121094" endY="35.333343505859375" layoutX="511.0" layoutY="243.0" startX="-44.99998474121094" startY="-12.333343505859375" />
-            <Label layoutX="197.0" layoutY="224.0" text="Assigned volunteer" />
-            <Label layoutX="330.0" layoutY="224.0" text="Estimated Arrival Time" />
-            <Label layoutX="482.0" layoutY="224.0" text="Requested support" />
-            <Label fx:id="lbl_volunteer" layoutX="198.0" layoutY="252.0" text="Label" />
-            <Label fx:id="lbl_arrival" layoutX="377.0" layoutY="252.0" text="Label" />
-            <Label fx:id="lbl_support" layoutX="484.0" layoutY="252.0" text="Label" />
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="82.0" layoutX="86.0" layoutY="348.0" stroke="BLACK" strokeType="INSIDE" width="577.0" />
-            <Label layoutX="112.0" layoutY="356.0" text="Find nearby shelters">
-               <font>
-                  <Font size="21.0" />
-               </font></Label>
-            <Label layoutX="112.0" layoutY="389.0" text="Explore shelters in your area.">
+            <Label layoutX="191.0" layoutY="224.0" style="-fx-font-weight: bold;" text="Assigned volunteer" />
+            <Label layoutX="326.0" layoutY="224.0" style="-fx-font-weight: bold;" text="Estimated Arrival Time" />
+            <Label layoutX="479.0" layoutY="224.0" style="-fx-font-weight: bold;" text="Requested support" />
+            <Label fx:id="lbl_volunteer" layoutX="198.0" layoutY="254.0" text="Label">
                <font>
                   <Font size="14.0" />
                </font></Label>
-            <Button layoutX="438.0" layoutY="363.0" mnemonicParsing="false" text="Find shelters" />
-            <ImageView fitHeight="53.0" fitWidth="61.0" layoutX="-1.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true">
+            <Label fx:id="lbl_arrival" layoutX="368.0" layoutY="253.0" text="Label">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label fx:id="lbl_support" layoutX="484.0" layoutY="252.0" text="Label">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="82.0" layoutX="86.0" layoutY="348.0" stroke="BLACK" strokeType="INSIDE" width="577.0" />
+            <Label layoutX="160.0" layoutY="363.0" style="-fx-font-weight: bold;" text="Find nearby shelters">
+               <font>
+                  <Font size="19.0" />
+               </font></Label>
+            <Label layoutX="162.0" layoutY="394.0" text="Explore shelters in your area." />
+            <Button layoutX="453.0" layoutY="363.0" mnemonicParsing="false" onMouseClicked="#btnViewSheltersClicked" prefHeight="56.0" prefWidth="152.0" text="Find shelters" />
+            <ImageView fitHeight="62.0" fitWidth="68.0" layoutX="8.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@images/app_logo.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="56.0" fitWidth="64.0" layoutX="97.0" layoutY="358.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/home_icon.png" />
                </image>
             </ImageView>
          </children>
