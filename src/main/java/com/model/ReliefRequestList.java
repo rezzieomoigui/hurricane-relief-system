@@ -79,6 +79,30 @@ public class ReliefRequestList {
         return null;
     }
 
+    public int getReliefRequestsComplete(ReliefRequestStatus status, Volunteer volunteer) {
+        int num = 0;
+        for (ReliefRequest reliefRequest : reliefRequests) {
+            if (reliefRequest.getStatus().equals(ReliefRequestStatus.COMPLETED) && volunteer.getUuid().equals(reliefRequest.getAssignedVolunteerID())) {
+                num += 1;
+            }
+        }
+        return num;
+    }
+
+    public int getReliefRequestsOpen(ReliefRequestStatus status) {
+        int num = 0;
+        for (ReliefRequest reliefRequest : reliefRequests) {
+            if (reliefRequest.getStatus().equals(ReliefRequestStatus.SUBMITTED)) {
+                num += 1;
+            }
+        }
+        return num;
+    }
+
+    public int getNumPeople(ReliefRequest request) {
+        return Integer.parseInt(request.getNumPeople());
+    }
+
     /**
      * Gives suggested request based on location
      * @param User the user who needs a suggested request
@@ -93,7 +117,7 @@ public class ReliefRequestList {
         // first select requests with needed Skills that match the Volunteer's 
         ArrayList<ReliefRequest> matchingRequests = matchingSkillReliefRequest(volunteer.getSkills());
         if (matchingRequests.isEmpty())
-            matchingRequests = reliefRequests;
+            return null;
         Address[] addresses = ReliefRequestAddresses(matchingRequests);
         MapTools mapTools = MapTools.getInstance();
         // then select the closest address out of the matching requests
@@ -186,11 +210,12 @@ public class ReliefRequestList {
      * @param skill user skill
      * @return arrayList of relief requests containing given skill
      */
-    private ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {
+    public ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {
         ArrayList<ReliefRequest> matchingRequests = new ArrayList<ReliefRequest>();
         for( ReliefRequest reliefRequest : reliefRequests ) {
-            if ( reliefRequest.getSkillsNeed() == skill )
+            if ( reliefRequest.getSkillsNeed() == skill && reliefRequest.getStatus() == ReliefRequestStatus.SUBMITTED ) {
                 matchingRequests.add(reliefRequest);
+            }
         }
         return matchingRequests;
     }

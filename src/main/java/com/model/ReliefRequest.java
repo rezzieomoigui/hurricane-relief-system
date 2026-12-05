@@ -314,6 +314,10 @@ public class ReliefRequest {
         "Need medical assistance? " + this.needsMedicalAssistance + "\n" + "Staying home? " + this.stayingHome + "\n" + "Have a pet? " + this.hasPet + partyMemberStr;
     }
 
+    public String getNumPeople() {
+        return Integer.toString(this.partyMembers.size());
+    }
+
     /**
      * partyMembersToString method prints the relief request party members
      * @return String of organized party members
