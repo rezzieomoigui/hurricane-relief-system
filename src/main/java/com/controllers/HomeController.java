@@ -5,6 +5,7 @@ package com.controllers;
  */
 import java.io.IOException;
 
+import com.model.HurricaneReliefApplication;
 import com.relief_system.App;
 
 import javafx.fxml.FXML;
@@ -18,4 +19,22 @@ public class HomeController {
     private void switchToLogin() throws IOException {
         App.setRoot("login");
     }
+
+    @FXML
+    private void onBtnClickedGetHelp() throws IOException {
+        HurricaneReliefApplication application = HurricaneReliefApplication.getInstance();
+        if (application.getCurrentUser() == null)
+            App.setRoot("login");
+        App.setRoot("userHome");
+    }
+
+    @FXML
+    private void onBtnClickedGiveHelp() throws IOException {
+        HurricaneReliefApplication application = HurricaneReliefApplication.getInstance();
+        if (application.getCurrentUser() == null)
+            App.setRoot("login");
+        App.setRoot("volunteerDashboard");
+    }
+
+    
 }

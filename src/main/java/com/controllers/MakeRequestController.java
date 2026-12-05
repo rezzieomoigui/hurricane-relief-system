@@ -10,6 +10,7 @@ import com.model.PartyMember;
 import com.model.ReliefRequest;
 import com.model.ReliefRequestStatus;
 import com.model.Skills;
+import com.relief_system.App;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -191,21 +192,12 @@ public class MakeRequestController implements Initializable {
             case "Flood rescue" -> skill = Skills.FLOOD_RESCUE;
             case "Transportation" -> skill = Skills.TRANSPORTATION;      
         }
-        ArrayList<PartyMember> partyMembers = new ArrayList<PartyMember>();
-        int numberParty = number_party_members.getValue().intValue(); 
-        for (int i = 0; i < numberParty; ++i) { 
-            String memberName = ((TextField) vbox_party_member.getChildren().get(2 + NUMBER_VBOX_CHILDREN*i)).getText();
-            String yearBorn = ((TextField)vbox_party_member.getChildren().get(4+NUMBER_VBOX_CHILDREN*i)).getText();
-            boolean memberMedicalHelp = getQuestionAnswer(((RadioButton) vbox_party_member.getChildren().get(6 + NUMBER_VBOX_CHILDREN*i)).getToggleGroup());
-            ToggleGroup being_toggle_group = ((RadioButton) vbox_party_member.getChildren().get(9 + NUMBER_VBOX_CHILDREN*i)).getToggleGroup();
-            Being being = Being.valueOf(((RadioButton) being_toggle_group.getSelectedToggle()).getText().toUpperCase());
-            PartyMember partyMember = new PartyMember(memberName, yearBorn, memberMedicalHelp, being);
-            partyMembers.add(partyMember);
-        } // figure out est arrival min
+        ArrayList<PartyMember> partyMembers = getPartyMemberAttributes();
         HurricaneReliefApplication application = HurricaneReliefApplication.getInstance();
         ReliefRequest request = new ReliefRequest(application.getCurrentUser().getUuid(), street_address, city, state, zip, false, travelHelp, medicalHelp, ReliefRequestStatus.SUBMITTED, 0, atHome, petsHome, skill);
         request.setPartyMembers(partyMembers);
         application.addReliefRequest(request);
+        App.setRoot("userHome");
     }
 
     private boolean getQuestionAnswer(ToggleGroup group) {
@@ -216,6 +208,21 @@ public class MakeRequestController implements Initializable {
         }
         else
             return false;
+    }
+
+    private ArrayList<PartyMember> getPartyMemberAttributes() {
+        ArrayList<PartyMember> partyMembers = new ArrayList<PartyMember>();
+        int numberParty = number_party_members.getValue().intValue(); 
+        for (int i = 0; i < numberParty; ++i) { 
+            String memberName = ((TextField) vbox_party_member.getChildren().get(2 + NUMBER_VBOX_CHILDREN*i)).getText();
+            String yearBorn = ((TextField)vbox_party_member.getChildren().get(4+NUMBER_VBOX_CHILDREN*i)).getText();
+            boolean memberMedicalHelp = getQuestionAnswer(((RadioButton) vbox_party_member.getChildren().get(6 + NUMBER_VBOX_CHILDREN*i)).getToggleGroup());
+            ToggleGroup being_toggle_group = ((RadioButton) vbox_party_member.getChildren().get(9 + NUMBER_VBOX_CHILDREN*i)).getToggleGroup();
+            Being being = Being.valueOf(((RadioButton) being_toggle_group.getSelectedToggle()).getText().toUpperCase());
+            PartyMember partyMember = new PartyMember(memberName, yearBorn, memberMedicalHelp, being);
+            partyMembers.add(partyMember);
+        } 
+        return partyMembers;
     }
 
 }
