@@ -51,7 +51,7 @@
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="82.0" layoutX="86.0" layoutY="348.0" stroke="BLACK" strokeType="INSIDE" width="577.0" />
             <Label layoutX="112.0" layoutY="363.0" text="Find nearby shelters" />
             <Label layoutX="112.0" layoutY="389.0" text="Explore shelters in your area." />
-            <Button layoutX="438.0" layoutY="363.0" mnemonicParsing="false" text="Find shelters" />
+            <Button layoutX="438.0" layoutY="363.0" mnemonicParsing="false" onMouseClicked="#btnViewSheltersClicked" text="Find shelters" />
          </children>
       </Pane>
       <VBox prefHeight="200.0" prefWidth="100.0" />

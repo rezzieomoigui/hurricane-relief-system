@@ -2,35 +2,28 @@ package com.controllers;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.ResourceBundle;
-import javafx.fxml.Initializable;
-import javafx.beans.binding.DoubleBinding;
+
+import com.location.Address;
+import com.relief_system.App;
+
 import javafx.fxml.FXML;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuButton;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.input.MouseEvent;
-import com.model.HurricaneReliefApplication;
-import com.relief_system.App;
-import com.model.UserType;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.beans.binding.Bindings;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
-import com.model.ShelterList;
-import com.model.ReliefRequest;
-import com.model.Shelter;
 import javafx.scene.layout.VBox;
 
 public class findSheltersController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        DoubleBinding scale = (DoubleBinding) Bindings.min(windowContainer.widthProperty().divide(900.0), windowContainer.heightProperty().divide(750.0));
+        loadMap();
+        /**DoubleBinding scale = (DoubleBinding) Bindings.min(windowContainer.widthProperty().divide(900.0), windowContainer.heightProperty().divide(750.0));
         designPane.scaleXProperty().bind(scale);
         designPane.scaleYProperty().bind(scale);
 
@@ -82,8 +75,11 @@ public class findSheltersController implements Initializable {
             }
         } catch (IOException | InterruptedException e) {
             lbl_error.setText("Unable to find matching shelters. Please try again.");
-        }
+        }**/
     }
+
+    @FXML
+    private Pane mapPane;
 
     @FXML 
     private StackPane windowContainer;
@@ -132,4 +128,25 @@ public class findSheltersController implements Initializable {
 
     @FXML 
     private Label lbl_error;
+
+    private void loadMap() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                App.class.getResource("map_view.fxml")
+            );
+            Parent mapView = loader.load();
+            MapController controller = loader.getController();
+            Address userAddress = new Address(
+                    "1 Vendue Range",
+                    "Charleston",
+                    "SC",
+                    "29401"
+            );
+            controller.showAddressOnMap(userAddress);
+            mapPane.getChildren().setAll(mapView);
+        }
+        catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }

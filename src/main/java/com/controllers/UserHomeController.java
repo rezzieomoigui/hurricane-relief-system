@@ -77,4 +77,9 @@ public class UserHomeController implements Initializable {
     private void btnGetHelpClicked(MouseEvent event) throws IOException {
         App.setRoot("makeRequest");
     }
+
+    @FXML
+    private void btnViewSheltersClicked(MouseEvent event) throws IOException {
+        App.setRoot("findShelters");
+    }
 }
