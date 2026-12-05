@@ -15,7 +15,7 @@
    <children>
       <Pane prefHeight="610.0" prefWidth="760.0">
          <children>
-            <Button fx:id="homeButton" layoutX="332.0" layoutY="14.0" onAction="#switchToLogin" text="Sign in" />
+            <Button fx:id="homeButton" layoutX="348.0" layoutY="15.0" onAction="#switchToLogin" styleClass="nav-button" text="Sign in" />
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="228.0" layoutX="398.0" layoutY="312.0" stroke="BLACK" strokeType="INSIDE" width="314.0" />
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="228.0" layoutX="22.0" layoutY="312.0" stroke="BLACK" strokeType="INSIDE" width="341.0" />
             <Label layoutX="457.0" layoutY="320.0" text="Community Relief">
@@ -62,7 +62,7 @@
                   <Font size="24.0" />
                </font>
             </Label>
-            <Label layoutX="102.0" layoutY="21.0" text="ReliefReach">
+            <Label layoutX="88.0" layoutY="9.0" styleClass="brand" text="ReliefReach">
                <font>
                   <Font size="30.0" />
                </font>
@@ -73,9 +73,9 @@
                </image>
             </ImageView>
             <Label layoutX="73.0" layoutY="474.0" prefHeight="97.0" prefWidth="290.0" text="Search for available shelters near your home. " />
-            <Button fx:id="homeButton1" layoutX="455.0" layoutY="14.0" onAction="#switchToLogin" onMouseClicked="#onBtnClickedGetHelp" text="Get help" />
-            <Button fx:id="homeButton11" layoutX="588.0" layoutY="14.0" onMouseClicked="#onBtnClickedGiveHelp" text="Give help" />
-            <ImageView fitHeight="53.0" fitWidth="58.0" layoutX="24.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+            <Button fx:id="homeButton1" layoutX="467.0" layoutY="15.0" onAction="#switchToLogin" onMouseClicked="#onBtnClickedGetHelp" styleClass="nav-button" text="Get help" />
+            <Button fx:id="homeButton11" layoutX="592.0" layoutY="15.0" onMouseClicked="#onBtnClickedGiveHelp" styleClass="nav-button" text="Give help" />
+            <ImageView fitHeight="53.0" fitWidth="58.0" layoutX="24.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@images/app_logo.png" />
                </image>
