@@ -2,14 +2,22 @@ package com.controllers;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import com.location.Address;
+import com.model.HurricaneReliefApplication;
+import com.model.ReliefRequest;
+import com.model.Shelter;
 import com.relief_system.App;
+import com.model.ShelterResources;
 
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -18,12 +26,13 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
+import javafx.scene.input.MouseEvent;
 
 public class findSheltersController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        loadMap();
-        /**DoubleBinding scale = (DoubleBinding) Bindings.min(windowContainer.widthProperty().divide(900.0), windowContainer.heightProperty().divide(750.0));
+        DoubleBinding scale = (DoubleBinding) Bindings.min(windowContainer.widthProperty().divide(900.0), windowContainer.heightProperty().divide(750.0));
         designPane.scaleXProperty().bind(scale);
         designPane.scaleYProperty().bind(scale);
 
@@ -42,11 +51,19 @@ public class findSheltersController implements Initializable {
             int numPeople = app.getNumPeople(request);
             ArrayList<Shelter> excludedShelters = new ArrayList<>();
             Shelter shelter1 = app.closestMatchingShelters(numPeople, request, excludedShelters);
+            System.out.println(shelter1==null);
             if (shelter1 != null) {
                 type1.setText(String.valueOf(shelter1.getShelterType()));
                 status1.setText("Status: " + shelter1.getStatus());
                 address1.setText(shelter1.getAddress());
                 excludedShelters.add(shelter1);
+                if (shelter1.getShelterResources().contains(ShelterResources.PET_FRIENDLY)) {
+                    Label petsWelcome1 = new Label("Pets welcome");
+                    shelterBox1.getChildren().add(petsWelcome1);
+                    petsWelcome1.setLayoutX(300);
+                    petsWelcome1.setLayoutY(10);
+                    petsWelcome1.toFront();
+                }
             } else {
                 type1.setText("No matching shelters found.");
                 status1.setText("");
@@ -58,6 +75,12 @@ public class findSheltersController implements Initializable {
                 status2.setText("Status: " + shelter2.getStatus());
                 address2.setText(shelter2.getAddress());
                 excludedShelters.add(shelter2);
+                if (shelter2.getShelterResources().contains(ShelterResources.PET_FRIENDLY)) {
+                    Label petsWelcome2 = new Label("Pets welcome");
+                    shelterBox2.getChildren().add(petsWelcome2);
+                    petsWelcome2.setLayoutX(300);
+                    petsWelcome2.setLayoutY(10);
+                }
             } else {
                 type2.setText("No matching shelters found.");
                 status2.setText("");
@@ -68,15 +91,28 @@ public class findSheltersController implements Initializable {
                 type3.setText(String.valueOf(shelter3.getShelterType()));
                 status3.setText("Status: " + shelter3.getStatus());
                 address3.setText(shelter3.getAddress());
+                if (shelter3.getShelterResources().contains(ShelterResources.PET_FRIENDLY)) {
+                    Label petsWelcome3 = new Label("Pets welcome");
+                    shelterBox3.getChildren().add(petsWelcome3);
+                    petsWelcome3.setLayoutX(300);
+                    petsWelcome3.setLayoutY(10);
+                }
             } else {
                 type3.setText("No matching shelters found.");
                 status3.setText("");
                 address3.setText("");
             }
+            loadMap(shelter1, shelter2, shelter3);
         } catch (IOException | InterruptedException e) {
             lbl_error.setText("Unable to find matching shelters. Please try again.");
-        }**/
+        }
     }
+
+    private Shelter shelter1;
+
+    private Shelter shelter2;
+
+    private Shelter shelter3;
 
     @FXML
     private Pane mapPane;
@@ -92,9 +128,6 @@ public class findSheltersController implements Initializable {
 
     @FXML 
     private Button searchShelters;
-
-    @FXML 
-    private CheckBox petsWelcome;
 
     @FXML
     private CheckBox accessible;
@@ -129,24 +162,67 @@ public class findSheltersController implements Initializable {
     @FXML 
     private Label lbl_error;
 
-    private void loadMap() {
+    @FXML 
+    private Pane shelterBox1;
+
+    @FXML 
+    private Pane shelterBox2;
+
+    @FXML 
+    private Pane shelterBox3;
+
+    private void loadMap(Shelter shelter1, Shelter shelter2, Shelter shelter3) {
         try {
             FXMLLoader loader = new FXMLLoader(
                 App.class.getResource("map_view.fxml")
             );
             Parent mapView = loader.load();
             MapController controller = loader.getController();
-            Address userAddress = new Address(
-                    "1 Vendue Range",
-                    "Charleston",
-                    "SC",
-                    "29401"
-            );
-            controller.showAddressOnMap(userAddress);
-            mapPane.getChildren().setAll(mapView);
+            ArrayList<Address> address_list = new ArrayList<Address>();
+            if (shelter1 != null) {
+                Address shelter_add1 = new Address(shelter1.getAddress(), shelter1.getCity(), shelter1.getState(), shelter1.getZipCode());
+                address_list.add(shelter_add1);
+            }
+            if (shelter2 != null) {
+                Address shelter_add2 = new Address(shelter2.getAddress(), shelter2.getCity(), shelter2.getState(), shelter2.getZipCode());
+                address_list.add(shelter_add2);
+            }
+            if (shelter3 != null) {
+                Address shelter_add3 = new Address(shelter3.getAddress(), shelter3.getCity(), shelter3.getState(), shelter3.getZipCode());
+                address_list.add(shelter_add3);
+            }
+            Address[] addresses = new Address[address_list.size()];
+            for (int i = 0; i < address_list.size(); ++i) {
+                addresses[i] = address_list.get(i);
+            }
+            System.out.println(addresses.length);
+            if (addresses.length > 0) {
+                controller.showAddressesOnMap(addresses);
+                mapPane.getChildren().setAll(mapView);
+            }
         }
         catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    @FXML
+    private void onBtnClickedHome() throws IOException {
+        App.setRoot("home");
+    }
+    
+    @FXML
+    private void onBtnClickedSignIn() throws IOException {
+        App.setRoot("login");
+    }
+
+    @FXML
+    private void onBtnClickedGetHelp() throws IOException {
+        App.setRoot("makeRequest");
+    }
+
+    @FXML
+    private void onBtnClickedGiveHelp() throws IOException {
+        App.setRoot("volunteerDashboard");
     }
 }

@@ -155,6 +155,15 @@ public class ReliefRequestList {
         return true;
     }
 
+    public boolean hasReliefRequest(User user) {
+        for (ReliefRequest reliefRequest : reliefRequests) {
+            if (reliefRequest.getUserUuid() == user.getUuid()) {
+                return true;
+            } 
+        }
+        return false;
+    }
+
     /**
      * removeReliefRequest removes requests from the arrayList
      * @param id user uuid

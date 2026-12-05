@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.web.WebView?>
 
-<BorderPane prefHeight="260.0" prefWidth="350.0"
+<BorderPane prefHeight="350.0" prefWidth="340.0"
             xmlns="http://javafx.com/javafx/21.0.2"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.controllers.MapController">

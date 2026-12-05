@@ -137,6 +137,10 @@ public class HurricaneReliefApplication {
         return reliefRequestList.addReliefRequest(request);
     }
 
+    public boolean hasReliefRequest(User user) {
+        return reliefRequestList.hasReliefRequest(user);
+    }
+
     /**
      * addPartyMember adds a party member to the relief request
      * @param request relief request

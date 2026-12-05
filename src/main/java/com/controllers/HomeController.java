@@ -25,7 +25,10 @@ public class HomeController {
         HurricaneReliefApplication application = HurricaneReliefApplication.getInstance();
         if (application.getCurrentUser() == null)
             App.setRoot("login");
-        App.setRoot("userHome");
+        if (application.hasReliefRequest(application.getCurrentUser())) {
+            App.setRoot("userHome");
+        }
+        App.setRoot("makeRequest");
     }
 
     @FXML
