@@ -183,7 +183,11 @@ public class HurricaneReliefApplication {
     }
 
     public boolean assignRequestToCurrentVolunteer(ReliefRequest request) {
-        if (!(currentUser instanceof Volunteer) || request == null || !getAssignedRequest(currentUser).getStatus().str.equals("COMPLETED")) {
+        if (!(currentUser instanceof Volunteer) || request == null) {
+            return false;
+        }
+        ReliefRequest existingRequest = getAssignedRequest(currentUser);
+        if (existingRequest != null && existingRequest.getStatus() != ReliefRequestStatus.COMPLETED) {
             return false;
         }
         if (request.getStatus() != ReliefRequestStatus.SUBMITTED) {

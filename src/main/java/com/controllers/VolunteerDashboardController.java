@@ -151,7 +151,7 @@ public class VolunteerDashboardController implements Initializable {
         User currentUser = app.getCurrentUser();
         if (currentUser instanceof Volunteer) {
             volunteer = (Volunteer) currentUser;
-            if (!request.getStatus().str.equals("COMPLETED")) {
+            if (request != null && request.getStatus() != ReliefRequestStatus.COMPLETED) {
                 lbl_error.setText("You already have an assigned request. Please complete it before selecting a new one.");
                 return;
             }
