@@ -30,6 +30,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.input.MouseEvent;
+import com.model.User;
+import com.model.Volunteer;
 
 public class findSheltersController implements Initializable {
     @Override
@@ -39,7 +41,21 @@ public class findSheltersController implements Initializable {
         designPane.scaleYProperty().bind(scale);
 
         HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
-        ReliefRequest request = app.getReliefRequest(app.getCurrentUser());
+        User currentUser = app.getCurrentUser();
+        if (currentUser == null) {
+            lbl_error.setText("Please sign in first.");
+            return;
+        }
+        ReliefRequest request;
+        if (currentUser instanceof Volunteer) {
+            request = app.getAssignedRequest(currentUser);
+        } else {
+            request = app.getReliefRequest(currentUser);
+        }
+        if (request == null) {
+            lbl_error.setText("No relief request found for the shelter search.");
+            return;
+        }
         type1.setText("No matching shelters found.");
         status1.setText("");
         address1.setText("");
