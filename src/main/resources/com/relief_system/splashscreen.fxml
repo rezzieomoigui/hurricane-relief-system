@@ -1,7 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefHeight="600.0" prefWidth="800.0" spacing="20.0" styleClass="page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SplashScreenController">
+   <children>
+      <ImageView fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/app_logo.png" />
+         </image>
+      </ImageView>
+      <Label styleClass="brand" text="ReliefReach" />
+      <Label style="-fx-font-size: 18px; -fx-text-fill: #087F78;" text="Hurricane relief, faster." />
+      <ProgressIndicator prefHeight="40.0" prefWidth="40.0" style="-fx-progress-color: #087F78;" />
+   </children>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</VBox>
