@@ -73,11 +73,12 @@ public class LoginController implements Initializable {
             return;
         }
 
-        if (app.getCurrentUser().getUserType() == UserType.USER)
+        if (app.getCurrentUser().getUserType() == UserType.USER) {
             if (app.getReliefRequest(app.getCurrentUser()) != null)
                 App.setRoot("userHome");
             else
                 App.setRoot("makeRequest");
+        }
         else
             App.setRoot("volunteerDashboard");
     }

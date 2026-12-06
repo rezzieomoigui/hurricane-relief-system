@@ -14,6 +14,7 @@ import com.relief_system.App;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
@@ -56,21 +57,33 @@ public class MakeRequestController implements Initializable {
             number_party_members.getItems().add(i);
         }
 
+
         number_party_members.setOnAction(event -> {
             int numberParty = number_party_members.getValue().intValue();
+            vbox_party_member.setSpacing(16);
+            vbox_party_member.setPadding(new Insets(16));
+            vbox_party_member.setFillWidth(true);
+
             for (int i = 0; i < numberParty; ++i) {
+                VBox memberCard = new VBox(14);
+                memberCard.getStyleClass().add("member-card");
+
                 Label lbl_member_number = new Label("Party Member "+(i+1));
-                Label lbl_member_name = new Label("Name");
+                lbl_member_number.getStyleClass().add("member-heading");
+                Label lbl_member_name = new Label("Enter name *");
                 TextField txt_member_name = new TextField();
-                Label lbl_member_age = new Label("Year born");
+
+                Label lbl_member_age = new Label("Enter year born *");
                 TextField txt_year_born = new TextField();
-                Label lbl_member_medical_assistance = new Label("Needs medical assistance?");
+
+                Label lbl_member_medical_assistance = new Label("Needs medical assistance? *");
                 RadioButton member_medical_assistance_yes = new RadioButton("Yes");
                 RadioButton member_medical_assistance_no = new RadioButton("No");
                 ToggleGroup member_medical_group = new ToggleGroup();
                 member_medical_assistance_yes.setToggleGroup(member_medical_group);
                 member_medical_assistance_no.setToggleGroup(member_medical_group);
-                Label lbl_being = new Label("Select the party member type.");
+
+                Label lbl_being = new Label("Select the party member type. *");
                 RadioButton person = new RadioButton("Person");
                 RadioButton dog = new RadioButton("Dog");
                 RadioButton cat = new RadioButton("Cat");

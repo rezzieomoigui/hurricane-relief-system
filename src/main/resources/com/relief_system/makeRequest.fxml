@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.gluonhq.charm.glisten.control.ToggleButtonGroup?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -10,45 +11,46 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.Group?>
-<?import javafx.scene.layout.StackPane?>
 
-<StackPane fx:id="windowContainer" alignment="CENTER" minWidth="0.0" minHeight="0.0" prefWidth="800.0" prefHeight="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.MakeRequestController">
+<StackPane fx:id="windowContainer" alignment="CENTER" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.MakeRequestController">
    <children>
       <Group>
          <children>
-            <Pane fx:id="designPane" minWidth="800.0" prefWidth="800.0" maxWidth="800.0" minHeight="600.0" prefHeight="600.0" maxHeight="600.0">
+            <Pane fx:id="designPane" maxHeight="600.0" maxWidth="800.0" minHeight="600.0" minWidth="800.0" prefHeight="600.0" prefWidth="800.0" styleClass="page" stylesheets="@styles.css">
                <children>
-                  <Label layoutX="31.0" layoutY="37.0" text="Tell us what you need">
+                  <Label layoutX="31.0" layoutY="61.0" style="-fx-font-weight: bold;" stylesheets="@styles.css" text="Tell us what you need">
                      <font>
                         <Font size="31.0" />
                      </font>
                   </Label>
-                  <Label layoutX="31.0" layoutY="83.0" text="Share your location and the support you need.">
+                  <Label layoutX="31.0" layoutY="104.0" text="Share your location and the support you need.">
                      <font>
                         <Font size="15.0" />
                      </font>
                   </Label>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="364.0" layoutX="72.0" layoutY="126.0" stroke="BLACK" strokeType="INSIDE" width="328.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="364.0" layoutX="400.0" layoutY="126.0" stroke="BLACK" strokeType="INSIDE" width="328.0" />
-                  <Label layoutX="68.0" layoutY="549.0" text="This is a community request. Filling out this form does not contact emergency services.">
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="364.0" layoutX="72.0" layoutY="135.0" stroke="BLACK" strokeType="INSIDE" width="328.0" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="364.0" layoutX="400.0" layoutY="135.0" stroke="BLACK" strokeType="INSIDE" width="328.0" />
+                  <Label layoutX="78.0" layoutY="509.0" text="This is a community request. Filling out this form does not contact emergency services.">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <Button layoutX="613.0" layoutY="538.0" mnemonicParsing="false" onMouseClicked="#btnSubmitRequestClicked" prefHeight="39.0" prefWidth="112.0" text="Submit request" />
-                  <Label layoutX="102.0" layoutY="145.0" text="Your location">
+                  <Button layoutX="558.0" layoutY="533.0" mnemonicParsing="false" onMouseClicked="#btnSubmitRequestClicked" prefHeight="53.0" prefWidth="173.0" text="Submit request" />
+                  <Label layoutX="102.0" layoutY="145.0" style="-fx-font-weight: bold;" text="Your location">
                      <font>
-                        <Font size="22.0" />
+                        <Font size="24.0" />
                      </font>
                   </Label>
-                  <Label layoutX="433.0" layoutY="146.0" text="Support needed">
+                  <Label layoutX="433.0" layoutY="146.0" style="-fx-font-weight: bold;" text="Support needed">
                      <font>
-                        <Font size="21.0" />
+                        <Font size="24.0" />
                      </font>
                   </Label>
                   <Label layoutX="105.0" layoutY="186.0" text="Street address *">
@@ -56,27 +58,27 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <Label layoutX="105.0" layoutY="241.0" text="City *">
+                  <Label layoutX="105.0" layoutY="250.0" text="City *">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <Label layoutX="106.0" layoutY="299.0" text="State *">
+                  <Label layoutX="106.0" layoutY="312.0" text="State *">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <Label layoutX="244.0" layoutY="299.0" text="Zip Code *">
+                  <Label layoutX="244.0" layoutY="314.0" text="Zip Code *">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Label>
                   <TextField fx:id="txt_street_address" layoutX="105.0" layoutY="206.0" prefHeight="25.0" prefWidth="267.0" />
-                  <TextField fx:id="txt_city" layoutX="105.0" layoutY="261.0" prefHeight="25.0" prefWidth="267.0" />
-                  <TextField fx:id="txt_state" layoutX="105.0" layoutY="319.0" prefHeight="25.0" prefWidth="98.0" />
-                  <TextField fx:id="txt_zip" layoutX="243.0" layoutY="319.0" prefHeight="25.0" prefWidth="129.0" />
+                  <TextField fx:id="txt_city" layoutX="105.0" layoutY="269.0" prefHeight="25.0" prefWidth="267.0" />
+                  <TextField fx:id="txt_state" layoutX="105.0" layoutY="332.0" prefHeight="25.0" prefWidth="98.0" />
+                  <TextField fx:id="txt_zip" layoutX="243.0" layoutY="333.0" prefHeight="25.0" prefWidth="129.0" />
                   <Label layoutX="436.0" layoutY="335.0" text="Number party members: " />
-                  <Label layoutX="106.0" layoutY="361.0" text="Volunteer Skills">
+                  <Label layoutX="106.0" layoutY="381.0" text="Volunteer Skills">
                      <font>
                         <Font size="14.0" />
                      </font>
@@ -107,7 +109,7 @@
                      </toggleGroup></RadioButton>
                   <RadioButton fx:id="home_no" layoutX="650.0" layoutY="302.0" mnemonicParsing="false" text="No" toggleGroup="$home_group" />
                   <ToggleButtonGroup layoutX="462.0" layoutY="114.0" selectionType="SINGLE" />
-                  <MenuButton fx:id="skillsMenu" layoutX="105.0" layoutY="381.0" mnemonicParsing="false" text="Select a skill">
+                  <MenuButton fx:id="skillsMenu" layoutX="105.0" layoutY="403.0" mnemonicParsing="false" text="Select a skill">
                   <items>
                      <MenuItem onAction="#selectWoundCare" text="Wound care" />
                      <MenuItem onAction="#selectCPR" text="CPR" />
@@ -116,11 +118,17 @@
                      <MenuItem onAction="#selectTransportation" text="Transportation" />
                   </items>
                   </MenuButton>
-                  <ScrollPane fx:id="party_members_info" layoutX="400.0" layoutY="352.0" prefHeight="138.0" prefWidth="328.0">
+                  <ScrollPane fx:id="party_members_info" layoutX="400.0" layoutY="362.0" prefHeight="138.0" prefWidth="328.0">
                      <content>
-                        <VBox fx:id="vbox_party_member" prefHeight="200.0" prefWidth="312.0" />
+                        <VBox fx:id="vbox_party_member" prefHeight="147.0" prefWidth="312.0" style="-fx-background-color: #ffffff;" />
                      </content>
                   </ScrollPane>
+                  <Label layoutX="92.0" layoutY="6.0" styleClass="brand" stylesheets="@styles.css" text="ReliefReach" />
+                  <ImageView fitHeight="53.0" fitWidth="56.0" layoutX="28.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/app_logo.png" />
+                     </image>
+                  </ImageView>
                </children>
             </Pane>
          </children>
