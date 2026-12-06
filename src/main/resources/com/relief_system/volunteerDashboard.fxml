@@ -4,6 +4,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.shape.Rectangle?>
@@ -20,7 +22,7 @@
                   <Pane prefHeight="100.0" prefWidth="800.0">
                      <children>
                         <Rectangle fill="WHITE" height="60.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="800.0" />
-                        <Text fill="#102f42" layoutX="46.0" layoutY="42.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ReliefReach">
+                        <Text fill="#102f42" layoutX="82.0" layoutY="42.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ReliefReach">
                            <font>
                               <Font name="System Bold" size="32.0" />
                            </font>
@@ -32,16 +34,16 @@
                         </Text>
                         <Pane layoutY="137.0" prefHeight="100.0" prefWidth="800.0">
                            <children>
-                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="99.0" layoutY="16.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="215.0" />
-                              <Text layoutX="107.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Number of Requests Completed" />
-                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="479.0" layoutY="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="215.0" />
-                              <Text layoutX="487.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Open Requests" />
-                              <Label fx:id="requests_completed" layoutX="107.0" layoutY="45.0" text="Label">
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="50.0" layoutY="16.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="332.0" />
+                              <Text layoutX="66.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Number of Requests Completed" />
+                              <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="417.0" layoutY="16.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="332.0" />
+                              <Text layoutX="428.0" layoutY="35.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Open Requests" />
+                              <Label fx:id="requests_completed" layoutX="67.0" layoutY="42.0" text="Label">
                                  <font>
                                     <Font name="System Bold" size="18.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="open_requests" layoutX="487.0" layoutY="45.0" text="Label">
+                              <Label fx:id="open_requests" layoutX="429.0" layoutY="40.0" text="Label">
                                  <font>
                                     <Font name="System Bold" size="18.0" />
                                  </font>
@@ -188,6 +190,11 @@
                               <Font name="System Bold" size="24.0" />
                            </font>
                         </Label>
+                        <ImageView fitHeight="47.0" fitWidth="53.0" layoutX="16.0" layoutY="7.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/app_logo.png" />
+                           </image>
+                        </ImageView>
                      </children>
                   </Pane>
                </children>
