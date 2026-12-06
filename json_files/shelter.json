@@ -8,7 +8,7 @@
         "uuid": "76a4a218-c594-46c6-8ad0-a5d60e6a8411",
         "numberOfOccupants": "0",
         "shelterType": "COMMUNITY_CENTER",
-        "shelterStatus": "OPEN",
+        "shelterStatus": "NEAR_CAPACITY",
         "visualDescription": "Brick building with blue entrance doors.",
         "state": "SC",
         "shelterResources": [

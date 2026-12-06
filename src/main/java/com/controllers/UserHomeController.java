@@ -17,6 +17,7 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.Pane;
 import javafx.beans.binding.Bindings;
@@ -41,6 +42,12 @@ public class UserHomeController implements Initializable {
 
     @FXML
     private Circle circle_submitted;
+
+    @FXML
+    private Line sub_to_vol_line;
+
+    @FXML 
+    private Line assign_to_arr_line;
 
     @FXML
     private Circle circle_assigned;
@@ -77,13 +84,19 @@ public class UserHomeController implements Initializable {
             lbl_arrival.setText(Integer.toString(request.getEstimatedArrivalMinutes()));
         }
         lbl_support.setText(request.getSkillsNeed().str.toLowerCase());
-        circle_submitted.setFill(Color.BLACK); //black for now; need to coordinate w/ style sheet
-        if (request.getStatus().str.equals("Assigned")) {
-            circle_assigned.setFill(Color.BLACK);
+        circle_submitted.setFill(Color.web("#087F78")); //black for now; need to coordinate w/ style sheet
+        if (request.getStatus().str.equals("ASSIGNED")) {
+            circle_assigned.setFill(Color.web("#087F78"));
+            sub_to_vol_line.setStroke(Color.web("#087F78"));
+            sub_to_vol_line.setStrokeWidth(2);
         }
-        else if(request.getStatus().str.equals("Completed")) {
-            circle_assigned.setFill(Color.BLACK);
-            circle_completed.setFill(Color.BLACK);
+        else if(request.getStatus().str.equals("COMPLETED")) {
+            circle_assigned.setFill(Color.web("#087F78"));
+            sub_to_vol_line.setStroke(Color.web("#087F78"));
+            sub_to_vol_line.setStrokeWidth(2);
+            assign_to_arr_line.setStroke(Color.web("#087F78"));
+            assign_to_arr_line.setStrokeWidth(2);
+            circle_completed.setFill(Color.web("#087F78"));
         }
     }
 

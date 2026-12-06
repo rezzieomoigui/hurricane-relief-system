@@ -1,4 +1,14 @@
-/* Primary teal buttons: Get help, Sign in, Submit request */
+.page {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 24px 32px 32px 32px;
+}
+
+.brand {
+    -fx-text-fill: #103542;
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+}
+
 .button {
     -fx-background-color: #087F78;
     -fx-text-fill: #FFFFFF;
@@ -18,10 +28,20 @@
     -fx-cursor: hand;
 }
 
-/* Mouse hovering */
-.button:hover {
-    -fx-background-color: #066B65;
+.button.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #103542;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 18px;
 }
+
+/* Mouse hovering */
+.button.button.nav-button:hover {
+    -fx-border-color: #103542;
+}
+
+
 
 /* Button being clicked */
 .button:pressed {
@@ -30,7 +50,7 @@
 
 /* Keyboard focus */
 .button:focused {
-    -fx-border-color: #155EEF;
+    -fx-border-color: #103542
 }
 
 /* Secondary outlined buttons: Give help, Edit request */
@@ -38,6 +58,15 @@
     -fx-background-color: #FFFFFF;
     -fx-text-fill: #087F78;
     -fx-border-color: #087F78;
+}
+
+.button.underline {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-text-fill: #103542;
+    text-decoration: underline;
+
 }
 
 .button.secondary:hover {

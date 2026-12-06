@@ -292,7 +292,7 @@ public class Shelter {
      * @return true if the shelter is open or near capacity
      */
     public boolean isAvailable() {
-        return shelterStatus == ShelterStatus.OPEN;
+        return shelterStatus == ShelterStatus.OPEN || shelterStatus == ShelterStatus.NEAR_CAPACITY;
     }
 
     /**

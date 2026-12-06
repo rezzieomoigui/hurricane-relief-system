@@ -7,6 +7,8 @@
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.shape.Rectangle?>
@@ -21,18 +23,23 @@
                <children>
                   <Pane prefHeight="100.0" prefWidth="800.0">
                      <children>
-                        <Rectangle fill="#102f42" height="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="800.0" />
+                        <Rectangle fill="#103542" height="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="800.0" />
                         <Text fill="WHITE" layoutX="14.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CREATE ACCOUNT">
                            <font>
                               <Font name="System Bold" size="24.0" />
                            </font>
                         </Text>
                         <Rectangle fill="WHITE" height="60.0" layoutY="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="800.0" />
-                        <Text fill="#102f42" layoutX="46.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ReliefReach">
+                        <Text fill="#103542" layoutX="95.0" layoutY="82.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="brand" text="ReliefReach">
                            <font>
                               <Font name="System Bold" size="32.0" />
                            </font>
                         </Text>
+                        <ImageView fitHeight="50.0" fitWidth="61.0" layoutX="23.0" layoutY="45.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/app_logo.png" />
+                           </image>
+                        </ImageView>
                      </children>
                   </Pane>
                   <Pane layoutY="125.0" prefHeight="400.0" prefWidth="400.0">
@@ -89,13 +96,13 @@
                   <Pane layoutX="400.0" layoutY="125.0" prefHeight="400.0" prefWidth="400.0">
                      <children>
                         <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="372.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="372.0" />
-                        <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="50.0" layoutX="14.0" layoutY="336.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="372.0" />
+                        <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="50.0" layoutX="14.0" layoutY="337.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="372.0" />
                         <Text layoutX="42.0" layoutY="366.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Already have an account?">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Text>
-                        <Button layoutX="216.0" layoutY="346.0" mnemonicParsing="false" onAction="#switchToLogin" text="Sign in" textFill="#087f78" underline="true">
+                        <Button layoutX="171.0" layoutY="336.0" minHeight="43.0" mnemonicParsing="false" onAction="#switchToLogin" prefHeight="50.0" prefWidth="121.0" styleClass="underline" stylesheets="@styles.css" text="Sign in" textFill="#087f78" underline="true">
                            <font>
                               <Font size="14.0" />
                            </font>
@@ -106,53 +113,53 @@
                            </font>
                         </Label>
                         <TextField fx:id="txt_address" layoutX="25.0" layoutY="55.0" prefHeight="25.0" prefWidth="325.0" />
-                        <Label layoutX="25.0" layoutY="95.0" text="City">
+                        <Label layoutX="25.0" layoutY="91.0" text="City">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="txt_city" layoutX="25.0" layoutY="120.0" prefWidth="325.0" />
-                        <Label layoutX="25.0" layoutY="160.0" text="State">
+                        <TextField fx:id="txt_city" layoutX="25.0" layoutY="114.0" prefWidth="325.0" />
+                        <Label layoutX="25.0" layoutY="150.0" text="State">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="txt_state" layoutX="25.0" layoutY="185.0" prefWidth="150.0" />
-                        <TextField fx:id="txt_zipCode" layoutX="200.0" layoutY="185.0" prefWidth="150.0" />
-                        <Label layoutX="200.0" layoutY="160.0" text="Zip Code">
+                        <TextField fx:id="txt_state" layoutX="25.0" layoutY="175.0" prefWidth="150.0" />
+                        <TextField fx:id="txt_zipCode" layoutX="200.0" layoutY="175.0" prefWidth="150.0" />
+                        <Label layoutX="200.0" layoutY="151.0" text="Zip Code">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <MenuButton fx:id="accountTypeMenuButton" layoutX="200.0" layoutY="242.0" prefWidth="150.0" text="Select Account Type">
+                        <MenuButton fx:id="accountTypeMenuButton" layoutX="200.0" layoutY="237.0" prefWidth="150.0" text="Select Account Type">
                            <items>
                               <MenuItem onAction="#selectVictim" text="Victim" />
                               <MenuItem onAction="#selectVolunteer" text="Volunteer" />
                               <MenuItem onAction="#selectAdministrator" text="Administrator" />
                            </items>
                         </MenuButton>
-                        <Label layoutX="200.0" layoutY="220.0" text="Select Account Type">
+                        <Label layoutX="200.0" layoutY="214.0" text="Select Account Type">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <Button layoutX="37.0" layoutY="288.0" mnemonicParsing="false" onMouseClicked="#btnCreateAccountClicked" prefHeight="35.0" prefWidth="325.0" text="Create Account" textFill="WHITE">
+                        <Button layoutX="37.0" layoutY="287.0" mnemonicParsing="false" onMouseClicked="#btnCreateAccountClicked" prefHeight="35.0" prefWidth="325.0" text="Create Account" textFill="WHITE">
                            <font>
                               <Font name="System Bold" size="18.0" />
                            </font>
                         </Button>
-                        <Label layoutX="25.0" layoutY="220.0" text="Language">
+                        <Label layoutX="25.0" layoutY="213.0" text="Language">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <MenuButton fx:id="languageMenuButton" layoutX="25.0" layoutY="242.0" prefWidth="150.0" text="Select Language">
+                        <MenuButton fx:id="languageMenuButton" layoutX="25.0" layoutY="237.0" prefWidth="150.0" text="Select Language">
                            <items>
                               <MenuItem onAction="#selectEnglish" text="English" />
                               <MenuItem onAction="#selectSpanish" text="Spanish" />
                            </items>
                         </MenuButton>
-                        <Label fx:id="lbl_error" layoutX="17.0" layoutY="269.0" prefHeight="18.0" prefWidth="365.0" textAlignment="CENTER" textFill="#B42318" />
+                        <Label fx:id="lbl_error" layoutX="17.0" layoutY="266.0" prefHeight="18.0" prefWidth="365.0" textAlignment="CENTER" textFill="#B42318" />
                      </children>
                   </Pane>
                </children>
