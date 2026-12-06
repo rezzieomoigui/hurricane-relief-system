@@ -120,10 +120,10 @@
             }
         ],
         "isIndoors": "true",
-        "status": "ASSIGNED"
+        "status": "SUBMITTED"
     },
     {
-        "assignedVolunteerID": "null",
+        "assignedVolunteerID": "19061214-494c-40f6-8625-5da771aa2753",
         "zipCode": "29401",
         "hasPet": "true",
         "skillsNeed": "TRANSPORTATION",
@@ -151,10 +151,10 @@
             }
         ],
         "isIndoors": "true",
-        "status": "SUBMITTED"
+        "status": "ASSIGNED"
     },
     {
-        "assignedVolunteerID": "null",
+        "assignedVolunteerID": "19061214-494c-40f6-8625-5da771aa2753",
         "zipCode": "29401",
         "hasPet": "false",
         "skillsNeed": "TRANSPORTATION",
