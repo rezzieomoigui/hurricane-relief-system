@@ -79,10 +79,10 @@ public class VolunteerDashboardController implements Initializable {
         request_type_R1.setText("No matching requests.");
         address_R1.setText("");
         number_of_party_members_R1.setText("");
-        request_type_R2.setText("No matching requests.");
+        request_type_R2.setText("");
         address_R2.setText("");
         number_of_party_members_R2.setText("");
-        request_type_R3.setText("No matching requests.");
+        request_type_R3.setText("");
         address_R3.setText("");
         number_of_party_members_R3.setText("");
         User currentUser = app.getCurrentUser();
@@ -100,6 +100,13 @@ public class VolunteerDashboardController implements Initializable {
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }*/
+           for (ReliefRequest otherRequest : app.getReliefRequests()) {
+                if (suggestedRequests.size() < 3) {
+                     if (otherRequest.getStatus() == ReliefRequestStatus.SUBMITTED && !suggestedRequests.contains(otherRequest)) {
+                        suggestedRequests.add(otherRequest);
+                     }
+                }
+            }
             if (suggestedRequests.size() > 0) {
                 suggestedRequest1 = suggestedRequests.get(0);
                 request_type_R1.setText(String.valueOf(suggestedRequest1.getStatus() + " - Needs: " + suggestedRequest1.getSkillsNeed()));

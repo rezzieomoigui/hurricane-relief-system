@@ -157,7 +157,7 @@ public class ReliefRequestList {
 
     public boolean hasReliefRequest(User user) {
         for (ReliefRequest reliefRequest : reliefRequests) {
-            if (reliefRequest.getUserUuid() == user.getUuid()) {
+            if (user != null && user.getUuid().equals(reliefRequest.getUserUuid())) {
                 return true;
             } 
         }
