@@ -266,7 +266,8 @@ public class ReliefRequestList {
 
     public ReliefRequest getAssignedRequest(User volunteer) {
         for (ReliefRequest request : reliefRequests) {
-            if (volunteer.getUuid().equals(request.getAssignedVolunteerID())) {
+            if (volunteer.getUuid().equals(request.getAssignedVolunteerID())
+                    && request.getStatus() != ReliefRequestStatus.COMPLETED) {
                 return request;
             }
         }

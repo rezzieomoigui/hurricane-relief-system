@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ButtonBar?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -14,84 +12,72 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<StackPane fx:id="windowContainer" alignment="CENTER" minHeight="0.0" minWidth="800.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.UserHomeController">
+<StackPane fx:id="windowContainer" alignment="CENTER" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.UserHomeController">
    <children>
-      <Pane fx:id="designPane" prefHeight="630.0" prefWidth="760.0">
+      <Group>
          <children>
-            <Label layoutX="86.0" layoutY="6.0" styleClass="brand" text="ReliefReach">
-               <font>
-                  <Font size="21.0" />
-               </font>
-            </Label>
-            <Label layoutX="94.0" layoutY="68.0" style="-fx-font-weight: bold;" text="Your help request">
-               <font>
-                  <Font size="21.0" />
-               </font>
-            </Label>
-            <ButtonBar layoutX="68.0" layoutY="95.0" prefHeight="40.0" prefWidth="200.0" />
-            <Button layoutX="362.0" layoutY="12.0" mnemonicParsing="false" styleClass="nav-button" text="Sign in" />
-            <Button layoutX="481.0" layoutY="12.0" mnemonicParsing="false" onMouseClicked="#btnGetHelpClicked" styleClass="nav-button" text="Get help" />
-            <Button layoutX="612.0" layoutY="12.0" mnemonicParsing="false" styleClass="nav-button" text="Give help" />
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="208.0" layoutX="90.0" layoutY="120.0" stroke="BLACK" strokeType="INSIDE" width="577.0" />
-            <Line fx:id="sub_to_vol_line" endX="68.33334350585938" layoutX="306.0" layoutY="154.0" startX="-100.0" />
-            <Line fx:id="assign_to_arr_line" endX="68.33334350585938" layoutX="504.0" layoutY="154.0" startX="-100.0" />
-            <Circle fx:id="circle_assigned" fill="WHITE" layoutX="389.0" layoutY="155.0" radius="15.0" stroke="BLACK" strokeType="INSIDE" />
-            <Circle fx:id="circle_submitted" fill="WHITE" layoutX="191.0" layoutY="155.0" radius="15.0" stroke="BLACK" strokeType="INSIDE" />
-            <Circle fx:id="circle_completed" fill="WHITE" layoutX="587.0" layoutY="154.0" radius="15.0" stroke="BLACK" strokeType="INSIDE" />
-            <Label layoutX="152.0" layoutY="168.0" text="Submitted">
-               <font>
-                  <Font size="17.0" />
-               </font></Label>
-            <Label layoutX="319.0" layoutY="168.0" text="Volunteer assigned">
-               <font>
-                  <Font size="17.0" />
-               </font></Label>
-            <Label layoutX="521.0" layoutY="168.0" text="Volunteer arrived">
-               <font>
-                  <Font size="17.0" />
-               </font></Label>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="82.0" layoutX="180.0" layoutY="211.0" stroke="BLACK" strokeType="INSIDE" width="418.0" />
-            <Line endX="-44.99998474121094" endY="35.333343505859375" layoutX="354.0" layoutY="243.0" startX="-44.99998474121094" startY="-12.333343505859375" />
-            <Line endX="-44.99998474121094" endY="35.333343505859375" layoutX="511.0" layoutY="243.0" startX="-44.99998474121094" startY="-12.333343505859375" />
-            <Label layoutX="191.0" layoutY="224.0" style="-fx-font-weight: bold;" text="Assigned volunteer" />
-            <Label layoutX="326.0" layoutY="224.0" style="-fx-font-weight: bold;" text="Estimated Arrival Time" />
-            <Label layoutX="479.0" layoutY="224.0" style="-fx-font-weight: bold;" text="Requested support" />
-            <Label fx:id="lbl_volunteer" layoutX="198.0" layoutY="254.0" text="Label">
-               <font>
-                  <Font size="14.0" />
-               </font></Label>
-            <Label fx:id="lbl_arrival" layoutX="368.0" layoutY="253.0" text="Label">
-               <font>
-                  <Font size="14.0" />
-               </font></Label>
-            <Label fx:id="lbl_support" layoutX="484.0" layoutY="252.0" text="Label">
-               <font>
-                  <Font size="14.0" />
-               </font></Label>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="82.0" layoutX="86.0" layoutY="348.0" stroke="BLACK" strokeType="INSIDE" width="577.0" />
-            <Label layoutX="160.0" layoutY="363.0" style="-fx-font-weight: bold;" text="Find nearby shelters">
-               <font>
-                  <Font size="19.0" />
-               </font></Label>
-            <Label layoutX="162.0" layoutY="394.0" text="Explore shelters in your area." />
-            <Button layoutX="453.0" layoutY="363.0" mnemonicParsing="false" onMouseClicked="#btnViewSheltersClicked" prefHeight="56.0" prefWidth="152.0" text="Find shelters" />
-            <ImageView fitHeight="62.0" fitWidth="68.0" layoutX="8.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/app_logo.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="56.0" fitWidth="64.0" layoutX="97.0" layoutY="358.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/home_icon.png" />
-               </image>
-            </ImageView>
+            <Pane fx:id="designPane" maxHeight="600.0" maxWidth="800.0" minHeight="600.0" minWidth="800.0" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #F5F9F8;">
+               <children>
+                  <fx:include source="navBar.fxml" />
+
+                  <Label layoutX="60.0" layoutY="74.0" text="Your help request" textFill="#102f42">
+                     <font>
+                        <Font name="System Bold" size="26.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lbl_message" layoutX="330.0" layoutY="84.0" styleClass="status-pill" text="Submitted" />
+
+                  <!-- Request progress card -->
+                  <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="220.0" layoutX="60.0" layoutY="120.0" stroke="#D5E3E1" strokeType="INSIDE" width="680.0" />
+                  <Line fx:id="sub_to_vol_line" endX="385.0" endY="160.0" startX="205.0" startY="160.0" stroke="#D5E3E1" strokeWidth="2.0" />
+                  <Line fx:id="assign_to_arr_line" endX="595.0" endY="160.0" startX="415.0" startY="160.0" stroke="#D5E3E1" strokeWidth="2.0" />
+                  <Circle fx:id="circle_submitted" fill="WHITE" layoutX="190.0" layoutY="160.0" radius="15.0" stroke="#087F78" strokeWidth="2.0" />
+                  <Circle fx:id="circle_assigned" fill="WHITE" layoutX="400.0" layoutY="160.0" radius="15.0" stroke="#087F78" strokeWidth="2.0" />
+                  <Circle fx:id="circle_completed" fill="WHITE" layoutX="610.0" layoutY="160.0" radius="15.0" stroke="#087F78" strokeWidth="2.0" />
+                  <Label alignment="CENTER" layoutX="110.0" layoutY="182.0" prefWidth="160.0" text="Submitted" textFill="#102f42">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER" layoutX="320.0" layoutY="182.0" prefWidth="160.0" text="Volunteer assigned" textFill="#102f42">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER" layoutX="530.0" layoutY="182.0" prefWidth="160.0" text="Volunteer arrived" textFill="#102f42">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+
+                  <Line endX="740.0" endY="222.0" startX="60.0" startY="222.0" stroke="#D5E3E1" />
+                  <Line endX="297.0" endY="320.0" startX="297.0" startY="240.0" stroke="#D5E3E1" />
+                  <Line endX="517.0" endY="320.0" startX="517.0" startY="240.0" stroke="#D5E3E1" />
+
+                  <Label layoutX="84.0" layoutY="242.0" styleClass="info-heading" text="ASSIGNED VOLUNTEER" />
+                  <Label fx:id="lbl_volunteer" layoutX="84.0" layoutY="264.0" prefWidth="200.0" styleClass="info-value" text="—" wrapText="true" />
+                  <Label layoutX="314.0" layoutY="242.0" styleClass="info-heading" text="ESTIMATED ARRIVAL" />
+                  <Label fx:id="lbl_arrival" layoutX="314.0" layoutY="264.0" prefWidth="190.0" styleClass="info-value" text="—" wrapText="true" />
+                  <Label layoutX="534.0" layoutY="242.0" styleClass="info-heading" text="REQUESTED SUPPORT" />
+                  <Label fx:id="lbl_support" layoutX="534.0" layoutY="264.0" prefWidth="190.0" styleClass="info-value" text="—" wrapText="true" />
+
+                  <!-- Shelters card -->
+                  <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="96.0" layoutX="60.0" layoutY="360.0" stroke="#D5E3E1" strokeType="INSIDE" width="680.0" />
+                  <ImageView fitHeight="56.0" fitWidth="56.0" layoutX="84.0" layoutY="380.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/home_icon.png" />
+                     </image>
+                  </ImageView>
+                  <Label layoutX="156.0" layoutY="380.0" text="Find nearby shelters" textFill="#102f42">
+                     <font>
+                        <Font name="System Bold" size="19.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="156.0" layoutY="410.0" text="Explore shelter locations in your area." textFill="#303A42" />
+                  <Button layoutX="560.0" layoutY="384.0" mnemonicParsing="false" onAction="#btnViewSheltersClicked" prefWidth="160.0" text="Find shelters" />
+               </children>
+            </Pane>
          </children>
-      </Pane>
+      </Group>
    </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-   <stylesheets>
-            <URL value="@styles.css" />
-   </stylesheets>
 </StackPane>

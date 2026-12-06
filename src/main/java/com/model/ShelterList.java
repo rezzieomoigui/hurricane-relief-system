@@ -153,7 +153,6 @@ public class ShelterList {
      */
     public ArrayList<Shelter> matchingShelters(int numPeople, ReliefRequest reliefRequest) {
         ArrayList<Shelter> matchingShelters = new ArrayList<>();
-        // System.out.println("Shelters Loaded: " + shelters.size());
         for (Shelter shelter : shelters) {
             if (shelter.isAvailable() && spaceLeft(shelter, numPeople) && meetsMedicalRequirement(shelter, reliefRequest) && meetsPetRequirement(shelter, reliefRequest)) {
                 matchingShelters.add(shelter);
@@ -172,7 +171,6 @@ public class ShelterList {
      */
     public Shelter closestMatchingShelter(int numPeople, ReliefRequest reliefRequest) throws IOException, InterruptedException {
         ArrayList<Shelter> matchingShelters = matchingShelters(numPeople, reliefRequest);
-        // System.out.println("Matching Shelter Found: " + matchingShelters.size());
         if (matchingShelters.isEmpty()) {
             return null;
         }
@@ -192,7 +190,6 @@ public class ShelterList {
 
     public Shelter closestMatchingShelters(int numPeople, ReliefRequest reliefRequest, ArrayList<Shelter> excludedShelters) throws IOException, InterruptedException {
         ArrayList<Shelter> matchingShelters = matchingShelters(numPeople, reliefRequest);
-        // System.out.println("Matching Shelter Found: " + matchingShelters.size());
         matchingShelters.removeAll(excludedShelters);
         if (matchingShelters.isEmpty()) {
             return null;

@@ -84,7 +84,7 @@ public class MapController {
         });
 
         task.setOnFailed(event -> {
-            task.getException().printStackTrace();
+            System.err.println("Map could not be loaded: " + task.getException().getMessage());
         });
 
         Thread backgroundThread = new Thread(task);
@@ -96,7 +96,6 @@ public class MapController {
         String mapPage = MapController.class
                 .getResource("/com/relief_system/map.html")
                 .toExternalForm();
-        System.out.println(mapPage);
         webView.getEngine().load(mapPage);
     }
 
@@ -170,7 +169,7 @@ public class MapController {
         });
 
         task.setOnFailed(event -> {
-            task.getException().printStackTrace();
+            System.err.println("Map could not be loaded: " + task.getException().getMessage());
         });
 
         Thread backgroundThread = new Thread(task);
