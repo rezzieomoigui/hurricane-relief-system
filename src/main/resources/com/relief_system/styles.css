@@ -96,3 +96,50 @@
     -fx-text-fill: #087F78;
     -fx-padding: 0 0 4px 0;
 }
+/* Assigned request details page */
+.status-pill {
+    -fx-background-color: #E6F4F2;
+    -fx-text-fill: #087F78;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999px;
+    -fx-padding: 4px 12px;
+}
+
+.info-heading {
+    -fx-text-fill: #5B6B73;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.info-value {
+    -fx-text-fill: #102F42;
+    -fx-font-size: 15px;
+}
+
+.details-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D5E3E1;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.details-table .column-header,
+.details-table .column-header-background,
+.details-table .filler {
+    -fx-background-color: #F2F8F7;
+}
+
+.details-table .column-header .label {
+    -fx-text-fill: #103542;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+}
+
+.details-table .table-row-cell:selected {
+    -fx-background-color: #DDEEEB;
+}
+
+.details-table .table-row-cell:selected .text {
+    -fx-fill: #103542;
+}
