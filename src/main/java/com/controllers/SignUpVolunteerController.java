@@ -216,5 +216,12 @@ public class SignUpVolunteerController implements Initializable {
         }
     }
 
-    
+    /**
+     * switchToLogin goes to the sign in page
+     * @throws IOException if the page cannot be loaded
+     */
+    @FXML
+    private void switchToLogin() throws IOException {
+        App.setRoot("login");
+    }
 }

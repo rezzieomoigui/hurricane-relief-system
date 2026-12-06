@@ -56,6 +56,7 @@ public class VolunteerDashboardController implements Initializable {
         notes.setText("Requests will appear here once assigned.");
         notes2.setText("Please check back later.");
         status.setText("No current assignment");
+        btn_view_details.setDisable(request == null);
         if (request != null) {
             status.setText(String.valueOf(request.getStatus()));
             if (request.getPartyMembers() != null && !request.getPartyMembers().isEmpty()) {
@@ -175,20 +176,17 @@ public class VolunteerDashboardController implements Initializable {
         }
     }
 
+    /**
+     * btnViewDetailsClicked opens the details page for the volunteer's assigned request
+     * @throws IOException if the page cannot be loaded
+     */
     @FXML
-    private void btnViewDetailsClicked(MouseEvent event) throws IOException {
+    private void btnViewDetailsClicked() throws IOException {
         App.setRoot("assignedRequest");
     }
 
-    @FXML 
-    private void btnLogoutClicked(MouseEvent event) throws IOException {
-        App.setRoot("login");
-    }
-
     @FXML
-    private void btnViewRequestsClicked(MouseEvent event) throws IOException {
-        App.setRoot("viewRequests");
-    }
+    private Button btn_view_details;
 
     @FXML 
     private Label volunteer_name;

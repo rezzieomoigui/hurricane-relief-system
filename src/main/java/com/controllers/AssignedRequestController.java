@@ -9,6 +9,7 @@ import java.util.ResourceBundle;
 import com.model.HurricaneReliefApplication;
 import com.model.PartyMember;
 import com.model.ReliefRequest;
+import com.model.ReliefRequestStatus;
 import com.model.User;
 import com.model.UserList;
 import com.relief_system.App;
@@ -19,6 +20,7 @@ import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -35,6 +37,8 @@ public class AssignedRequestController implements Initializable {
     private static final double DESIGN_WIDTH = 800.0;
     private static final double DESIGN_HEIGHT = 600.0;
 
+    private ReliefRequest assignedRequest;
+
     @FXML
     private StackPane windowContainer;
 
@@ -49,6 +53,12 @@ public class AssignedRequestController implements Initializable {
 
     @FXML
     private Label lbl_address;
+
+    @FXML
+    private Label lbl_status;
+
+    @FXML
+    private Button btnUpdateStatus;
 
     @FXML
     private TableView<PartyMember> partyMembersTable;
@@ -81,13 +91,65 @@ public class AssignedRequestController implements Initializable {
         prepareTable();
 
         HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
-        ReliefRequest assignedRequest = app.getAssignedRequest(app.getCurrentUser());
+        assignedRequest = app.getAssignedRequest(app.getCurrentUser());
         if (assignedRequest == null) {
             displayNoAssignment();
             return;
         }
         displayGeneralInfo(assignedRequest);
         displayPartyMembers(assignedRequest);
+        displayStatus();
+    }
+
+    /**
+     * btnUpdateStatusClicked moves the request to its next status
+     * (Assigned -> Arrived -> Completed) and saves it
+     * @throws IOException if the dashboard cannot be loaded after completing
+     */
+    @FXML
+    private void btnUpdateStatusClicked() throws IOException {
+        if (assignedRequest == null) {
+            return;
+        }
+        ReliefRequestStatus current = assignedRequest.getStatus();
+        if (current == ReliefRequestStatus.ASSIGNED) {
+            assignedRequest.setStatus(ReliefRequestStatus.IN_PROGRESS);
+        } else if (current == ReliefRequestStatus.IN_PROGRESS) {
+            assignedRequest.setStatus(ReliefRequestStatus.COMPLETED);
+        } else {
+            return;
+        }
+
+        HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
+        if (!app.save()) {
+            assignedRequest.setStatus(current);
+            lbl_status.setText("Could not save. Try again.");
+            return;
+        }
+        if (assignedRequest.getStatus() == ReliefRequestStatus.COMPLETED) {
+            App.setRoot("volunteerDashboard");
+            return;
+        }
+        displayStatus();
+    }
+
+    /**
+     * displayStatus shows the request's status and labels the update button with the next step
+     */
+    private void displayStatus() {
+        ReliefRequestStatus status = assignedRequest.getStatus();
+        if (status == ReliefRequestStatus.ASSIGNED) {
+            lbl_status.setText("Status: On the way");
+            btnUpdateStatus.setText("Mark as arrived");
+            btnUpdateStatus.setDisable(false);
+        } else if (status == ReliefRequestStatus.IN_PROGRESS) {
+            lbl_status.setText("Status: Arrived");
+            btnUpdateStatus.setText("Mark as completed");
+            btnUpdateStatus.setDisable(false);
+        } else {
+            lbl_status.setText("Status: " + formatEnum(status.str));
+            btnUpdateStatus.setDisable(true);
+        }
     }
 
     /**
@@ -129,6 +191,7 @@ public class AssignedRequestController implements Initializable {
         lbl_support.setText("—");
         lbl_address.setText("No request assigned yet.");
         partyMembersTable.setPlaceholder(new Label("You don't have an assigned request right now."));
+        btnUpdateStatus.setDisable(true);
     }
 
     /**

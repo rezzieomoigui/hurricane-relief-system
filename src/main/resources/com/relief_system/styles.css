@@ -143,3 +143,48 @@
 .details-table .table-row-cell:selected .text {
     -fx-fill: #103542;
 }
+
+/* Shared navigation bar (navBar.fxml) */
+.nav-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #D5E3E1 transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.nav-brand {
+    -fx-text-fill: #103542;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.nav-bar .button.nav-button {
+    -fx-font-size: 17px;
+    -fx-padding: 6px 14px;
+    -fx-min-height: 40px;
+}
+
+.nav-bar .button.nav-button:hover {
+    -fx-background-color: #F2F8F7;
+    -fx-border-color: transparent;
+}
+
+/* Find shelters page */
+.shelter-card {
+    -fx-background-color: #FAFAFA;
+    -fx-background-radius: 10px;
+    -fx-border-color: #D5E3E1;
+    -fx-border-radius: 10px;
+}
+
+.shelter-status {
+    -fx-background-color: #D1D5DB;
+    -fx-background-radius: 15px;
+    -fx-padding: 4px 10px;
+    -fx-font-size: 12px;
+}
+
+.shelter-address {
+    -fx-font-style: italic;
+    -fx-text-fill: #303A42;
+}

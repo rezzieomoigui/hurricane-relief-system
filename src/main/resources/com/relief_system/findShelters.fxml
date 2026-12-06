@@ -2,177 +2,139 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Group?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<StackPane fx:id="windowContainer" alignment="CENTER" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.findSheltersController">
+<StackPane fx:id="windowContainer" alignment="CENTER" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.FindSheltersController">
    <children>
       <Group>
          <children>
-            <VBox fx:id="designPane" maxHeight="900" maxWidth="900" minHeight="750" minWidth="750" prefHeight="750.0" prefWidth="900.0">
+            <Pane fx:id="designPane" maxHeight="600.0" maxWidth="800.0" minHeight="600.0" minWidth="800.0" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #FFFFFF;">
                <children>
-                  <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="858.0" spacing="25.0">
+                  <fx:include source="navBar.fxml" />
+
+                  <!-- Page heading -->
+                  <Label layoutX="40.0" layoutY="70.0" text="Find nearby shelters" textFill="#102f42">
+                     <font>
+                        <Font name="System Bold" size="26.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="40.0" layoutY="106.0" text="Explore shelter options and contact details near you." textFill="#303A42">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER_LEFT" layoutX="40.0" layoutY="134.0" prefHeight="34.0" prefWidth="720.0" style="-fx-background-color: #FFF3CD; -fx-background-radius: 6;">
                      <padding>
-                        <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+                        <Insets left="12.0" />
                      </padding>
                      <children>
-                        <ImageView fitHeight="71.0" fitWidth="73.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/app_logo.png" />
-                           </image>
-                        </ImageView>
-                        <Label prefHeight="62.0" prefWidth="317.0" style="-fx-font-weight: bold;" styleClass="brand" stylesheets="@styles.css" text="ReliefReach" textFill="#102f42">
+                        <Label text="Shelter availability can change. Please call before traveling." textFill="#B42318">
                            <font>
-                              <Font size="35.0" />
+                              <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
-                        <Button minHeight="45.0" mnemonicParsing="false" onMouseClicked="#onBtnClickedHome" prefHeight="48.0" prefWidth="133.0" styleClass="nav-button" stylesheets="@styles.css" text="Home" />
-                        <Button mnemonicParsing="false" onMouseClicked="#onBtnClickedGiveHelp" prefHeight="50.0" prefWidth="132.0" styleClass="nav-button" stylesheets="@styles.css" text="Give help" />
-                        <Button mnemonicParsing="false" onMouseClicked="#onBtnClickedGetHelp" prefHeight="50.0" prefWidth="134.0" styleClass="nav-button" stylesheets="@styles.css" text="Get help" />
                      </children>
                   </HBox>
-                  <Pane prefHeight="670.0" prefWidth="900.0">
+
+                  <Label layoutX="40.0" layoutY="180.0" text="Shelter Options" textFill="#102f42">
+                     <font>
+                        <Font name="System Bold" size="19.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lbl_error" layoutX="440.0" layoutY="184.0" prefWidth="320.0" textFill="#B42318" wrapText="true" />
+
+                  <!-- Shelter card 1 -->
+                  <Pane fx:id="shelterBox1" layoutX="40.0" layoutY="214.0" prefHeight="100.0" prefWidth="384.0" styleClass="shelter-card">
                      <children>
-                        <Pane layoutY="3.0" prefHeight="647.0" prefWidth="900.0" style="-fx-background-color: transparent;" stylesheets="@styles.css">
-                           <children>
-                              <VBox layoutX="-3.0" layoutY="-20.0" prefHeight="159.0" prefWidth="869.0">
-                                 <children>
-                                    <Label style="-fx-font-weight: Bold;" text="Find nearby shelters">
-                                       <font>
-                                          <Font size="27.0" />
-                                       </font>
-                                    </Label>
-                                    <Label style="-fx-text-fill: #303A42;" text="Explore shelter options and contact details near you.">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <HBox prefHeight="45.0" prefWidth="45.0" spacing="10.0" style="-fx-background-color: #FFF3CD; -fx-background-radius: 6;">
-                                       <padding>
-                                          <Insets left="12.0" top="8.0" />
-                                       </padding>
-                                       <children>
-                                          <Label prefHeight="32.0" prefWidth="618.0" style="-fx-font-weight: Bold;" text="Shelter availability can change. Please call before traveling." textFill="#d70202">
-                                             <font>
-                                                <Font size="18.0" />
-                                             </font>
-                                          </Label>
-                                       </children>
-                                    </HBox>
-                                 </children>
-                                 <padding>
-                                    <Insets left="20.0" top="15.0" />
-                                 </padding>
-                              </VBox>
-                              <Pane layoutX="41.0" layoutY="510.0" prefHeight="80.0" prefWidth="824.0" style="-fx-background-color: #FAFAFA;">
-                                 <children>
-                                    <Label layoutX="87.0" layoutY="40.0" prefHeight="20.0" prefWidth="414.0" text="Confirm opening hours, pet policies, and accessibility. Bring">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <Label layoutX="454.0" layoutY="40.0" prefHeight="17.0" prefWidth="341.0" text=" essential medications and identification if available.">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <Label fx:id="type31" layoutX="87.0" layoutY="8.0" prefHeight="42.0" prefWidth="230.0" style="-fx-font-weight: bold;" text="Before you go">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <ImageView fitHeight="39.0" fitWidth="42.0" layoutX="29.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@images/warning_symbol.png" />
-                                       </image>
-                                    </ImageView>
-                                 </children>
-                              </Pane>
-                              <Group layoutX="45.0" layoutY="226.0">
-                                 <children>
-                                    <Pane fx:id="shelterBox1" layoutY="-79.0" prefHeight="122.0" prefWidth="440.0" style="-fx-background-radius: 10; -fx-background-color: #FAFAFA; -fx-border-color: #D6D6D6;" stylesheets="@styles.css">
-                                       <children>
-                                          <Label fx:id="type1" layoutX="59.0" layoutY="8.0" prefHeight="42.0" prefWidth="257.0" style="-fx-font-weight: bold;" text="Riverside Community Center">
-                                             <font>
-                                                <Font size="18.0" />
-                                             </font>
-                                          </Label>
-                                          <ImageView fitHeight="39.0" fitWidth="42.0" layoutX="316.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" />
-                                          <ImageView fx:id="petIcon1" fitHeight="42.0" fitWidth="42.0" layoutX="383.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true" />
-                                       </children>
-                                    </Pane>
-                                 </children>
-                              </Group>
-                              <Pane fx:id="shelterBox3" layoutX="45.0" layoutY="383.0" prefHeight="115.0" prefWidth="440.0" style="-fx-background-radius: 10; -fx-background-color: #FAFAFA; -fx-border-color: #D6D6D6;" stylesheets="@styles.css">
-                                 <children>
-                                    <Circle fill="#168475" layoutX="25.0" layoutY="28.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" />
-                                    <Label layoutX="20.0" layoutY="14.0" style="-fx-font-weight: bold;" text="3" textFill="WHITE">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font></Label>
-                                    <ImageView fx:id="petIcon3" fitHeight="42.0" fitWidth="42.0" layoutX="384.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" />
-                                 </children></Pane>
-                              <Pane fx:id="shelterBox2" layoutX="45.0" layoutY="268.0" prefHeight="115.0" prefWidth="440.0" style="-fx-background-radius: 10; -fx-background-color: #FAFAFA; -fx-border-color: #D6D6D6;" stylesheets="@styles.css">
-                                 <children>
-                                    <Label fx:id="status2" layoutX="63.0" layoutY="46.0" style="-fx-padding: 5 10 5 10; -fx-background-radius: 15; -fx-background-color: #FDE68A;" text="Limited space" />
-                                    <Label fx:id="address2" layoutX="65.0" layoutY="82.0" style="-fx-font-style: italic;" text="200 Northside Road" />
-                                    <ImageView fx:id="petIcon2" fitHeight="42.0" fitWidth="42.0" layoutX="384.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
-                                 </children></Pane>
-                              <HBox layoutX="31.0" layoutY="148.0" prefHeight="39.0" prefWidth="202.0" />
-                              <Label layoutX="26.0" layoutY="117.0" prefHeight="34.0" prefWidth="257.0" style="-fx-font-weight: Bold;" text="Shelter Options">
-                                 <font>
-                                    <Font size="21.0" />
-                                 </font>
-                              </Label>
-                              <Circle fill="#168475" layoutX="70.0" layoutY="300.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" />
-                              <Label fx:id="type2" layoutX="108.0" layoutY="273.0" prefHeight="42.0" prefWidth="219.0" style="-fx-font-weight: bold;" text="Northside High School">
-                                 <font>
-                                    <Font size="18.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="type3" layoutX="109.0" layoutY="386.0" prefHeight="42.0" prefWidth="230.0" style="-fx-font-weight: bold;" text="Harbor Recreation Center">
-                                 <font>
-                                    <Font size="18.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="status1" layoutX="104.0" layoutY="194.0" style="-fx-padding: 5 10 5 10; -fx-background-radius: 15; -fx-background-color: #E0F2E9;" text="Reported open" />
-                              <Label fx:id="status3" layoutX="109.0" layoutY="425.0" style="-fx-padding: 5 10 5 10; -fx-background-radius: 15; -fx-background-color: #D1D5DB;" text="Status unconfirmed" />
-                              <Label fx:id="address1" layoutX="108.0" layoutY="230.0" style="-fx-font-style: italic;" text="100 River Avenue" />
-                              <Label fx:id="address3" layoutX="113.0" layoutY="463.0" style="-fx-font-style: italic;" text="100 River Avenue" />
-                              <Label layoutX="65.0" layoutY="286.0" style="-fx-font-weight: bold;" text="2" textFill="WHITE">
-                                 <font>
-                                    <Font size="18.0" />
-                                 </font></Label>
-                              <Pane fx:id="mapPane" layoutX="500.0" layoutY="150.0" prefHeight="340.0" prefWidth="350.0">
-                                 <children>
-                                    <Label layoutX="-1.0" layoutY="10.0" style="-fx-font-weight: Bold;">
-                                       <font>
-                                          <Font size="20.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                              </Pane>
-                              <Pane layoutX="424.0" layoutY="98.0" prefHeight="42.0" prefWidth="423.0" />
-                              <Circle fill="#168475" layoutX="71.0" layoutY="180.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" />
-                              <Label layoutX="65.0" layoutY="166.0" style="-fx-font-weight: Bold;" text="1" textFill="WHITE">
-                                 <font>
-                                    <Font size="18.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </Pane>
+                        <Circle fill="#087F78" layoutX="30.0" layoutY="30.0" radius="18.0" />
+                        <Label alignment="CENTER" layoutX="12.0" layoutY="18.0" prefWidth="36.0" text="1" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="type1" layoutX="60.0" layoutY="10.0" prefWidth="270.0" text="Shelter name" textFill="#102f42">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="status1" layoutX="60.0" layoutY="38.0" styleClass="shelter-status" text="Status" />
+                        <Label fx:id="address1" layoutX="60.0" layoutY="72.0" prefWidth="300.0" styleClass="shelter-address" text="Address" />
+                        <ImageView fx:id="petIcon1" fitHeight="36.0" fitWidth="36.0" layoutX="336.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+
+                  <!-- Shelter card 2 -->
+                  <Pane fx:id="shelterBox2" layoutX="40.0" layoutY="322.0" prefHeight="100.0" prefWidth="384.0" styleClass="shelter-card">
+                     <children>
+                        <Circle fill="#087F78" layoutX="30.0" layoutY="30.0" radius="18.0" />
+                        <Label alignment="CENTER" layoutX="12.0" layoutY="18.0" prefWidth="36.0" text="2" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="type2" layoutX="60.0" layoutY="10.0" prefWidth="270.0" text="Shelter name" textFill="#102f42">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="status2" layoutX="60.0" layoutY="38.0" styleClass="shelter-status" text="Status" />
+                        <Label fx:id="address2" layoutX="60.0" layoutY="72.0" prefWidth="300.0" styleClass="shelter-address" text="Address" />
+                        <ImageView fx:id="petIcon2" fitHeight="36.0" fitWidth="36.0" layoutX="336.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+
+                  <!-- Shelter card 3 -->
+                  <Pane fx:id="shelterBox3" layoutX="40.0" layoutY="430.0" prefHeight="100.0" prefWidth="384.0" styleClass="shelter-card">
+                     <children>
+                        <Circle fill="#087F78" layoutX="30.0" layoutY="30.0" radius="18.0" />
+                        <Label alignment="CENTER" layoutX="12.0" layoutY="18.0" prefWidth="36.0" text="3" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="type3" layoutX="60.0" layoutY="10.0" prefWidth="270.0" text="Shelter name" textFill="#102f42">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="status3" layoutX="60.0" layoutY="38.0" styleClass="shelter-status" text="Status" />
+                        <Label fx:id="address3" layoutX="60.0" layoutY="72.0" prefWidth="300.0" styleClass="shelter-address" text="Address" />
+                        <ImageView fx:id="petIcon3" fitHeight="36.0" fitWidth="36.0" layoutX="336.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+
+                  <!-- Map (filled in by the controller) -->
+                  <Pane fx:id="mapPane" layoutX="440.0" layoutY="214.0" prefHeight="316.0" prefWidth="320.0" styleClass="shelter-card" />
+
+                  <!-- Before you go -->
+                  <Pane layoutX="40.0" layoutY="540.0" prefHeight="52.0" prefWidth="720.0" style="-fx-background-color: #FAFAFA; -fx-background-radius: 8; -fx-border-color: #D5E3E1; -fx-border-radius: 8;">
+                     <children>
+                        <ImageView fitHeight="34.0" fitWidth="34.0" layoutX="14.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/warning_symbol.png" />
+                           </image>
+                        </ImageView>
+                        <Label layoutX="60.0" layoutY="5.0" text="Before you go" textFill="#102f42">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="60.0" layoutY="26.0" prefWidth="650.0" text="Confirm opening hours, pet policies, and accessibility. Bring essential medications and ID if available.">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
                      </children>
                   </Pane>
                </children>
-            </VBox>
+            </Pane>
          </children>
       </Group>
    </children>
