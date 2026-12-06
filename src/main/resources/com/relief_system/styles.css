@@ -188,3 +188,16 @@
     -fx-font-style: italic;
     -fx-text-fill: #303A42;
 }
+
+/* Smaller buttons for tight spots (e.g. volunteer dashboard cards) */
+.button.compact {
+    -fx-font-size: 14px;
+    -fx-padding: 6px 12px;
+    -fx-min-height: 40px;
+}
+
+.button.small {
+    -fx-font-size: 12px;
+    -fx-padding: 3px 8px;
+    -fx-min-height: 28px;
+}
