@@ -14,106 +14,116 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.layout.StackPane?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.MakeRequestController">
+<StackPane fx:id="windowContainer" alignment="CENTER" minWidth="0.0" minHeight="0.0" prefWidth="800.0" prefHeight="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.MakeRequestController">
    <children>
-      <Label layoutX="31.0" layoutY="37.0" text="Tell us what you need">
-         <font>
-            <Font size="31.0" />
-         </font>
-      </Label>
-      <Label layoutX="31.0" layoutY="83.0" text="Share your location and the support you need.">
-         <font>
-            <Font size="15.0" />
-         </font>
-      </Label>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="364.0" layoutX="72.0" layoutY="126.0" stroke="BLACK" strokeType="INSIDE" width="328.0" />
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="364.0" layoutX="400.0" layoutY="126.0" stroke="BLACK" strokeType="INSIDE" width="328.0" />
-      <Label layoutX="68.0" layoutY="549.0" text="This is a community request. Filling out this form does not contact emergency services.">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Button layoutX="613.0" layoutY="538.0" mnemonicParsing="false" onMouseClicked="#btnSubmitRequestClicked" prefHeight="39.0" prefWidth="112.0" text="Submit request" />
-      <Label layoutX="102.0" layoutY="145.0" text="Your location">
-         <font>
-            <Font size="22.0" />
-         </font>
-      </Label>
-      <Label layoutX="433.0" layoutY="146.0" text="Support needed">
-         <font>
-            <Font size="21.0" />
-         </font>
-      </Label>
-      <Label layoutX="105.0" layoutY="186.0" text="Street address *">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label layoutX="105.0" layoutY="241.0" text="City *">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label layoutX="106.0" layoutY="299.0" text="State *">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label layoutX="244.0" layoutY="299.0" text="Zip Code *">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <TextField fx:id="txt_street_address" layoutX="105.0" layoutY="206.0" prefHeight="25.0" prefWidth="267.0" />
-      <TextField fx:id="txt_city" layoutX="105.0" layoutY="261.0" prefHeight="25.0" prefWidth="267.0" />
-      <TextField fx:id="txt_state" layoutX="105.0" layoutY="319.0" prefHeight="25.0" prefWidth="98.0" />
-      <TextField fx:id="txt_zip" layoutX="243.0" layoutY="319.0" prefHeight="25.0" prefWidth="129.0" />
-      <Label layoutX="436.0" layoutY="335.0" text="Number party members: " />
-      <Label layoutX="106.0" layoutY="361.0" text="Volunteer Skills">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <ComboBox fx:id="number_party_members" layoutX="588.0" layoutY="331.0" prefHeight="25.0" prefWidth="41.0" />
-      <Label layoutX="434.0" layoutY="198.0" prefHeight="17.0" prefWidth="188.0" text="Do you need medical assistance? " />
-      <Label layoutX="435.0" layoutY="233.0" text="Are you able to travel? " />
-      <Label layoutX="435.0" layoutY="267.0" text="Are pets with you? " />
-      <Label layoutX="436.0" layoutY="302.0" text="Are you sheltering at home? " />
-      <RadioButton fx:id="medical_assistance_yes" layoutX="624.0" layoutY="198.0" mnemonicParsing="false" text="Yes">
-         <toggleGroup>
-            <ToggleGroup fx:id="medical_group" />
-         </toggleGroup></RadioButton>
-      <RadioButton fx:id="medical_assistance_no" layoutX="669.0" layoutY="198.0" mnemonicParsing="false" text="No" toggleGroup="$medical_group" />
-      <RadioButton fx:id="travel_yes" layoutX="574.0" layoutY="233.0" mnemonicParsing="false" text="Yes">
-         <toggleGroup>
-            <ToggleGroup fx:id="travel_group" />
-         </toggleGroup></RadioButton>
-      <RadioButton fx:id="travel_no" layoutX="621.0" layoutY="233.0" mnemonicParsing="false" text="No" toggleGroup="$travel_group" />
-      <RadioButton fx:id="pets_yes" layoutX="555.0" layoutY="267.0" mnemonicParsing="false" text="Yes">
-         <toggleGroup>
-            <ToggleGroup fx:id="pets_group" />
-         </toggleGroup></RadioButton>
-      <RadioButton fx:id="pets_no" layoutX="603.0" layoutY="267.0" mnemonicParsing="false" text="No" toggleGroup="$pets_group" />
-      <RadioButton fx:id="home_yes" layoutX="602.0" layoutY="302.0" mnemonicParsing="false" text="Yes">
-         <toggleGroup>
-            <ToggleGroup fx:id="home_group" />
-         </toggleGroup></RadioButton>
-      <RadioButton fx:id="home_no" layoutX="650.0" layoutY="302.0" mnemonicParsing="false" text="No" toggleGroup="$home_group" />
-      <ToggleButtonGroup layoutX="462.0" layoutY="114.0" selectionType="SINGLE" />
-      <MenuButton fx:id="skillsMenu" layoutX="105.0" layoutY="381.0" mnemonicParsing="false" text="Select a skill">
-        <items>
-          <MenuItem onAction="#selectWoundCare" text="Wound care" />
-          <MenuItem onAction="#selectCPR" text="CPR" />
-          <MenuItem onAction="#selectSearchAndRescue" text="Search and rescue" />
-          <MenuItem onAction="#selectFloodRescue" text="Flood rescue" />
-          <MenuItem onAction="#selectTransportation" text="Transportation" />
-        </items>
-      </MenuButton>
-      <ScrollPane fx:id="party_members_info" layoutX="400.0" layoutY="352.0" prefHeight="138.0" prefWidth="328.0">
-         <content>
-            <VBox fx:id="vbox_party_member" prefHeight="200.0" prefWidth="312.0" />
-         </content>
-      </ScrollPane>
+      <Group>
+         <children>
+            <Pane fx:id="designPane" minWidth="800.0" prefWidth="800.0" maxWidth="800.0" minHeight="600.0" prefHeight="600.0" maxHeight="600.0">
+               <children>
+                  <Label layoutX="31.0" layoutY="37.0" text="Tell us what you need">
+                     <font>
+                        <Font size="31.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="31.0" layoutY="83.0" text="Share your location and the support you need.">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="364.0" layoutX="72.0" layoutY="126.0" stroke="BLACK" strokeType="INSIDE" width="328.0" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="364.0" layoutX="400.0" layoutY="126.0" stroke="BLACK" strokeType="INSIDE" width="328.0" />
+                  <Label layoutX="68.0" layoutY="549.0" text="This is a community request. Filling out this form does not contact emergency services.">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Button layoutX="613.0" layoutY="538.0" mnemonicParsing="false" onMouseClicked="#btnSubmitRequestClicked" prefHeight="39.0" prefWidth="112.0" text="Submit request" />
+                  <Label layoutX="102.0" layoutY="145.0" text="Your location">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="433.0" layoutY="146.0" text="Support needed">
+                     <font>
+                        <Font size="21.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="105.0" layoutY="186.0" text="Street address *">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="105.0" layoutY="241.0" text="City *">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="106.0" layoutY="299.0" text="State *">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="244.0" layoutY="299.0" text="Zip Code *">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txt_street_address" layoutX="105.0" layoutY="206.0" prefHeight="25.0" prefWidth="267.0" />
+                  <TextField fx:id="txt_city" layoutX="105.0" layoutY="261.0" prefHeight="25.0" prefWidth="267.0" />
+                  <TextField fx:id="txt_state" layoutX="105.0" layoutY="319.0" prefHeight="25.0" prefWidth="98.0" />
+                  <TextField fx:id="txt_zip" layoutX="243.0" layoutY="319.0" prefHeight="25.0" prefWidth="129.0" />
+                  <Label layoutX="436.0" layoutY="335.0" text="Number party members: " />
+                  <Label layoutX="106.0" layoutY="361.0" text="Volunteer Skills">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="number_party_members" layoutX="588.0" layoutY="331.0" prefHeight="25.0" prefWidth="41.0" />
+                  <Label layoutX="434.0" layoutY="198.0" prefHeight="17.0" prefWidth="188.0" text="Do you need medical assistance? " />
+                  <Label layoutX="435.0" layoutY="233.0" text="Are you able to travel? " />
+                  <Label layoutX="435.0" layoutY="267.0" text="Are pets with you? " />
+                  <Label layoutX="436.0" layoutY="302.0" text="Are you sheltering at home? " />
+                  <RadioButton fx:id="medical_assistance_yes" layoutX="624.0" layoutY="198.0" mnemonicParsing="false" text="Yes">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="medical_group" />
+                     </toggleGroup></RadioButton>
+                  <RadioButton fx:id="medical_assistance_no" layoutX="669.0" layoutY="198.0" mnemonicParsing="false" text="No" toggleGroup="$medical_group" />
+                  <RadioButton fx:id="travel_yes" layoutX="574.0" layoutY="233.0" mnemonicParsing="false" text="Yes">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="travel_group" />
+                     </toggleGroup></RadioButton>
+                  <RadioButton fx:id="travel_no" layoutX="621.0" layoutY="233.0" mnemonicParsing="false" text="No" toggleGroup="$travel_group" />
+                  <RadioButton fx:id="pets_yes" layoutX="555.0" layoutY="267.0" mnemonicParsing="false" text="Yes">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="pets_group" />
+                     </toggleGroup></RadioButton>
+                  <RadioButton fx:id="pets_no" layoutX="603.0" layoutY="267.0" mnemonicParsing="false" text="No" toggleGroup="$pets_group" />
+                  <RadioButton fx:id="home_yes" layoutX="602.0" layoutY="302.0" mnemonicParsing="false" text="Yes">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="home_group" />
+                     </toggleGroup></RadioButton>
+                  <RadioButton fx:id="home_no" layoutX="650.0" layoutY="302.0" mnemonicParsing="false" text="No" toggleGroup="$home_group" />
+                  <ToggleButtonGroup layoutX="462.0" layoutY="114.0" selectionType="SINGLE" />
+                  <MenuButton fx:id="skillsMenu" layoutX="105.0" layoutY="381.0" mnemonicParsing="false" text="Select a skill">
+                  <items>
+                     <MenuItem onAction="#selectWoundCare" text="Wound care" />
+                     <MenuItem onAction="#selectCPR" text="CPR" />
+                     <MenuItem onAction="#selectSearchAndRescue" text="Search and rescue" />
+                     <MenuItem onAction="#selectFloodRescue" text="Flood rescue" />
+                     <MenuItem onAction="#selectTransportation" text="Transportation" />
+                  </items>
+                  </MenuButton>
+                  <ScrollPane fx:id="party_members_info" layoutX="400.0" layoutY="352.0" prefHeight="138.0" prefWidth="328.0">
+                     <content>
+                        <VBox fx:id="vbox_party_member" prefHeight="200.0" prefWidth="312.0" />
+                     </content>
+                  </ScrollPane>
+               </children>
+            </Pane>
+         </children>
+      </Group>
    </children>
-</Pane>
+</StackPane>

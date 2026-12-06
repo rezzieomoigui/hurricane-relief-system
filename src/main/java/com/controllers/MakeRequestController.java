@@ -23,11 +23,19 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.Pane;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.NumberBinding;
 
 public class MakeRequestController implements Initializable {
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        NumberBinding scale = Bindings.min(windowContainer.widthProperty().divide(800.0), windowContainer.heightProperty().divide(600.0));
+        designPane.scaleXProperty().bind(scale);
+        designPane.scaleYProperty().bind(scale);
+
         ToggleGroup medicalGroup = new ToggleGroup();
         medical_assistance_yes.setToggleGroup(medicalGroup);
         medical_assistance_no.setToggleGroup(medicalGroup);
@@ -89,6 +97,12 @@ public class MakeRequestController implements Initializable {
 
     public static final int NUMBER_VBOX_CHILDREN = 12; 
 
+    @FXML
+    private StackPane windowContainer;
+
+    @FXML 
+    private Pane designPane;
+    
     @FXML
     private TextField txt_street_address;
 

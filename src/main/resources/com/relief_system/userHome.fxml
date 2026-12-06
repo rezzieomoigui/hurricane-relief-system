@@ -13,8 +13,10 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.layout.StackPane?>
 
-<VBox alignment="CENTER" prefHeight="600.0" prefWidth="800.0" spacing="20.0" styleClass="page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.UserHomeController">
+<StackPane fx:id="windowContainer" alignment="CENTER" prefHeight="600.0" prefWidth="800.0" minWidth="800.0" minHeight="0.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.UserHomeController">
    <children>
       <Pane prefHeight="630.0" prefWidth="760.0">
          <children>
@@ -94,7 +96,58 @@
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
+      <Group>
+         <children>
+            <Pane prefHeight="630.0" prefWidth="760.0">
+               <children>
+                  <Label layoutX="14.0" layoutY="8.0" text="ReliefReach">
+                     <font>
+                        <Font size="21.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="14.0" layoutY="38.0" text="Your help request">
+                     <font>
+                        <Font size="21.0" />
+                     </font>
+                  </Label>
+                  <ButtonBar layoutX="68.0" layoutY="95.0" prefHeight="40.0" prefWidth="200.0" />
+                  <Button layoutX="362.0" layoutY="12.0" mnemonicParsing="false" text="Sign in" />
+                  <Button layoutX="481.0" layoutY="12.0" mnemonicParsing="false" onMouseClicked="#btnGetHelpClicked" text="Get help" />
+                  <Button layoutX="612.0" layoutY="12.0" mnemonicParsing="false" text="Give help" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="208.0" layoutX="90.0" layoutY="120.0" stroke="BLACK" strokeType="INSIDE" width="577.0" />
+                  <Line endX="68.33334350585938" layoutX="306.0" layoutY="154.0" startX="-100.0" />
+                  <Line endX="68.33334350585938" layoutX="504.0" layoutY="154.0" startX="-100.0" />
+                  <Circle fx:id="circle_assigned" fill="WHITE" layoutX="389.0" layoutY="155.0" radius="15.0" stroke="BLACK" strokeType="INSIDE" />
+                  <Circle fx:id="circle_submitted" fill="WHITE" layoutX="191.0" layoutY="155.0" radius="15.0" stroke="BLACK" strokeType="INSIDE" />
+                  <Circle fx:id="circle_completed" fill="WHITE" layoutX="587.0" layoutY="154.0" radius="15.0" stroke="BLACK" strokeType="INSIDE" />
+                  <Label layoutX="164.0" layoutY="173.0" text="Submitted" />
+                  <Label layoutX="341.0" layoutY="172.0" text="Volunteer assigned" />
+                  <Label layoutX="543.0" layoutY="172.0" text="Volunteer arrived" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="82.0" layoutX="180.0" layoutY="211.0" stroke="BLACK" strokeType="INSIDE" width="418.0" />
+                  <Line endX="-44.99998474121094" endY="35.333343505859375" layoutX="354.0" layoutY="243.0" startX="-44.99998474121094" startY="-12.333343505859375" />
+                  <Line endX="-44.99998474121094" endY="35.333343505859375" layoutX="511.0" layoutY="243.0" startX="-44.99998474121094" startY="-12.333343505859375" />
+                  <Label layoutX="197.0" layoutY="224.0" text="Assigned volunteer" />
+                  <Label layoutX="330.0" layoutY="224.0" text="Estimated Arrival Time" />
+                  <Label layoutX="482.0" layoutY="224.0" text="Requested support" />
+                  <Label fx:id="lbl_volunteer" layoutX="198.0" layoutY="252.0" text="Label" />
+                  <Label fx:id="lbl_arrival" layoutX="377.0" layoutY="252.0" text="Label" />
+                  <Label fx:id="lbl_support" layoutX="484.0" layoutY="252.0" text="Label" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="82.0" layoutX="86.0" layoutY="348.0" stroke="BLACK" strokeType="INSIDE" width="577.0" />
+                  <Label layoutX="112.0" layoutY="363.0" text="Find nearby shelters" />
+                  <Label layoutX="112.0" layoutY="389.0" text="Explore shelters in your area." />
+                  <Button layoutX="438.0" layoutY="363.0" mnemonicParsing="false" onMouseClicked="#btnViewSheltersClicked" text="Find shelters" />
+               </children>
+            </Pane>
+            <VBox prefHeight="200.0" prefWidth="100.0" />
+            <VBox prefHeight="37.0" prefWidth="760.0" />
+            <VBox prefHeight="200.0" prefWidth="100.0" />
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </Group>
+   </children>
    <stylesheets>
-      <URL value="@styles.css" />
+            <URL value="@styles.css" />
    </stylesheets>
-</VBox>
+</StackPane>

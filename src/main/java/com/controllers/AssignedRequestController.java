@@ -20,6 +20,10 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.Pane;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.NumberBinding;
 
 public class AssignedRequestController implements Initializable {
 
@@ -31,6 +35,12 @@ public class AssignedRequestController implements Initializable {
 
     @FXML
     private Label lbl_address;
+
+    @FXML 
+    private StackPane windowContainer;
+
+    @FXML 
+    private Pane designPane;
 
     @FXML
     private TableView<PartyMember> partyMembersTable;
@@ -49,6 +59,9 @@ public class AssignedRequestController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        NumberBinding scale = Bindings.min(windowContainer.widthProperty().divide(800.0), windowContainer.heightProperty().divide(600.0));
+        designPane.scaleXProperty().bind(scale);
+        designPane.scaleYProperty().bind(scale);
         HurricaneReliefApplication application = HurricaneReliefApplication.getInstance();
         ArrayList<ReliefRequest> reliefRequests = application.getReliefRequests();
         User currentUser = application.getCurrentUser();

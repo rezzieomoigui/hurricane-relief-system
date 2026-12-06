@@ -18,11 +18,21 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.Pane;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.NumberBinding;
 
 public class UserHomeController implements Initializable {
 // volunteer needs to be able to mark as submitted
     @FXML 
     private Label lbl_volunteer; 
+
+    @FXML 
+    private StackPane windowContainer;
+
+    @FXML 
+    private Pane designPane;
 
     @FXML 
     private Label lbl_arrival; 
@@ -47,6 +57,10 @@ public class UserHomeController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        NumberBinding scale = Bindings.min(windowContainer.widthProperty().divide(760.0), windowContainer.heightProperty().divide(630.0));
+        designPane.scaleXProperty().bind(scale);
+        designPane.scaleYProperty().bind(scale);
+
         HurricaneReliefApplication application = HurricaneReliefApplication.getInstance();
         displayRequest(application);
     }
