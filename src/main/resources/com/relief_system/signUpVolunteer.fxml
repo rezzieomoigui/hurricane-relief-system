@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.Group?>
 
 <StackPane fx:id="windowContainer" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpVolunteerController">
    <fx:define>
@@ -129,6 +131,11 @@
                            </font>
                         </Button>
                         <Line endX="187.199951171875" layoutX="200.0" layoutY="333.0" startX="-200.0" strokeWidth="0.5" />
+                        <ImageView fitHeight="312.0" fitWidth="360.0" layoutX="14.0" layoutY="17.0" pickOnBounds="true">
+                           <image>
+                              <Image url="@images/Hurricane%20relief%20volunteer.png" />
+                           </image>
+                        </ImageView>
                      </children>
                   </Pane>
                </children>
