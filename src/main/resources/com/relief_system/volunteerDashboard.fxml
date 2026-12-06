@@ -10,7 +10,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<StackPane fx:id="windowContainer" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerDashboardController">
+<StackPane fx:id="windowContainer" stylesheets="@styles.css" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerDashboardController">
    <children>
       <Group>
          <children>
@@ -48,10 +48,10 @@
                               <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="319.0" layoutX="14.0" layoutY="14.0" stroke="BLACK" strokeType="INSIDE" width="332.0" />
                               <Text fill="#102f42" layoutX="25.0" layoutY="50.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your Current Assignment">
                                  <font>
-                                    <Font name="System Bold" size="18.0" />
+                                    <Font name="System Bold" size="16.0" />
                                  </font>
                               </Text>
-                              <Button fx:id="btn_view_details" layoutX="236.0" layoutY="26.0" mnemonicParsing="false" onAction="#btnViewDetailsClicked" onMouseClicked="#btnViewDetailsClicked" style="-fx-min-height: 30; -fx-padding: 4 10; -fx-font-size: 13;" styleClass="secondary" text="View details" />
+                              <Button fx:id="btn_view_details" layoutX="250.0" layoutY="30.0" mnemonicParsing="false" onAction="#btnViewDetailsClicked" styleClass="secondary,small" text="View details" />
                               <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="60.0" layoutX="28.0" layoutY="64.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="142.0" />
                               <Text layoutX="33.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Requested by:">
                                  <font>
@@ -106,7 +106,7 @@
                                     <Font name="System Bold" size="10.0" />
                                  </font>
                               </Label>
-                              <Button fx:id="btn_find_shelters" layoutX="203.0" layoutY="280.0" mnemonicParsing="false" onMouseClicked="#btnFindSheltersClicked" prefHeight="43.0" prefWidth="124.0" text="Find Shelters">
+                              <Button fx:id="btn_find_shelters" layoutX="190.0" layoutY="282.0" mnemonicParsing="false" onMouseClicked="#btnFindSheltersClicked" prefWidth="146.0" styleClass="compact" text="Find Shelters">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
@@ -172,7 +172,7 @@
                                     <Font name="System Bold" size="10.0" />
                                  </font>
                               </Label>
-                              <Button fx:id="btn_select_request" layoutX="119.0" layoutY="278.0" mnemonicParsing="false" onAction="#btnSelectRequestClicked" prefHeight="43.0" prefWidth="124.0" text="Select Request" textFill="WHITE">
+                              <Button fx:id="btn_select_request" layoutX="100.0" layoutY="280.0" mnemonicParsing="false" onAction="#btnSelectRequestClicked" prefWidth="160.0" styleClass="compact" text="Select Request" textFill="WHITE">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
