@@ -1,29 +1,27 @@
 package com.controllers;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
-import java.io.IOException;
-import javafx.scene.input.MouseEvent;
 
 import com.model.HurricaneReliefApplication;
 import com.model.ReliefRequest;
-import com.model.ReliefRequestList;
 import com.model.ReliefRequestStatus;
 import com.model.User;
 import com.model.Volunteer;
 import com.relief_system.App;
 
+import javafx.beans.binding.Bindings;
 import javafx.beans.binding.DoubleBinding;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
-import javafx.beans.binding.Bindings;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
-
-import javafx.fxml.Initializable;
 
 public class VolunteerDashboardController implements Initializable {
 
@@ -145,7 +143,7 @@ public class VolunteerDashboardController implements Initializable {
         User currentUser = app.getCurrentUser();
         if (currentUser instanceof Volunteer) {
             volunteer = (Volunteer) currentUser;
-            if (request != null) {
+            if (!request.getStatus().str.equals("COMPLETED")) {
                 lbl_error.setText("You already have an assigned request. Please complete it before selecting a new one.");
                 return;
             }
