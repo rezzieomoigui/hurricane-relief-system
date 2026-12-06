@@ -11,14 +11,14 @@ import com.model.HurricaneReliefApplication;
 import com.model.UserType;
 import com.relief_system.App;
 
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
-import javafx.beans.binding.Bindings;
-import javafx.beans.binding.DoubleBinding;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 
@@ -74,7 +74,10 @@ public class LoginController implements Initializable {
         }
 
         if (app.getCurrentUser().getUserType() == UserType.USER)
-            App.setRoot("userHome");
+            if (app.getReliefRequest(app.getCurrentUser()) != null)
+                App.setRoot("userHome");
+            else
+                App.setRoot("makeRequest");
         else
             App.setRoot("volunteerDashboard");
     }

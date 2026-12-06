@@ -3,21 +3,22 @@ package com.controllers;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import javafx.fxml.Initializable;
-import javafx.beans.binding.DoubleBinding;
-import javafx.fxml.FXML;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.TextField;
-import javafx.scene.input.MouseEvent;
+
 import com.model.HurricaneReliefApplication;
-import com.relief_system.App;
 import com.model.UserType;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+import com.relief_system.App;
+
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.DoubleBinding;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 
@@ -165,6 +166,8 @@ public class SignUpController implements Initializable {
         if (!app.createAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdministrator, accountType)) {
             lbl_error.setText("Account creation failed. Please check your input.");
         }
-        App.setRoot("login");
+        else {
+            App.setRoot("login");
+        }
     }
 }

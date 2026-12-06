@@ -3,24 +3,21 @@ package com.controllers;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import javafx.fxml.Initializable;
-import javafx.beans.binding.DoubleBinding;
-import javafx.fxml.FXML;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.TextField;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckMenuItem;
-import javafx.scene.control.RadioButton;
+
 import com.model.HurricaneReliefApplication;
+import com.model.Skills;
 import com.model.UserType;
 import com.relief_system.App;
-import com.model.Skills;
-import java.util.ArrayList;
+
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.DoubleBinding;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.RadioButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 
@@ -214,6 +211,7 @@ public class SignUpVolunteerController implements Initializable {
         if (!app.createVolunteerAccount(firstName, lastName, username, password, email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType, selectedSkill, firstResponder, canSwim, isShelterOwner)) {
             lbl_error.setText("Failed to create volunteer account. Please look back at your inputs.");
         } else {
+            app.login(username, password);
             App.setRoot("volunteerDashboard");
         }
     }
