@@ -18,8 +18,8 @@
                <children>
                   <Pane layoutX="20.0" pickOnBounds="false" prefHeight="600.0" prefWidth="760.0">
                      <children>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="228.0" layoutX="398.0" layoutY="312.0" stroke="BLACK" strokeType="INSIDE" width="314.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="228.0" layoutX="22.0" layoutY="312.0" stroke="BLACK" strokeType="INSIDE" width="341.0" />
+                  <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="228.0" layoutX="398.0" layoutY="312.0" stroke="BLACK" strokeType="INSIDE" width="314.0" />
+                  <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="228.0" layoutX="22.0" layoutY="312.0" stroke="BLACK" strokeType="INSIDE" width="341.0" />
                   <Label layoutX="421.0" layoutY="320.0" style="-fx-font-weight: bold;" text="Community Relief">
                      <font>
                         <Font size="24.0" />
@@ -34,7 +34,7 @@
                      <font>
                         <Font size="13.0" />
                      </font></Label>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="186.0" layoutX="22.0" layoutY="92.0" stroke="BLACK" strokeType="INSIDE" width="341.0" />
+                  <Rectangle arcHeight="10.0" arcWidth="10.0" fill="WHITE" height="186.0" layoutX="22.0" layoutY="92.0" stroke="BLACK" strokeType="INSIDE" width="341.0" />
                   <Label layoutX="39.0" layoutY="101.0" style="-fx-font-weight: bold;" text="Connecting Local Hearts">
                      <font>
                         <Font size="20.0" />
