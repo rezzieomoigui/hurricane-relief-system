@@ -12,7 +12,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<StackPane fx:id="windowContainer" alignment="CENTER" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.UserHomeController">
+<StackPane fx:id="windowContainer" alignment="CENTER" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.UserHomeController">
    <children>
       <Group>
          <children>
@@ -62,7 +62,7 @@
                   <Label fx:id="lbl_support" layoutX="534.0" layoutY="264.0" prefWidth="190.0" styleClass="info-value" text="—" wrapText="true" />
 
                   <!-- Shelters card -->
-                  <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="96.0" layoutX="60.0" layoutY="360.0" stroke="#D5E3E1" strokeType="INSIDE" width="680.0" />
+                  <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="96.0" layoutX="60.0" layoutY="363.0" stroke="#D5E3E1" strokeType="INSIDE" width="680.0" />
                   <ImageView fitHeight="56.0" fitWidth="56.0" layoutX="84.0" layoutY="380.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@images/home_icon.png" />
