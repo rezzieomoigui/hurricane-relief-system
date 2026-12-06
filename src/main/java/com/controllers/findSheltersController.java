@@ -25,6 +25,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.input.MouseEvent;
@@ -55,14 +57,16 @@ public class findSheltersController implements Initializable {
             if (shelter1 != null) {
                 type1.setText(String.valueOf(shelter1.getShelterType()));
                 status1.setText("Status: " + shelter1.getStatus());
+                if (shelter1.getStatus().str.equals("OPEN")) {
+                    status1.setStyle("-fx-background-color:#E0F2E9; -fx-background-radius: 15; -fx-padding:  5 10 5 10;");
+                }
+                else {
+                    status1.setStyle("-fx-background-color:#FDE68A; -fx-background-radius: 15; -fx-padding:  5 10 5 10;");
+                }
                 address1.setText(shelter1.getAddress());
                 excludedShelters.add(shelter1);
                 if (shelter1.getShelterResources().contains(ShelterResources.PET_FRIENDLY)) {
-                    Label petsWelcome1 = new Label("Pets welcome");
-                    shelterBox1.getChildren().add(petsWelcome1);
-                    petsWelcome1.setLayoutX(300);
-                    petsWelcome1.setLayoutY(10);
-                    petsWelcome1.toFront();
+                    petIcon1.setImage(new Image(getClass().getResourceAsStream("/com/relief_system/images/pet_icon.png")));
                 }
             } else {
                 type1.setText("No matching shelters found.");
@@ -73,13 +77,16 @@ public class findSheltersController implements Initializable {
             if (shelter2 != null) {
                 type2.setText(String.valueOf(shelter2.getShelterType()));
                 status2.setText("Status: " + shelter2.getStatus());
+                if (shelter2.getStatus().str.equals("OPEN")) {
+                    status2.setStyle("-fx-background-color:#E0F2E9; -fx-background-radius: 15; -fx-padding:  5 10 5 10;");
+                }
+                else {
+                    status2.setStyle("-fx-background-color:#FDE68A; -fx-background-radius: 15; -fx-padding:  5 10 5 10;");
+                }
                 address2.setText(shelter2.getAddress());
                 excludedShelters.add(shelter2);
                 if (shelter2.getShelterResources().contains(ShelterResources.PET_FRIENDLY)) {
-                    Label petsWelcome2 = new Label("Pets welcome");
-                    shelterBox2.getChildren().add(petsWelcome2);
-                    petsWelcome2.setLayoutX(300);
-                    petsWelcome2.setLayoutY(10);
+                    petIcon2.setImage(new Image(getClass().getResourceAsStream("/com/relief_system/images/pet_icon.png")));
                 }
             } else {
                 type2.setText("No matching shelters found.");
@@ -90,12 +97,15 @@ public class findSheltersController implements Initializable {
             if (shelter3 != null) {
                 type3.setText(String.valueOf(shelter3.getShelterType()));
                 status3.setText("Status: " + shelter3.getStatus());
+                if (shelter3.getStatus().str.equals("OPEN")) {
+                    status3.setStyle("-fx-background-color:#E0F2E9; -fx-background-radius: 15; -fx-padding:  5 10 5 10;");
+                }
+                else {
+                    status3.setStyle("-fx-background-color:#FDE68A; -fx-background-radius: 15; -fx-padding:  5 10 5 10;");
+                }
                 address3.setText(shelter3.getAddress());
                 if (shelter3.getShelterResources().contains(ShelterResources.PET_FRIENDLY)) {
-                    Label petsWelcome3 = new Label("Pets welcome");
-                    shelterBox3.getChildren().add(petsWelcome3);
-                    petsWelcome3.setLayoutX(300);
-                    petsWelcome3.setLayoutY(10);
+                    petIcon3.setImage(new Image(getClass().getResourceAsStream("/com/relief_system/images/pet_icon.png")));
                 }
             } else {
                 type3.setText("No matching shelters found.");
@@ -170,6 +180,15 @@ public class findSheltersController implements Initializable {
 
     @FXML 
     private Pane shelterBox3;
+
+    @FXML
+    private ImageView petIcon1;
+
+    @FXML
+    private ImageView petIcon2;
+
+    @FXML
+    private ImageView petIcon3;
 
     private void loadMap(Shelter shelter1, Shelter shelter2, Shelter shelter3) {
         try {
