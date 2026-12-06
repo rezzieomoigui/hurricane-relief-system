@@ -53,13 +53,14 @@ public class MakeRequestController implements Initializable {
         home_yes.setToggleGroup(homeGroup);
         home_no.setToggleGroup(homeGroup);
 
-        for (int i = 0; i < 16; ++i) {
+        for (int i = 1; i < 16; ++i) {
             number_party_members.getItems().add(i);
         }
 
 
         number_party_members.setOnAction(event -> {
             int numberParty = number_party_members.getValue().intValue();
+            vbox_party_member.getChildren().clear(); // replace, don't add to, the previous fields
             vbox_party_member.setSpacing(16);
             vbox_party_member.setPadding(new Insets(16));
             vbox_party_member.setFillWidth(true);
@@ -70,7 +71,7 @@ public class MakeRequestController implements Initializable {
 
                 Label lbl_member_number = new Label("Party Member "+(i+1));
                 lbl_member_number.getStyleClass().add("member-heading");
-                Label lbl_member_name = new Label("Enter name *");
+                Label lbl_member_name = new Label("Enter first and last name *");
                 TextField txt_member_name = new TextField();
 
                 Label lbl_member_age = new Label("Enter year born *");
@@ -106,6 +107,9 @@ public class MakeRequestController implements Initializable {
                 vbox_party_member.getChildren().add(cat);
             }
         });
+
+        // start with one party member so the form is never missing a count
+        number_party_members.setValue(1);
     }
 
     public static final int NUMBER_VBOX_CHILDREN = 12; 
