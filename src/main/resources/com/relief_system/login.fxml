@@ -23,23 +23,13 @@
                <children>
                   <Pane prefHeight="100.0">
                      <children>
+                        <fx:include source="navBar.fxml" layoutY="40.0" />
                         <Rectangle fill="#102f42" height="40.0" layoutX="-5.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="805.0" />
                         <Text fill="WHITE" layoutX="14.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="SIGN IN">
                            <font>
                               <Font name="System Bold" size="24.0" />
                            </font>
                         </Text>
-                        <Rectangle fill="WHITE" height="60.0" layoutX="-5.0" layoutY="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="805.0" />
-                        <Text fill="#102f42" layoutX="90.0" layoutY="88.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="brand" text="ReliefReach">
-                           <font>
-                              <Font name="System Bold" size="32.0" />
-                           </font>
-                        </Text>
-                        <ImageView fitHeight="50.0" fitWidth="60.0" layoutX="21.0" layoutY="47.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/app_logo.png" />
-                           </image>
-                        </ImageView>
                      </children>
                   </Pane>
                   <Pane layoutX="250.0" layoutY="125.0" prefHeight="400.0" prefWidth="550.0">

@@ -32,7 +32,7 @@ public class SplashScreenController {
         try {
             App.setRoot("home");
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Home screen could not be loaded: " + e.getMessage());
         }
     }
 }

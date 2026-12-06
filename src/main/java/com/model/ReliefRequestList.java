@@ -157,7 +157,7 @@ public class ReliefRequestList {
 
     public boolean hasReliefRequest(User user) {
         for (ReliefRequest reliefRequest : reliefRequests) {
-            if (reliefRequest.getUserUuid() == user.getUuid()) {
+            if (user != null && user.getUuid().equals(reliefRequest.getUserUuid())) {
                 return true;
             } 
         }
@@ -266,7 +266,8 @@ public class ReliefRequestList {
 
     public ReliefRequest getAssignedRequest(User volunteer) {
         for (ReliefRequest request : reliefRequests) {
-            if (volunteer.getUuid().equals(request.getAssignedVolunteerID())) {
+            if (volunteer.getUuid().equals(request.getAssignedVolunteerID())
+                    && request.getStatus() != ReliefRequestStatus.COMPLETED) {
                 return request;
             }
         }

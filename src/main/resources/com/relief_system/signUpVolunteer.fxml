@@ -29,16 +29,11 @@
                <children>
                   <Pane prefHeight="100.0" prefWidth="800.0">
                      <children>
+                        <fx:include source="navBar.fxml" layoutY="40.0" />
                         <Rectangle fill="#102f42" height="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="800.0" />
                         <Text fill="WHITE" layoutX="14.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CREATE ACCOUNT">
                            <font>
                               <Font name="System Bold" size="24.0" />
-                           </font>
-                        </Text>
-                        <Rectangle fill="WHITE" height="60.0" layoutY="40.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="800.0" />
-                        <Text fill="#102f42" layoutX="46.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ReliefReach">
-                           <font>
-                              <Font name="System Bold" size="32.0" />
                            </font>
                         </Text>
                      </children>
@@ -125,7 +120,7 @@
                               <Font size="14.0" />
                            </font>
                         </Text>
-                        <Button layoutX="247.0" layoutY="348.0" mnemonicParsing="false" text="Sign in" textFill="#087f78" underline="true">
+                        <Button onAction="#switchToLogin" layoutX="247.0" layoutY="348.0" mnemonicParsing="false" text="Sign in" textFill="#087f78" underline="true">
                            <font>
                               <Font size="14.0" />
                            </font>
