@@ -96,9 +96,9 @@
                                     <Font name="System Bold" size="10.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="status" layoutX="38.0" layoutY="291.0" text="Label" textAlignment="RIGHT" textFill="#102f42">
+                              <Label fx:id="status" layoutX="31.0" layoutY="292.0" text="Label" textAlignment="RIGHT" textFill="#102f42">
                                  <font>
-                                    <Font name="System Bold" size="18.0" />
+                                    <Font name="System Bold" size="14.0" />
                                  </font>
                               </Label>
                               <Label fx:id="notes2" layoutX="33.0" layoutY="248.0" maxWidth="291.0" prefHeight="19.0" prefWidth="291.0" text="Label" wrapText="true">
