@@ -21,7 +21,7 @@ The Hurricane Relief System is an application designed with the goal of assistin
 📌 [SCRUM Board](https://github.com/users/rezzieomoigui/projects/1/views/1)
 
 ## JavaFX GUI Frontend Video
-Youtube Link: [FrontEnd Presentation]https://www.youtube.com/watch?v=HP5M9kYRH-8
+🎥 [FrontEnd Presentation](https://www.youtube.com/watch?v=HP5M9kYRH-8)
 
 ## Team Members
 | Name | Username | 
