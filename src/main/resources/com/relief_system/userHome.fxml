@@ -11,6 +11,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <StackPane fx:id="windowContainer" alignment="CENTER" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="800.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.UserHomeController">
    <children>
@@ -20,61 +21,71 @@
                <children>
                   <fx:include source="navBar.fxml" />
 
-                  <Label layoutX="60.0" layoutY="74.0" text="Your help request" textFill="#102f42">
+                  <Label layoutX="60.0" layoutY="74.0" text="Welcome, " textFill="#102f42">
                      <font>
                         <Font name="System Bold" size="26.0" />
                      </font>
                   </Label>
-                  <Label fx:id="lbl_message" layoutX="330.0" layoutY="84.0" styleClass="status-pill" text="Submitted" />
+                  <Label fx:id="lbl_message" layoutX="298.0" layoutY="136.0" styleClass="status-pill" text="Submitted" />
 
                   <!-- Request progress card -->
-                  <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="220.0" layoutX="60.0" layoutY="120.0" stroke="#D5E3E1" strokeType="INSIDE" width="680.0" />
-                  <Line fx:id="sub_to_vol_line" endX="385.0" endY="160.0" startX="205.0" startY="160.0" stroke="#D5E3E1" strokeWidth="2.0" />
-                  <Line fx:id="assign_to_arr_line" endX="595.0" endY="160.0" startX="415.0" startY="160.0" stroke="#D5E3E1" strokeWidth="2.0" />
-                  <Circle fx:id="circle_submitted" fill="WHITE" layoutX="190.0" layoutY="160.0" radius="15.0" stroke="#087F78" strokeWidth="2.0" />
-                  <Circle fx:id="circle_assigned" fill="WHITE" layoutX="400.0" layoutY="160.0" radius="15.0" stroke="#087F78" strokeWidth="2.0" />
-                  <Circle fx:id="circle_completed" fill="WHITE" layoutX="610.0" layoutY="160.0" radius="15.0" stroke="#087F78" strokeWidth="2.0" />
-                  <Label alignment="CENTER" layoutX="110.0" layoutY="182.0" prefWidth="160.0" text="Submitted" textFill="#102f42">
+                  <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="220.0" layoutX="60.0" layoutY="202.0" stroke="#D5E3E1" strokeType="INSIDE" width="680.0" />
+                  <Line fx:id="sub_to_vol_line" endX="385.0" endY="160.0" layoutY="70.0" startX="205.0" startY="160.0" stroke="#D5E3E1" strokeWidth="2.0" />
+                  <Line fx:id="assign_to_arr_line" endX="595.0" endY="160.0" layoutY="70.0" startX="415.0" startY="160.0" stroke="#D5E3E1" strokeWidth="2.0" />
+                  <Circle fx:id="circle_submitted" fill="WHITE" layoutX="190.0" layoutY="230.0" radius="15.0" stroke="#087F78" strokeWidth="2.0" />
+                  <Circle fx:id="circle_assigned" fill="WHITE" layoutX="400.0" layoutY="230.0" radius="15.0" stroke="#087F78" strokeWidth="2.0" />
+                  <Circle fx:id="circle_completed" fill="WHITE" layoutX="610.0" layoutY="230.0" radius="15.0" stroke="#087F78" strokeWidth="2.0" />
+                  <Label alignment="CENTER" layoutX="110.0" layoutY="252.0" prefWidth="160.0" text="Submitted" textFill="#102f42">
                      <font>
                         <Font size="15.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" layoutX="320.0" layoutY="182.0" prefWidth="160.0" text="Volunteer assigned" textFill="#102f42">
+                  <Label alignment="CENTER" layoutX="320.0" layoutY="252.0" prefWidth="160.0" text="Volunteer assigned" textFill="#102f42">
                      <font>
                         <Font size="15.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" layoutX="530.0" layoutY="182.0" prefWidth="160.0" text="Volunteer arrived" textFill="#102f42">
+                  <Label alignment="CENTER" layoutX="530.0" layoutY="252.0" prefWidth="160.0" text="Volunteer arrived" textFill="#102f42">
                      <font>
                         <Font size="15.0" />
                      </font>
                   </Label>
 
-                  <Line endX="740.0" endY="222.0" startX="60.0" startY="222.0" stroke="#D5E3E1" />
-                  <Line endX="297.0" endY="320.0" startX="297.0" startY="240.0" stroke="#D5E3E1" />
-                  <Line endX="517.0" endY="320.0" startX="517.0" startY="240.0" stroke="#D5E3E1" />
+                  <Line endX="740.0" endY="222.0" layoutY="70.0" startX="60.0" startY="222.0" stroke="#D5E3E1" />
+                  <Line endX="297.0" endY="320.0" layoutY="70.0" startX="297.0" startY="240.0" stroke="#D5E3E1" />
+                  <Line endX="517.0" endY="320.0" layoutY="70.0" startX="517.0" startY="240.0" stroke="#D5E3E1" />
 
-                  <Label layoutX="84.0" layoutY="242.0" styleClass="info-heading" text="ASSIGNED VOLUNTEER" />
-                  <Label fx:id="lbl_volunteer" layoutX="84.0" layoutY="264.0" prefWidth="200.0" styleClass="info-value" text="—" wrapText="true" />
-                  <Label layoutX="314.0" layoutY="242.0" styleClass="info-heading" text="ESTIMATED ARRIVAL" />
-                  <Label fx:id="lbl_arrival" layoutX="314.0" layoutY="264.0" prefWidth="190.0" styleClass="info-value" text="—" wrapText="true" />
-                  <Label layoutX="534.0" layoutY="242.0" styleClass="info-heading" text="REQUESTED SUPPORT" />
-                  <Label fx:id="lbl_support" layoutX="534.0" layoutY="264.0" prefWidth="190.0" styleClass="info-value" text="—" wrapText="true" />
+                  <Label layoutX="84.0" layoutY="312.0" styleClass="info-heading" text="ASSIGNED VOLUNTEER" />
+                  <Label fx:id="lbl_volunteer" layoutX="84.0" layoutY="334.0" prefWidth="200.0" styleClass="info-value" text="—" wrapText="true" />
+                  <Label layoutX="314.0" layoutY="312.0" styleClass="info-heading" text="ESTIMATED ARRIVAL" />
+                  <Label fx:id="lbl_arrival" layoutX="314.0" layoutY="334.0" prefWidth="190.0" styleClass="info-value" text="—" wrapText="true" />
+                  <Label layoutX="534.0" layoutY="312.0" styleClass="info-heading" text="REQUESTED SUPPORT" />
+                  <Label fx:id="lbl_support" layoutX="534.0" layoutY="334.0" prefWidth="190.0" styleClass="info-value" text="—" wrapText="true" />
 
                   <!-- Shelters card -->
-                  <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="96.0" layoutX="60.0" layoutY="360.0" stroke="#D5E3E1" strokeType="INSIDE" width="680.0" />
-                  <ImageView fitHeight="56.0" fitWidth="56.0" layoutX="84.0" layoutY="380.0" pickOnBounds="true" preserveRatio="true">
+                  <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="96.0" layoutX="60.0" layoutY="448.0" stroke="#D5E3E1" strokeType="INSIDE" width="680.0" />
+                  <ImageView fitHeight="56.0" fitWidth="56.0" layoutX="84.0" layoutY="468.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@images/home_icon.png" />
                      </image>
                   </ImageView>
-                  <Label layoutX="156.0" layoutY="380.0" text="Find nearby shelters" textFill="#102f42">
+                  <Label layoutX="156.0" layoutY="468.0" text="Find nearby shelters" textFill="#102f42">
                      <font>
                         <Font name="System Bold" size="19.0" />
                      </font>
                   </Label>
-                  <Label layoutX="156.0" layoutY="410.0" text="Explore shelter locations in your area." textFill="#303A42" />
-                  <Button layoutX="560.0" layoutY="384.0" mnemonicParsing="false" onAction="#btnViewSheltersClicked" prefWidth="160.0" text="Find shelters" />
+                  <Label layoutX="156.0" layoutY="498.0" text="Explore shelter locations in your area." textFill="#303A42" />
+                  <Button layoutX="560.0" layoutY="472.0" mnemonicParsing="false" onAction="#btnViewSheltersClicked" prefWidth="160.0" text="Find shelters" />
+                  <Text layoutX="59.0" layoutY="158.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your help request:">
+                     <font>
+                        <Font name="System Bold" size="26.0" />
+                     </font>
+                  </Text>
+                  <Label fx:id="user_name" layoutX="188.0" layoutY="74.0" text="Label">
+                     <font>
+                        <Font name="System Bold" size="26.0" />
+                     </font>
+                  </Label>
                </children>
             </Pane>
          </children>

@@ -41,6 +41,9 @@ public class UserHomeController implements Initializable {
     @FXML
     private Label lbl_message;
 
+    @FXML 
+    private Label user_name;
+
     @FXML
     private Label lbl_volunteer;
 
@@ -79,6 +82,8 @@ public class UserHomeController implements Initializable {
         designPane.scaleYProperty().bind(scale);
 
         displayRequest(HurricaneReliefApplication.getInstance());
+        HurricaneReliefApplication app = HurricaneReliefApplication.getInstance();
+        user_name.setText(app.getCurrentUser().getFirstName() + " " + app.getCurrentUser().getLastName());
     }
 
     /**
