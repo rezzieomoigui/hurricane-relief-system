@@ -146,5 +146,41 @@
         "userType": "USER",
         "email": "cadens@outlook.com",
         "username": "cadens"
+    },
+    {
+        "lastName": "Sue",
+        "zipCode": "29407",
+        "address": "1735 Vassar Dr",
+        "city": "Charleston",
+        "dateOfBirth": "09\/08\/87",
+        "language": "English",
+        "isAdmin": "false",
+        "uuid": "721de72b-c637-4c09-913c-7278dbe29a0c",
+        "firstName": "Sally",
+        "password": "56grape",
+        "state": "SC",
+        "userType": "USER",
+        "email": "sallysue@gmail.com",
+        "username": "sallysue"
+    },
+    {
+        "lastName": "Delgado",
+        "zipCode": "29407",
+        "address": "1615 Culpepper Cir",
+        "city": "Charleston",
+        "dateOfBirth": "02\/20\/90",
+        "language": "English",
+        "firstResponder": "false",
+        "isAdmin": "false",
+        "uuid": "b0bcb9cb-72e5-4b50-ab1b-0e6bcf9ba809",
+        "skills": "SEARCH_AND_RESCUE",
+        "firstName": "Rosa",
+        "password": "10green",
+        "state": "SC",
+        "userType": "VOLUNTEER",
+        "canSwim": "true",
+        "isShelterOwner": "false",
+        "email": "rdelgado@gmail.com",
+        "username": "rdelgado"
     }
 ]
