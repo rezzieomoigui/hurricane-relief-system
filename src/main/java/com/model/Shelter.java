@@ -56,7 +56,7 @@ public class Shelter {
     }
 
     /**
-     * Recreates an existing shelter with a known id and occupant counts (used when loading from JSON)
+     * Recreates an existing shelter with a known id and occupant counts (used when loading frm JSON)
      * @param id shelter id
      * @param shelterType shelter type
      * @param address shelter address
@@ -96,6 +96,18 @@ public class Shelter {
         this.medicalStaffAvailable = medicalStaffAvailable;
     }
 
+    /**
+     * Returns shelters matching a specific zip code.
+     * @param zipCode zip code to search for
+     * @return list of matching shelters
+     */
+    public ArrayList<Shelter> searchByZip(String zipCode) {
+        ArrayList<Shelter> results = new ArrayList<>();
+        if (zipCode != null && zipCode.equals(this.zipCode)) {
+            results.add(this);
+        }
+        return results;
+    }
 
     /**
      * Returns the shelter id.
@@ -122,19 +134,19 @@ public class Shelter {
     }
 
     /**
-     * getCity gets the city of the shelter
-     * @return string representing the city of the shelter
-     */
-    public String getCity() {
-        return city;
-    }
-
-    /**
      * getState gets the state of the shelter
      * @return string representing the state of the shelter
      */
     public String getState() {
         return state;
+    }
+
+    /**
+     * getCity gets the city of the shelter
+     * @return string representing the city of the shelter
+     */
+    public String getCity() {
+        return city;
     }
 
     /**
@@ -226,10 +238,6 @@ public class Shelter {
         this.occupants = occupants;
     }
 
-    /**
-     * getOccupants gets the human occupants
-     * @return ArrayList of human occupants as type party member
-     */
     public ArrayList<PartyMember> getOccupants() {
         return this.occupants;
     }
@@ -246,9 +254,11 @@ public class Shelter {
      * Sets the current number of occupants.
      * @param numberOfOccupants number of occupants
      */
-    public void setNumberOfOccupants(int numberOfOccupants) {
+    public void setNumberOfOccupants(int numberOfOccupants, boolean isAdmin) {
         // we do not set the number of occupants using the occupant list because 
         // some occupants in the occupany list are pets
+        if (!isAdmin)
+            return;
         if (numberOfOccupants < 0
                 || numberOfOccupants > maxNumberOfOccupants) {
             throw new IllegalArgumentException(
@@ -292,28 +302,11 @@ public class Shelter {
      * @return true if the shelter is open or near capacity
      */
     public boolean isAvailable() {
-        return shelterStatus == ShelterStatus.OPEN || shelterStatus == ShelterStatus.NEAR_CAPACITY;
+        return shelterStatus == ShelterStatus.OPEN;
     }
 
-    /**
-     * getStatus gets the status of the relief request
-     * @return ShelterStatus
-     */
     public ShelterStatus getStatus() {
         return this.shelterStatus;
-    }
-
-    /**
-     * Returns shelters matching a specific zip code.
-     * @param zipCode zip code to search for
-     * @return list of matching shelters
-     */
-    public ArrayList<Shelter> searchByZip(String zipCode) {
-        ArrayList<Shelter> results = new ArrayList<>();
-        if (zipCode != null && zipCode.equals(this.zipCode)) {
-            results.add(this);
-        }
-        return results;
     }
 
     /**
@@ -330,16 +323,12 @@ public class Shelter {
         "\n+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n";
 
     }
-
     /**
-     * occupantsToString prints the occupants information
-     * @return String represening the organizaed infromation of the occupants
+     * Returns a string representation of the shelter's occupants.
+     * @return string presenting shelter occupants
      */
     private String occupantsToString() {
         String str = "\n\nALL OCCUPANTS\n";
-        if (getNumberOfOccupants() == 0) {
-            return "No current occupants";
-        }
         int age;
         for ( PartyMember partyMember : this.occupants ) {
             age = 2026 - Integer.parseInt(partyMember.getYearBorn());

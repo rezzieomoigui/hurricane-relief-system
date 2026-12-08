@@ -1,45 +1,60 @@
 package com.model;
 
+import java.io.File;
 import java.io.FileWriter;
-import java.net.URI;
+import java.io.IOException;
 import java.util.ArrayList;
+
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
-// json_files\hurricane.json
+
 /**
- * DataWriter class extends data constants and writes in data to the json files
+ * DataWriter class handles saving data to JSON files.
+ *
  * @author Fantastic Four
  */
 public class DataWriter extends DataConstants {
-
-    /**
-     * saveUsers saves the users by writing them into the user JSON file
-     * @return boolean representing if the users were properly saved to the JSON file
-     */
-
-    public static boolean saveUsers() {
-        UserList userList = UserList.getInstance();
-        ArrayList<User> users = userList.getUsers();
-        JSONArray jsonUsers = new JSONArray();
-
-        for (int i = 0; i < users.size(); i++) {
-            jsonUsers.add(getUserJSON(users.get(i)));
-        }
-
-        try(FileWriter file = new FileWriter(USER_FILE_NAME)) {
-            file.write(jsonUsers.toJSONString());
+    private static boolean writeJSONFile(String fileName, JSONArray jsonArray) {
+        try (FileWriter file = new FileWriter(fileName)) {
+            file.write(jsonArray.toJSONString());
             file.flush();
             return true;
-        } catch (Exception e) {
+        } catch (IOException e) {
             e.printStackTrace();
             return false;
         }
     }
 
-    /**
-     * saveShelters saves the shelters by writing them into the shelter JSON file
-     * @return boolean representing if the shelters were properly saved to the JSON file
+/**
+ * Saves the list of users to a JSON file.
+ *
+ * @return true if the save operation was successful, false otherwise
+ */
+@SuppressWarnings({"rawtypes", "unchecked"}) // JSONArray from json-simple extends raw ArrayList.
+public static boolean saveUsers() {
+    UserList userList = UserList.getInstance();
+
+    if (userList == null || userList.getUsers() == null) {
+        return false;
+    }
+
+    ArrayList<User> users = userList.getUsers();
+    JSONArray jsonUsers = new JSONArray();
+
+    for (User user : users) {
+        if (user != null) {
+            jsonUsers.add(getUserJSON(user));
+        }
+    }
+
+    return writeJSONFile(USER_FILE_NAME, jsonUsers);
+}
+/**
+     * Saves the list of shelters to a JSON file.
+     *
+     * @return true if the save operation was successful, false otherwise
      */
+    @SuppressWarnings({"rawtypes", "unchecked"}) // JSONArray from json-simple extends raw ArrayList.
     public static boolean saveShelters() {
         ShelterList shelterList = ShelterList.getInstance();
         ArrayList<Shelter> shelters = shelterList.getShelters();
@@ -59,11 +74,12 @@ public class DataWriter extends DataConstants {
         }
 
     }
-
     /**
-     * saveReliefRequests saves the relief requests by writing them into the relief request JSON file
-     * @return boolean representing if the relief requests were properly saved to the JSON file
+     * Saves the list of relief requests to a JSON file.
+     *
+     * @return true if the save operation was successful, false otherwise
      */
+    @SuppressWarnings({"rawtypes", "unchecked"}) // JSONArray from json-simple extends raw ArrayList.
     public static boolean saveReliefRequests() {
         ReliefRequestList reliefRequestList = ReliefRequestList.getInstance();
         ArrayList<ReliefRequest> reliefRequests = reliefRequestList.getReliefRequests();
@@ -82,10 +98,11 @@ public class DataWriter extends DataConstants {
     }
 
     /**
-     * getShelterJSON gets the JSON object for an individual shelter
-     * @param shelter shelter being found in JSON
-     * @return JSONObject for individual shelter
+     * Saves all data (users, shelters, and relief requests) to their respective JSON files.
+     *
+     * @return true if all save operations were successful, false otherwise
      */
+    @SuppressWarnings({"rawtypes", "unchecked"}) // JSONArray from json-simple extends raw ArrayList.
     public static JSONObject getShelterJSON(Shelter shelter) {
         JSONObject shelterDetails = new JSONObject();
         ArrayList<String> shelterResources = convertShelterResources(shelter.getShelterResources());
@@ -111,9 +128,10 @@ public class DataWriter extends DataConstants {
     }
 
     /**
-     * convertShelterResources converts the shelter resources from an array list of type shelter resources to type String
-     * @param shelterResources array list of shelter resources of type shelter resources
-     * @return array list of string representing shelter resources
+     * Converts a list of ShelterResources into a list of strings.
+     *
+     * @param shelterResources the list of ShelterResources
+     * @return a list of strings representing the shelter resources
      */
     private static ArrayList<String> convertShelterResources(ArrayList<ShelterResources> shelterResources) {
         ArrayList<String> shelterResourcesStr = new ArrayList<String>();
@@ -122,12 +140,12 @@ public class DataWriter extends DataConstants {
         }
         return shelterResourcesStr;
     }
-
     /**
-     * getUserJSON gets the JSON object for an individual user
-     * @param user user being found in JSON
-     * @return JSONObject for individual user
+     * Saves all data (users, shelters, and relief requests) to their respective JSON files.
+     *
+     * @return true if all save operations were successful, false otherwise
      */
+    @SuppressWarnings({"rawtypes", "unchecked"}) // JSONObject from json-simple extends raw HashMap.
     public static JSONObject getUserJSON(User user) {
         JSONObject userDetails = new JSONObject();
         userDetails.put(USER_UUID, user.getUuid().toString());
@@ -153,12 +171,12 @@ public class DataWriter extends DataConstants {
         }
         return userDetails;
     }
-
     /**
-     * getReliefRequestJSON gets the JSON object for an individual relief request
-     * @param request relief request being found in JSON
-     * @return JSONObject for individual relief request
+     * Saves all data (users, shelters, and relief requests) to their respective JSON files.
+     *
+     * @return true if all save operations were successful, false otherwise
      */
+    @SuppressWarnings({"rawtypes", "unchecked"}) // JSONArray from json-simple extends raw ArrayList.
     public static JSONObject getReliefRequestJSON(ReliefRequest request) {
         JSONObject requestDetails = new JSONObject();
         JSONArray partyMemberArr = new JSONArray();
@@ -181,18 +199,15 @@ public class DataWriter extends DataConstants {
         requestDetails.put(RELIEF_REQUEST_STAYING_HOME, Boolean.toString(request.getIsStayingHome()));
         requestDetails.put(RELIEF_REQUEST_HAS_PET, Boolean.toString(request.getHasPet()));
         requestDetails.put(RELIEF_REQUEST_SKILLS_NEED, request.getSkillsNeed().str);
-        if (request.getAssignedVolunteerID() == null)
-            requestDetails.put(RELIEF_REQUEST_ASSIGNED_VOLUNTEER_ID, "null");
-        else
-            requestDetails.put(RELIEF_REQUEST_ASSIGNED_VOLUNTEER_ID, request.getAssignedVolunteerID().toString());
         return requestDetails;
     }
-
     /**
-     * getPartyMemberJSON gets the JSON object for an individual party member
-     * @param partyMember party member being found in JSON
-     * @return JSONObject for individual party member
+     * Converts a PartyMember object into a JSONObject.
+     *
+     * @param partyMember the PartyMember object
+     * @return a JSONObject representing the party member
      */
+    @SuppressWarnings({"rawtypes", "unchecked"}) // JSONObject from json-simple extends raw HashMap.
     private static JSONObject getPartyMemberJSON(PartyMember partyMember) {
         JSONObject partyMemberDetails = new JSONObject();
         partyMemberDetails.put(PARTY_MEMBER_NAME, partyMember.getName());
@@ -201,17 +216,5 @@ public class DataWriter extends DataConstants {
         partyMemberDetails.put(PARTY_MEMBER_TYPE, partyMember.getType().str);
         return partyMemberDetails;
     }
-    private static String getFileWritingPath(String PATH_NAME, String JUNIT_PATH_NAME) {
-		try {
-			if(isJUnitTest()){
-				URI url = DataWriter.class.getResource(JUNIT_PATH_NAME).toURI();
-				return url.getPath();
-			} else {
-				return PATH_NAME;
-			}
-		} catch(Exception e){
-			System.out.println("Difficulty getting resource path");
-			return "";
-		}
-	}
+
 }

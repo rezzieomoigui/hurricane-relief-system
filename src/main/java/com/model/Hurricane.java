@@ -102,74 +102,72 @@ public class Hurricane {
             System.out.println(zipCode);
         }
     }
-
     /**
-     * getHurricane gets the hurricane
-     * @return Hurricane
+     * getHurricane method returns the hurricane object
+     * @return hurricane object
      */
     public Hurricane getHurricane() {
         return this;
     }
-
     /**
-     * getName gets the name of the hurricane
-     * @return name of hurricane
+     * getCategory method returns the hurricane category
+     * @return hurricane category
+     */
+    public int getCategory() {
+        return category;
+    }
+    /**
+     * getName method returns the hurricane name
+     * @return hurricane name
      */
     public String getName() {
         return name;
     }
-
     /**
-     * getID gets the id of the hurricane
-     * @return UUID of hurricane
+     * getId method returns the hurricane id
+     * @return hurricane id
      */
     public UUID getId() {
         return id;
     }
-
     /**
-     * getEyeOfStormZip gets the zip code of the eye of the storm
-     * @return String representing the zip code of the eye of the storm
+     * getEyeOfStormZip method returns the zip code of the eye of the storm
+     * @return zip code of the eye of the storm
      */
     public String getEyeOfStormZip() {
         return eyeOfStormZip;
     }
-
     /**
-     * getStatus gets the status of the hurricane
-     * @return HurricaneStatus
+     * getStatus method returns the hurricane status
+     * @return hurricane status
      */
     public HurricaneStatus getStatus() {
         return status;
     }
-
     /**
-     * getAffectedZipCodes gets the zip codes that the hurricane has affected
-     * @return ArrayList of strings representing the zip codes that the hurricane has affected
+     * getAffectedZipCodes method returns the list of zip codes affected by the hurricane
+     * @return list of zip codes affected by the hurricane
      */
     public ArrayList<String> getAffectedZipCodes() {
         return affectedZipCodes;
     }
-
     /**
-     * getWindSpeed gets the wind speed of the hurricane
-     * @return double representing the hurricane's wind speed
+     * getWindSpeed method returns the wind speed of the hurricane
+     * @return wind speed of the hurricane
      */
     public double getWindSpeed() {
         return windSpeed;
     }
-
     /**
-     * getMovementSpeed gets the speed represening how fast the hurricane is moving
-     * @return double represening the speed at which the hurricane is moving
+     * getMovementSpeed method returns the movement speed of the hurricane
+     * @return movement speed of the hurricane
      */
     public double getMovementSpeed() {
         return movementSpeed;
     }
-
     /**
-     * toString method prints the hurricane information
-     * @return String representing organized hurricane infromation
+     * setWindSpeed method sets the wind speed of the hurricane
+     * @param windSpeed wind speed of the hurricane
      */
     @Override
     public String toString() {

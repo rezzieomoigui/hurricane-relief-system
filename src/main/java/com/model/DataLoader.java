@@ -1,9 +1,9 @@
 package com.model;
-
-import java.io.BufferedReader;
+/**
+ * Loads data from JSON files into the application.
+ * @author FantasticFour
+ */
 import java.io.FileReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -16,6 +16,7 @@ import org.json.simple.parser.JSONParser;
  * @author FantasticFour
  */
 public class DataLoader extends DataConstants {
+    
     /**
      * getUsers reads in data from the users json file and adds a user from the data that is read in
      * @return ArrayList of type user containing user data
@@ -130,12 +131,7 @@ public class DataLoader extends DataConstants {
                 boolean stayingHome = Boolean.parseBoolean((String)reliefRequestJSON.get(RELIEF_REQUEST_STAYING_HOME));
                 boolean hasPet = Boolean.parseBoolean((String)reliefRequestJSON.get(RELIEF_REQUEST_HAS_PET));
                 Skills skillsNeed = Skills.valueOf((String)reliefRequestJSON.get(RELIEF_REQUEST_SKILLS_NEED));
-                UUID assignedVolunteerID;
-                if (reliefRequestJSON.get(RELIEF_REQUEST_ASSIGNED_VOLUNTEER_ID).equals("null"))
-                    assignedVolunteerID = null;
-                else
-                    assignedVolunteerID = UUID.fromString((String)reliefRequestJSON.get(RELIEF_REQUEST_ASSIGNED_VOLUNTEER_ID));
-                reliefRequests.add(new ReliefRequest(userUUID, uuid, address, city, state, zipCode, partyMemberArr, isIndoors, isMobile, needsMedicalAssistance, status, estimatedArrivalMinutes, stayingHome, hasPet, skillsNeed, assignedVolunteerID));
+                reliefRequests.add(new ReliefRequest(userUUID, uuid, address, city, state, zipCode, partyMemberArr, isIndoors, isMobile, needsMedicalAssistance, status, estimatedArrivalMinutes, stayingHome, hasPet, skillsNeed));
             }
         return reliefRequests;
         }catch (Exception e) {
@@ -171,11 +167,11 @@ public class DataLoader extends DataConstants {
         }
         return null;
     }
-
-    /**
-     * convertPartyMembers converts the party members from a JSONArray to an arrayList of party members
-     * @param partyMembers JSON array of party members
-     * @return ArrayList of party members
+/**
+     * Converts a JSONArray of party members into an ArrayList of PartyMember objects.
+     *
+     * @param partyMembers the JSONArray of party members
+     * @return an ArrayList of PartyMember objects
      */
     private static ArrayList<PartyMember> convertPartyMembers(JSONArray partyMembers) {
         ArrayList<PartyMember> partyMemberArr = new ArrayList<PartyMember>();
@@ -189,11 +185,11 @@ public class DataLoader extends DataConstants {
         }
         return partyMemberArr;
     }
-
-    /**
-     * convertZipCodes converts the zip codes from a JSONArray format to an array list of Strings
-     * @param affectedZipCodes JSONArray of affected zip codes
-     * @return Array List of strings representing zip codes
+/**
+     * Converts a JSONArray of affected zip codes into an ArrayList of strings.
+     *
+     * @param affectedZipCodes the JSONArray of affected zip codes
+     * @return an ArrayList of strings representing the affected zip codes
      */
     private static ArrayList<String> convertZipCodes(JSONArray affectedZipCodes) {
         ArrayList<String> zipCodesArr = new ArrayList<String>();
@@ -202,26 +198,5 @@ public class DataLoader extends DataConstants {
             zipCodesArr.add(zipCode);
         }
         return zipCodesArr;
-    }
-    private static BufferedReader getReaderFromFile(String fileName, String jsonFileName){
-		try {
-			if(isJUnitTest()){
-				InputStream inputStream = DataLoader.class.getResourceAsStream(jsonFileName);
-				InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
-				return new BufferedReader(inputStreamReader);
-			} else {
-				FileReader reader = new FileReader(fileName);
-				return new BufferedReader(reader);
-			}
-		} catch(Exception e){
-			System.out.println("Can't load");
-			return null;
-		}
-			
-	}
-
-    public static void main(String[] args) {
-        ArrayList<User> users = DataLoader.getUsers();
-        users.get(0);
     }
 }

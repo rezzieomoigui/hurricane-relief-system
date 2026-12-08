@@ -1,9 +1,17 @@
 package com.model;
-
+/**
+ * HurricaneReliefApplication is the facade for the system. The UI and driver talk to this class
+ * instead of reaching into the user, shelter, relief request and hurricane lists directly.
+ * @author Fantastic Four
+ */
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.UUID;
-
+/**
+ * HurricaneReliefApplication is the facade for the system. The UI and driver talk to this class
+ * instead of reaching into the user, shelter, relief request and hurricane lists directly.
+ * @author Fantastic Four
+ */
 import com.location.Address;
 import com.location.MapTools;
 
@@ -13,7 +21,6 @@ import com.location.MapTools;
  * @author Fantastic Four
  */
 public class HurricaneReliefApplication {
-    private static HurricaneReliefApplication application;
     private UserList userList;
     private ShelterList shelterList;
     private ReliefRequestList reliefRequestList;
@@ -22,18 +29,12 @@ public class HurricaneReliefApplication {
     /**
      * HurricaneReliefApplication constructor loads the lists of users, shelters, relief requests and hurricanes
      */
-    private HurricaneReliefApplication() {
+    public HurricaneReliefApplication() {
         userList = UserList.getInstance();
         shelterList = ShelterList.getInstance();
         reliefRequestList = ReliefRequestList.getInstance();
     }
 
-    public static HurricaneReliefApplication getInstance() {
-        if (application == null) {
-            application = new HurricaneReliefApplication();
-        }
-        return application;
-    }
 
     /**
      * Logs in and remembers the user if the credentials match.
@@ -49,55 +50,11 @@ public class HurricaneReliefApplication {
         return userList.addUser(firstName, lastName, username, password,
                 email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType);
     }
-
-    public boolean createVolunteerAccount(String firstName, String lastName,
-            String username, String password, String email,
-            String dateOfBirth, String address, String city, String state, 
-            String zipCode, String language, boolean isAdmin, UserType userType,
-            Skills skills, boolean firstResponder, boolean canSwim, boolean isShelterOwner) {
-
-        return userList.addVolunteer(firstName, lastName, username, password,
-                email, dateOfBirth, address, city, state, zipCode, language, isAdmin, userType,
-                skills, firstResponder, canSwim, isShelterOwner);
-    }
-
-    public boolean setFirstResponder(boolean firstResponder) {
-        if (currentUser instanceof Volunteer) {
-            ((Volunteer) currentUser).setFirstResponder(firstResponder);
-            return true;
-        }
-        return false;
-    }
-
-    public boolean setCanSwim(boolean canSwim) {
-        if (currentUser instanceof Volunteer) {
-            ((Volunteer) currentUser).setCanSwim(canSwim);
-            return true;
-        }
-        return false;
-    }
-
-    public boolean setShelterOwner(boolean isShelterOwner) {
-        if (currentUser instanceof Volunteer) {
-            ((Volunteer) currentUser).setShelterOwner(isShelterOwner);
-            return true;
-        }
-        return false;
-    }
-
-    public boolean minimalSpaceLeft(Shelter shelter) {
-        return shelterList.minimalSpaceLeft(shelter);
-    }
-
-    public int getNumPeople(ReliefRequest request) {
-        return reliefRequestList.getNumPeople(request);
-    }
-
     /**
-     * login method logs in a user
-     * @param username user username
-     * @param password user password
-     * @return boolean representing if the user was able to log in
+     * Logs in and remembers the user if the credentials match.
+     * @param username the user's username
+     * @param password the user's password
+     * @return the login result
      */
     public boolean login(String username, String password) {
         User user = userList.getUser(username);
@@ -108,115 +65,66 @@ public class HurricaneReliefApplication {
             currentUser = user;
         return user.login(username, password);
     }
-
     /**
-     * logout logs a user out
-     * @return boolean represenging if the user was properly logged out
+     * Logs out the current user.
+     * @return true if logout was successful, false otherwise
      */
     public boolean logout() {
         currentUser = null;
         return true;
     }
-
     /**
-     * createReliefRequest creates a relief requests with the following parameteres
-     * @param user user
-     * @param isIndoors checks if user is indoors
-     * @param isMobile checks if user is mobile
-     * @param needsMedicalAssistance checks if user needs medical assistance
-     * @param stayingHome checks if user is is staying home
-     * @param hasPet checks if user has a pet
-     * @param skillsNeed skills user requires
-     * @return relief request created
+     * Creates a new relief request for the current user.
+     * @param isIndoors whether the user is indoors
+     * @param isMobile whether the user is mobile
+     * @param needsMedicalAssistance whether the user needs medical assistance
+     * @param stayingHome whether the user is staying home
+     * @param hasPet whether the user has a pet
+     * @param skillsNeed the skills needed for the relief request
+     * @return the created ReliefRequest object
      */
     public ReliefRequest createReliefRequest(User user, boolean isIndoors, boolean isMobile, boolean needsMedicalAssistance, boolean stayingHome, boolean hasPet, Skills skillsNeed) {
         return reliefRequestList.addReliefRequest(user, isIndoors, isMobile, needsMedicalAssistance, stayingHome, hasPet, skillsNeed);
     }
-
-    public boolean addReliefRequest(ReliefRequest request) {
-        return reliefRequestList.addReliefRequest(request);
-    }
-
-    public boolean hasReliefRequest(User user) {
-        return reliefRequestList.hasReliefRequest(user);
-    }
-
     /**
-     * addPartyMember adds a party member to the relief request
-     * @param request relief request
-     * @param name party member name
-     * @param yearBorn year party member was born
-     * @param needsMedicalAssistance checks if party member needs medical assistance
-     * @param type type of being
+     * Adds a party member to a relief request.
+     * @param request the relief request to which the party member will be added
+     * @param name the name of the party member
+     * @param yearBorn the year the party member was born
+     * @param needsMedicalAssistance whether the party member needs medical assistance
+     * @param type the type of being (e.g., PERSON, DOG, CAT)
      */
     public void addPartyMember(ReliefRequest request, String name, String yearBorn, boolean needsMedicalAssistance, Being type) {
         reliefRequestList.addPartyMember(request, name, yearBorn, needsMedicalAssistance, type);
     }
-
     /**
-     * addShelterOccupants adds shelter occupants to the shelter
-     * @param shelter shelter occupants are at
-     * @param newOccupants new occupants being added
+     * Adds occupants to a shelter.
+     * @param shelter the shelter to which occupants will be added
+     * @param newOccupants the list of new occupants to add
      */
     public void addShelterOccupants(Shelter shelter, ArrayList<PartyMember> newOccupants) {
         shelterList.addOccupants(shelter, newOccupants);
     }
-
     /**
-     * closestMatchingShelter finds the shelter closest to the relief request address
-     * @param numPeople number of people in request
-     * @param reliefRequest relief request
-     * @return Shelter that is closest to relief request address
-     * @throws IOException
-     * @throws InterruptedException
+     * Finds the closest matching shelter for a relief request based on the number of people and the request details.
+     * @param numPeople the number of people in the relief request
+     * @param reliefRequest the relief request to match with a shelter
+     * @return the closest matching Shelter object, or null if no suitable shelter is found
      */
     public Shelter closestMatchingShelter(int numPeople, ReliefRequest reliefRequest) throws IOException, InterruptedException {
         return ShelterList.getInstance().closestMatchingShelter(numPeople, reliefRequest);
     }
 
-    public Shelter closestMatchingShelters(int numPeople, ReliefRequest reliefRequest, ArrayList<Shelter> excludedShelters) throws IOException, InterruptedException {
-        return ShelterList.getInstance().closestMatchingShelters(numPeople, reliefRequest, excludedShelters);
-    }
-
-    public ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {  
-        return ReliefRequestList.getInstance().matchingSkillReliefRequest(skill);
-    }
-
-    public boolean assignRequestToCurrentVolunteer(ReliefRequest request) {
-        if (!(currentUser instanceof Volunteer) || request == null) {
-            return false;
-        }
-        ReliefRequest existingRequest = getAssignedRequest(currentUser);
-        if (existingRequest != null && existingRequest.getStatus() != ReliefRequestStatus.COMPLETED) {
-            return false;
-        }
-        if (request.getStatus() != ReliefRequestStatus.SUBMITTED) {
-            return false;
-        }
-        Volunteer volunteer = (Volunteer) currentUser;
-        request.setAssignedVolunteer(volunteer);
-        request.setStatus(ReliefRequestStatus.ASSIGNED);
-        return true;
-    }
-
-    public int getReliefRequestsComplete(ReliefRequestStatus status, Volunteer volunteer) {
-        return reliefRequestList.getReliefRequestsComplete(status, volunteer);
-    }
-
-    public int getReliefRequestsOpen(ReliefRequestStatus status) {
-        return reliefRequestList.getReliefRequestsOpen(status);
-    }
-
     /**
-     * assignReliefRequest assigns a relief request to a specific volunteer
-     * @param numPeople number of people in relief request
-     * @param reliefRequest relief request
-     * @param volunteer volunteer to assign to request
-     * @return boolean representing if the relief request was assigned properly
-     * @throws InterruptedException
+     * Assigns a relief request to a volunteer.
+     * @param numPeople the number of people in the relief request
+     * @param reliefRequest the relief request to assign
+     * @param volunteer the volunteer to whom the request will be assigned
+     * @param isAdmin whether the user is an administrator
+     * @return true if the assignment was successful, false otherwise
      */
-    public boolean assignReliefRequest(int numPeople, ReliefRequest reliefRequest, Volunteer volunteer) throws InterruptedException {
-        return ShelterList.getInstance().assignReliefRequest(numPeople, reliefRequest, volunteer);
+    public boolean assignReliefRequest(int numPeople, ReliefRequest reliefRequest, Volunteer volunteer, boolean isAdmin) throws InterruptedException {
+        return ShelterList.getInstance().assignReliefRequest(numPeople, reliefRequest, volunteer, isAdmin);
     }
 
     /**
@@ -234,14 +142,6 @@ public class HurricaneReliefApplication {
      */
     public User getUser(String username) {
         return userList.getUser(username);
-    }
-
-    public UserList getUserList() {
-        return this.userList;
-    }
-
-    public ReliefRequestList getReliefRequestList() {
-        return this.reliefRequestList;
     }
 
     /**
@@ -273,11 +173,9 @@ public class HurricaneReliefApplication {
     }
 
     /**
-     * getSuggestedRequest gets the suggested request
-     * @param volunteer volunteer for relief request
-     * @return suggested relief request
-     * @throws IOException
-     * @throws InterruptedException
+     * getSuggestedRequest gets the suggested relief request for a volunteer
+     * @param volunteer volunteer
+     * @return suggested relief request for the volunteer
      */
     public ReliefRequest getSuggestedRequest(Volunteer volunteer) 
     throws IOException, InterruptedException {
@@ -292,7 +190,7 @@ public class HurricaneReliefApplication {
         if (currentUser == null) {
             return new ArrayList<Shelter>();
         }
-        return shelterList.getShelter(currentUser.getZipCode());
+        return getSheltersByZip(currentUser.getZipCode());
     }
 
     /**
@@ -301,19 +199,28 @@ public class HurricaneReliefApplication {
      * @return ArrayList of shelters in that zip code
      */
     public ArrayList<Shelter> getSheltersByZip(String zipCode) {
-        return shelterList.getShelter(zipCode);
+        ArrayList<Shelter> shelters = new ArrayList<>();
+        Shelter shelter = shelterList.getShelter("", "", "", zipCode);
+        if (shelter != null) {
+            shelters.add(shelter);
+        }
+        return shelters;
     }
-
     /**
-     * requestsToString prints relief requests
-     * @param volunteer volunteer for relief request
-     * @return String representing relief requests
-     * @throws IOException
-     * @throws InterruptedException
+     * getSheltersByCity finds the shelters in a city
+     * @param city city to search
+     * @return ArrayList of shelters in that city
      */
+
     public String requestsToString(Volunteer volunteer) throws IOException, InterruptedException {
         return "\nSUGGESTED REQUEST BY LOCATION AND SKILLS NEEDED: \n" + getSuggestedRequest(volunteer).toString() + "\n\nALL REQUESTS: \n" + reliefRequestList.toString();
     }
+
+
+    // ------------------------------------------------------------------
+    // Volunteer actions
+    // ------------------------------------------------------------------
+
 
     /**
      * acceptRequest lets the logged in volunteer accept a submitted relief request
@@ -344,68 +251,38 @@ public class HurricaneReliefApplication {
     public String markCompleteRequest(ReliefRequest request, boolean isAdmin) {
         return reliefRequestList.markCompleteRequest(request, isAdmin);
     }
-
     /**
-     * getReliefRequest gets the relief request with the following parameters
+     * getReliefRequest gets the relief request that matches the input parameters
      * @param address relief request address
      * @param city relief request city
      * @param state relief request state
      * @param zipCode relief request zip code
-     * @param submitterFirstName first name of person who submitted request
-     * @param submitterLastName last name of person who submitted request
-     * @return relief request matching parameters
+     * @param submitterFirstName relief request submitter first name
+     * @param submitterLastName relief request submitter last name
+     * @return a relief request with matching parameters as input
      */
     public ReliefRequest getReliefRequest(String address, String city, String state, String zipCode, String submitterFirstName, String submitterLastName) {
         return reliefRequestList.getReliefRequest(address, city, state, zipCode, submitterFirstName, submitterLastName);
     }
-
-    public ReliefRequest getReliefRequest(User user) {
-        return reliefRequestList.getReliefRequest(user);
-    } 
-
-    public ReliefRequest getAssignedRequest(User volunteer) {
-        return reliefRequestList.getAssignedRequest(volunteer);
-    }
-
-    public ArrayList<ReliefRequest> getReliefRequests() {
-        return reliefRequestList.getReliefRequests();
-    }
-
     /**
-     * getShelter gets the shelter with the following parameters
+     * getShelter gets the shelter that matches the input parameters
      * @param address shelter address
      * @param city shelter city
      * @param state shelter state
-     * @param zipCode shelter zipCode
-     * @return Shelter mathching parameters
+     * @param zipCode shelter zip code
+     * @return a shelter with matching parameters as input
      */
     public Shelter getShelter(String address, String city, String state, String zipCode) {
         return shelterList.getShelter(address, city, state, zipCode);
     }
-
     /**
-     * setNumberOfOccupants sets the number of occupants
-     * @param shelter shelter
-     * @param numberOfOccupants number of occupants at shelter
+     * setNumberOfOccupants sets the number of occupants in a shelter
+     * @param shelter shelter to set number of occupants
+     * @param numberOfOccupants number of occupants to set
+     * @param isAdmin checks if user is an administrator
      */
-    public void setNumberOfOccupants(Shelter shelter, int numberOfOccupants) {
-        shelter.setNumberOfOccupants(numberOfOccupants);
-    }
-
-    /**
-     * write method writes a file of important information for user
-     * @param request relief request
-     * @param victimAddress victim address
-     * @param victimCity victim city
-     * @param victimState victim state
-     * @param victimZipCode victim zip code
-     * @param shelter shelter
-     * @throws IOException
-     * @throws InterruptedException
-     */
-    public void write(ReliefRequest request, String victimAddress, String victimCity, String victimState, String victimZipCode, Shelter shelter) throws IOException, InterruptedException {
-        ExportFile export = new ExportFile();
-        export.write(request, victimAddress, victimCity, victimState, victimZipCode, shelter);
+    public void setNumberOfOccupants(Shelter shelter, int numberOfOccupants, boolean isAdmin) {
+        shelter.setNumberOfOccupants(numberOfOccupants, isAdmin);
     }
 
     /**

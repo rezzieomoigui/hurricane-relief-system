@@ -2,7 +2,10 @@ package com.model;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.UUID;
-
+/**
+ * ReliefRequestList class contains a list of the relief requests
+ * @author Fantastic Four
+ */
 import com.location.Address;
 import com.location.MapTools;
 
@@ -21,28 +24,19 @@ public class ReliefRequestList {
      */
     private ReliefRequestList() {
         ArrayList<ReliefRequest> loaded = DataLoader.getReliefRequests();
-        if (loaded != null) {
+        if (loaded != null && !loaded.isEmpty()) {
             this.reliefRequests = loaded;
         }
     }
-
     /**
-     * getInstance gets an instance of relief request
-     * @return ReliefRequestList representing instance of relief request
+     * getInstance method gets the instance of the relief request list
+     * @return instance of relief request list
      */
     public static ReliefRequestList getInstance() {
         if (reliefRequestList == null) {
             reliefRequestList = new ReliefRequestList();
         }
         return reliefRequestList;
-    }
-
-    /**
-     * getReliefRequests method gets the relief requests 
-     * @return arrayList of relief requests
-     */
-    public ArrayList<ReliefRequest> getReliefRequests() {
-        return this.reliefRequests;
     }
 
     /**
@@ -60,70 +54,11 @@ public class ReliefRequestList {
     }
 
     /**
-     * getReliefRequest gets the relief request 
-     * @param address user address
-     * @param city user city
-     * @param state user state
-     * @param zipCode user zip code
-     * @param submitterFirstName first name of person submitting request
-     * @param submitterLastName last name of person submitting request
-     * @return relief request matching given parameters
+     * getReliefRequests method gets the relief requests 
+     * @return arrayList of relief requests
      */
-    public ReliefRequest getReliefRequest(String address, String city, String state, String zipCode, String submitterFirstName, String submitterLastName) {
-        for ( ReliefRequest reliefRequest : reliefRequests ) {
-            if ( reliefRequest.getAddress().equals(address) && 
-            reliefRequest.getCity().equals(city) && reliefRequest.getState().equals(state) && 
-            reliefRequest.getZipCode().equals(zipCode) && reliefRequest.getUser().getFirstName().equals(submitterFirstName) && reliefRequest.getUser().getLastName().equals(submitterLastName)) 
-                return reliefRequest;
-        }
-        return null;
-    }
-
-    public int getReliefRequestsComplete(ReliefRequestStatus status, Volunteer volunteer) {
-        int num = 0;
-        for (ReliefRequest reliefRequest : reliefRequests) {
-            if (reliefRequest.getStatus().equals(ReliefRequestStatus.COMPLETED) && volunteer.getUuid().equals(reliefRequest.getAssignedVolunteerID())) {
-                num += 1;
-            }
-        }
-        return num;
-    }
-
-    public int getReliefRequestsOpen(ReliefRequestStatus status) {
-        int num = 0;
-        for (ReliefRequest reliefRequest : reliefRequests) {
-            if (reliefRequest.getStatus().equals(ReliefRequestStatus.SUBMITTED)) {
-                num += 1;
-            }
-        }
-        return num;
-    }
-
-    public int getNumPeople(ReliefRequest request) {
-        return Integer.parseInt(request.getNumPeople());
-    }
-
-    /**
-     * Gives suggested request based on location
-     * @param User the user who needs a suggested request
-     */
-    public ReliefRequest getSuggestedRequest(Volunteer volunteer) // only Volunteers need a suggested request
-            throws IOException, InterruptedException {
-        String address = volunteer.getAddress();
-        String city = volunteer.getCity();
-        String state = volunteer.getState();
-        String zipCode = volunteer.getZipCode();
-        Address userAddress = new Address(address, city, state, zipCode);
-        // first select requests with needed Skills that match the Volunteer's 
-        ArrayList<ReliefRequest> matchingRequests = matchingSkillReliefRequest(volunteer.getSkills());
-        if (matchingRequests.isEmpty())
-            return null;
-        Address[] addresses = ReliefRequestAddresses(matchingRequests);
-        MapTools mapTools = MapTools.getInstance();
-        // then select the closest address out of the matching requests
-        Address closestAddress = mapTools.findClosestAddress(userAddress, addresses);
-        ReliefRequest matchingRequest = getReliefRequest(closestAddress);
-        return matchingRequest;
+    public ArrayList<ReliefRequest> getReliefRequests() {
+        return this.reliefRequests;
     }
 
     /**
@@ -148,20 +83,7 @@ public class ReliefRequestList {
             return false;
         }
         reliefRequests.add(request);
-        if (!DataWriter.saveReliefRequests()) {
-            reliefRequests.remove(request);
-            return false;
-        }
         return true;
-    }
-
-    public boolean hasReliefRequest(User user) {
-        for (ReliefRequest reliefRequest : reliefRequests) {
-            if (user != null && user.getUuid().equals(reliefRequest.getUserUuid())) {
-                return true;
-            } 
-        }
-        return false;
     }
 
     /**
@@ -169,7 +91,8 @@ public class ReliefRequestList {
      * @param id user uuid
      * @return boolean if request was properly removed
      */
-    public boolean removeReliefRequest(ReliefRequest request) {
+    public boolean removeReliefRequest(UUID id) {
+        ReliefRequest request = getReliefRequestById(id);
         if (request == null) {
             return false;
         }
@@ -188,6 +111,38 @@ public class ReliefRequestList {
     }
 
     /**
+     * Gives suggested request based on location
+     * @param User the user who needs a suggested request
+     */
+    public ReliefRequest getSuggestedRequest(Volunteer volunteer) // only Volunteers need a suggested request
+            throws IOException, InterruptedException {
+        String address = volunteer.getAddress();
+        String city = volunteer.getCity();
+        String state = volunteer.getState();
+        String zipCode = volunteer.getZipCode();
+        Address userAddress = new Address(address, city, state, zipCode);
+        // first select requests with needed Skills that match the Volunteer's 
+        ArrayList<ReliefRequest> matchingRequests = matchingSkillReliefRequest(volunteer.getSkills());
+        if (matchingRequests.isEmpty())
+            matchingRequests = reliefRequests;
+        Address[] addresses = ReliefRequestAddresses(matchingRequests);
+        MapTools mapTools = MapTools.getInstance();
+        // then select the closest address out of the matching requests
+        Address closestAddress = mapTools.findClosestAddress(userAddress, addresses);
+        ReliefRequest matchingRequest = getReliefRequest(closestAddress);
+        return matchingRequest;
+    }
+    
+
+    /**
+     * save method saves the relief requests
+     * @return boolean for if the relief requests were properly saved
+     */
+    public boolean save() {
+        return DataWriter.saveReliefRequests();
+    }
+
+    /**
      * markCompleteRequest marks a relief request as completed
      * @param request relief request
      * @param isAdmin checks if the user is an administrator
@@ -202,29 +157,15 @@ public class ReliefRequestList {
     }
 
     /**
-     * toString method prints relief request information
-     * @return String representing organized relief request information
-     */
-    public String toString() {
-        String str = "";
-        for (ReliefRequest reliefRequest : reliefRequests) {
-            if (reliefRequest.getStatus() == ReliefRequestStatus.SUBMITTED)
-                str += "\n+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n" + reliefRequest.toString() + "\n";
-        }
-        return str;
-    }
-
-    /**
      * matchingSkillReliefRequest adds relief requests with that skill to an array list
      * @param skill user skill
      * @return arrayList of relief requests containing given skill
      */
-    public ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {
+    private ArrayList<ReliefRequest> matchingSkillReliefRequest(Skills skill) {
         ArrayList<ReliefRequest> matchingRequests = new ArrayList<ReliefRequest>();
         for( ReliefRequest reliefRequest : reliefRequests ) {
-            if ( reliefRequest.getSkillsNeed() == skill && reliefRequest.getStatus() == ReliefRequestStatus.SUBMITTED ) {
+            if ( reliefRequest.getSkillsNeed() == skill )
                 matchingRequests.add(reliefRequest);
-            }
         }
         return matchingRequests;
     }
@@ -256,29 +197,52 @@ public class ReliefRequestList {
         return null;
     }
 
-    public ReliefRequest getReliefRequest(User user) {
+    /**
+     * getReliefRequest gets the relief request 
+     * @param address user address
+     * @param city user city
+     * @param state user state
+     * @param zipCode user zip code
+     * @param submitterFirstName first name of person submitting request
+     * @param submitterLastName last name of person submitting request
+     * @return relief request matching given parameters
+     */
+    public ReliefRequest getReliefRequest(String address, String city, String state, String zipCode, String submitterFirstName, String submitterLastName) {
         for ( ReliefRequest reliefRequest : reliefRequests ) {
-            if (reliefRequest.getUserUuid().equals(user.getUuid())) 
+            if ( reliefRequest.getAddress().equals(address) && 
+            reliefRequest.getCity().equals(city) && reliefRequest.getState().equals(state) && 
+            reliefRequest.getZipCode().equals(zipCode) && reliefRequest.getUser().getFirstName().equals(submitterFirstName) && reliefRequest.getUser().getLastName().equals(submitterLastName)) 
                 return reliefRequest;
         }
         return null;
     }
-
-    public ReliefRequest getAssignedRequest(User volunteer) {
-        for (ReliefRequest request : reliefRequests) {
-            if (volunteer.getUuid().equals(request.getAssignedVolunteerID())
-                    && request.getStatus() != ReliefRequestStatus.COMPLETED) {
-                return request;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * save method saves the relief requests
-     * @return boolean for if the relief requests were properly saved
+    /**  
+     * toString method returns a string representation of the relief requests
+     * @return string representation of relief requests
      */
-    public boolean save() {
-        return DataWriter.saveReliefRequests();
+    public String toString() {
+        String str = "";
+        for (ReliefRequest reliefRequest : reliefRequests) {
+            if (reliefRequest.getStatus() == ReliefRequestStatus.SUBMITTED)
+                str += "\n+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n" + reliefRequest.toString() + "\n";
+        }
+        return str;
+    }
+    /**
+     * main method runs the relief request list
+     * @param args command line arguments
+     */
+    public static void main(String[] args) {
+        ReliefRequestList reliefRequestList = new ReliefRequestList();
+        UserList userList = UserList.getInstance();
+        User user = userList.getUser("jgrey");
+        Volunteer volunteer = (Volunteer) user;
+        try {
+            ReliefRequest r = reliefRequestList.getSuggestedRequest(volunteer);
+            System.out.println(r.getAddress());
+        } catch (Exception e) {
+            System.out.println(e);
+            System.out.print(e.getStackTrace()[0].getLineNumber());
+        }
     }
 }

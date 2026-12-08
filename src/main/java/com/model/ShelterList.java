@@ -1,5 +1,8 @@
 package com.model;
-
+/**
+ * ShelterList method contains the shelter methods
+ * @author Fantastic Four
+ */
 import java.util.ArrayList;
 import java.util.UUID;
 import java.io.IOException;
@@ -20,9 +23,7 @@ public class ShelterList {
      */
     private ShelterList() {
         ArrayList<Shelter> loaded = DataLoader.getShelters();
-        if (loaded != null) {
-            this.shelters = loaded;
-        }
+        this.shelters = (loaded != null) ? loaded : new ArrayList<Shelter>();
     }
 
     /**
@@ -58,14 +59,13 @@ public class ShelterList {
         }
         return null;
     }
-
     /**
-     * getShelter gets a shelter with the following parameters
+     * getShelter returns the shelter of a specific address, city, state, and zip code
      * @param address shelter address
-     * @param city shelter city 
+     * @param city shelter city
      * @param state shelter state
      * @param zipCode shelter zip code
-     * @return Shelter with matching parameters
+     * @return shelter of specific address, city, state, and zip code
      */
     public Shelter getShelter(String address, String city, String state, String zipCode) {
         for (Shelter shelter : this.shelters) {
@@ -78,11 +78,11 @@ public class ShelterList {
     }
 
     /**
-     * geShelters returns arraylist of shelters with a specific zip code
+     * getShelters returns arraylist of shelters with a specific zip code
      * @param zipCode shelter zip code
      * @return array list of shelters with specific zip code
      */
-    public ArrayList<Shelter> getShelter(String zipCode) {
+    public ArrayList<Shelter> getShelters(String zipCode) {
         ArrayList<Shelter> matches = new ArrayList<Shelter>();
         for (Shelter shelter : this.shelters) {
             if (shelter.getZipCode() != null && shelter.getZipCode().equals(zipCode)) {
@@ -100,20 +100,6 @@ public class ShelterList {
      */
     public boolean spaceLeft(Shelter shelter, int num) {
         if (shelter.getMaxNumberOfOccupants() - shelter.getNumberOfOccupants() >= num && num > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public boolean minimalSpaceLeft(Shelter shelter) {
-        if (shelter.getMaxNumberOfOccupants() - shelter.getNumberOfOccupants() <= 5) {
-            return true;
-        }
-        return false;
-    }
-
-    public boolean isShelterFull(Shelter shelter) {
-        if (shelter.getMaxNumberOfOccupants() - shelter.getNumberOfOccupants() <= 0) {
             return true;
         }
         return false;
@@ -160,37 +146,16 @@ public class ShelterList {
         }
         return matchingShelters;
     }
-
     /**
-     * closestMatchingShelter gets the shelter that matches the relief request specifications and is the closest
-     * @param numPeople number of people in request
-     * @param reliefRequest relif request
-     * @return Shelter closest that matches relief request specifications
-     * @throws IOException
-     * @throws InterruptedException
+     * closestMatchingShelter finds the closest shelter that fits the requirements
+     * @param numPeople number of people needing space at a shelter
+     * @param reliefRequest relief request
+     * @return closest shelter that fits the requirements
+     * @throws IOException if there is an error reading or writing files
+     * @throws InterruptedException if the thread is interrupted while waiting
      */
     public Shelter closestMatchingShelter(int numPeople, ReliefRequest reliefRequest) throws IOException, InterruptedException {
         ArrayList<Shelter> matchingShelters = matchingShelters(numPeople, reliefRequest);
-        if (matchingShelters.isEmpty()) {
-            return null;
-        }
-        Address[] addresses = ShelterAddresses(matchingShelters);
-        Address closestAddress = MapTools.getInstance().findClosestAddress(new Address(reliefRequest.getAddress(), reliefRequest.getCity(), reliefRequest.getState(), reliefRequest.getZipCode()), addresses);
-        for (int i = 0; i < addresses.length; ++i) {
-            if (addresses[i] == closestAddress) {
-                return matchingShelters.get(i);
-            }
-        }
-        return null;
-    }
-
-    public Shelter closestMatchingShelters(int numPeople, ReliefRequest reliefRequest) throws IOException, InterruptedException {
-        return closestMatchingShelters(numPeople, reliefRequest, new ArrayList<Shelter>());
-    }
-
-    public Shelter closestMatchingShelters(int numPeople, ReliefRequest reliefRequest, ArrayList<Shelter> excludedShelters) throws IOException, InterruptedException {
-        ArrayList<Shelter> matchingShelters = matchingShelters(numPeople, reliefRequest);
-        matchingShelters.removeAll(excludedShelters);
         if (matchingShelters.isEmpty()) {
             return null;
         }
@@ -217,17 +182,16 @@ public class ShelterList {
         }
         return addresses;
     }
-
     /**
-     * assignReliefRequest assigns a relief request to a volunteer
-     * @param numPeople number of people in relief request
+     * assignReliefRequest method assigns a relief request to a volunteer and updates the shelter's occupancy
+     * @param numPeople number of people needing space at a shelter
      * @param reliefRequest relief request
-     * @param volunteer volunteer for relief request
-     * @param isAdmin checks if they are an administrator
-     * @return boolean for is the relief request was properly assigned to a relief request
-     * @throws InterruptedException
+     * @param volunteer volunteer being assigned to the relief request
+     * @param isAdmin boolean indicating if the current user is an admin
+     * @return boolean indicating if the assignment was successful
+     * @throws InterruptedException if the thread is interrupted while waiting
      */
-    public boolean assignReliefRequest(int numPeople, ReliefRequest reliefRequest, Volunteer volunteer) throws InterruptedException {
+    public boolean assignReliefRequest(int numPeople, ReliefRequest reliefRequest, Volunteer volunteer, boolean isAdmin) throws InterruptedException {
         Shelter shelter = null;
         try {
             shelter = closestMatchingShelter(numPeople, reliefRequest);
@@ -238,7 +202,7 @@ public class ShelterList {
             return false;
         }
         int newOccupacy = shelter.getNumberOfOccupants() + numPeople;
-        shelter.setNumberOfOccupants(newOccupacy);
+        shelter.setNumberOfOccupants(newOccupacy, isAdmin);
         reliefRequest.setAssignedVolunteer(volunteer);
         reliefRequest.setStatus(ReliefRequestStatus.ASSIGNED);
         return true;
